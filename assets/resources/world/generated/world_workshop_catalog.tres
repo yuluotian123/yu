@@ -53,7 +53,7 @@ Operations = Array[ExtResource("4_wo1pi")]([SubResource("pour_liquid")])
 resource_name = "杂货与待客户 · 室内仓储 · 世界目录"
 script = ExtResource("13_0kaw4")
 LevelId = "31a903e2d81e45d0af568c59d0097bc8"
-SourceSignature = "3F8AB46684E66805AA5BC322C6C56ADD355CA5F4DE1F9EBE4751873550E82344/population-v3/31a903e2d81e45d0af568c59d0097bc8/be74d513517a4cfabc4a9fbd09e3779a/portal-export-v1"
+SourceSignature = "DBE2BE9530ABEF144D02C3931AFE3B6D4FE14826CFC75BA64F0110C405270F2C/population-v3/31a903e2d81e45d0af568c59d0097bc8/be74d513517a4cfabc4a9fbd09e3779a/portal-export-v1"
 Entries = Array[Dictionary]([{
 "capabilities": Array[ExtResource("3_nsrow")]([SubResource("interaction"), SubResource("stock_override"), SubResource("capacity"), SubResource("hours")]),
 "id": "world/4b208b24b610436cbc5b418b7cc0c455",

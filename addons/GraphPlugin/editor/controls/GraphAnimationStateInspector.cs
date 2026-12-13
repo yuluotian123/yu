@@ -113,7 +113,7 @@ public partial class GraphAnimationStateInspector : VBoxContainer
 
     private static string Describe(SpriteFrames frames, string animation) =>
         !GodotObject.IsInstanceValid(frames) || !frames.HasAnimation(animation) ? "动画已移除" :
-        $"{frames.GetFrameCount(animation)} 帧 · {frames.GetAnimationSpeed(animation):0.##} FPS · {(frames.GetAnimationLoop(animation) ? "循环" : "单次")}";
+        $"{frames.GetFrameCount(animation)} 帧 · {frames.GetAnimationSpeed(animation):0.##} FPS · {(frames.GetAnimationLoopMode(animation) == SpriteFrames.LoopMode.Linear ? "循环" : "单次")}";
 
     private void OpenPicker()
     {

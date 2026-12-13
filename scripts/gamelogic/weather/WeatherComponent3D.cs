@@ -29,6 +29,7 @@ public partial class WeatherComponent3D : Component3D
 
     public WeatherKind TargetWeather { get; private set; }
     public float TransitionProgress { get; private set; } = 1;
+    public float Overcast => _blend.X;
     public float RainAmount => _blend.Y;
     public float SnowAmount => _blend.Z;
     private WorldClock _clock;
@@ -138,6 +139,13 @@ public partial class WeatherComponent3D : Component3D
         TransitionProgress = immediate || _clock.Paused || _clock.Speed == 0 || Owner.GetTree().Paused || Duration == 0 ? 1 : 0;
         if (TransitionProgress == 1) _blend = Values(TargetWeather);
         ApplyVisuals();
+        // A paused clock cannot carry new particles from the emitter to street level.
+        // Seed the full column on an instant preview, without advancing the world.
+        if (TransitionProgress == 1)
+        {
+            if (_rain.Emitting && _manualFrom.Y == 0) _rain.RequestParticlesProcess((float)_rain.Lifetime);
+            if (_snow.Emitting && _manualFrom.Z == 0) _snow.RequestParticlesProcess((float)_snow.Lifetime);
+        }
     }
 
     public void SetAutomatic(bool enabled)
@@ -164,7 +172,10 @@ public partial class WeatherComponent3D : Component3D
     private void FollowPrecipitation()
     {
         var camera = Owner.GetViewport().GetCamera3D();
-        Vector3 focus = GodotObject.IsInstanceValid(_follow) ? _follow.GlobalPosition : camera?.GlobalPosition ?? Owner.GlobalPosition;
+        // Session players can be spawned asynchronously outside the level branch.
+        var target = GodotObject.IsInstanceValid(_follow) ? _follow : ModuleSystem.GetModule<IWorldModule>()?.Player;
+        Vector3 focus = GodotObject.IsInstanceValid(target) && target.IsInsideTree()
+            && target.GetWorld3D() == Owner.GetWorld3D() ? target.GlobalPosition : camera?.GlobalPosition ?? Owner.GlobalPosition;
         _precipitation.GlobalPosition = focus + Vector3.Up * Mathf.Clamp(Profile.EmissionHeight, 1, 30);
     }
 

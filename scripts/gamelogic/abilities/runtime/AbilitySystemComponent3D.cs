@@ -30,7 +30,8 @@ namespace GameLogic
         {
             _movement = Owner?.GetComponent<CharacterMovementComponent3D>();
             _input = Owner?.GetAllComponents().OfType<ICharacterInputProvider>().FirstOrDefault();
-            Effects = new AbilityEffectPlayer3D(Owner);
+            Effects = new AbilityEffectPlayer3D { Name = nameof(AbilityEffectPlayer3D) };
+            Owner.AddChild(Effects);
             GrantAbilitySet(AbilitySet);
         }
 

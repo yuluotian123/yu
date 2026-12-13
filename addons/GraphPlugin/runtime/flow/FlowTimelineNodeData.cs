@@ -79,10 +79,10 @@ public partial class FlowTimelineNodeData : GraphNodeData, IFlowNode
         NormalizeTimelineData();
 
         var data = runtime.GetNodeData<TimelineRuntimeData>(Id);
-        float previousTime = data.Elapsed;
-        float nextTime = Mathf.Min(Duration, data.Elapsed + (float)delta);
-
-        data.Elapsed = nextTime;
+        // Accumulate physics time before rounding to the float precision of authored keys.
+        float previousTime = (float)data.Elapsed;
+        data.Elapsed = System.Math.Min(Duration, data.Elapsed + delta);
+        float nextTime = (float)data.Elapsed;
         EvaluateClips(context, data, previousTime, nextTime, (float)delta);
         FireMarkers(context, data, previousTime, nextTime);
 
@@ -112,8 +112,9 @@ public partial class FlowTimelineNodeData : GraphNodeData, IFlowNode
         var data = runtime.GetNodeData<TimelineRuntimeData>(Id);
         if (!data.Completed)
         {
-            CancelActiveClips(context, data, data.Elapsed);
-            ExecuteActions(context, data, CancelActions, FlowTimelinePhase.Cancel, data.Elapsed, data.Elapsed, 0f);
+            float time = (float)data.Elapsed;
+            CancelActiveClips(context, data, time);
+            ExecuteActions(context, data, CancelActions, FlowTimelinePhase.Cancel, time, time, 0f);
         }
 
         runtime.ClearNodeData(Id);

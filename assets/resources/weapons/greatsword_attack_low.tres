@@ -13,7 +13,7 @@ BlocksJump = true
 [resource]
 script = ExtResource("1_script")
 AbilityId = "greatsword_attack_low"
-DisplayName = "下段前刺"
-Cooldown = 1.267
+DisplayName = "下段贯刺"
+Cooldown = 1.374
 ActivationPolicy = SubResource("attack_policy")
 Graph = ExtResource("3_timeline")

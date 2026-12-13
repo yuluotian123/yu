@@ -17,7 +17,7 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
         {
             _pass = value;
             EffectCallbackType = value == PassKind.ColorGrade ? EffectCallbackTypeEnum.PreTransparent : EffectCallbackTypeEnum.PostTransparent;
-            AccessResolvedDepth = value == PassKind.ColorGrade || _pixelGridHeight > 0;
+            AccessResolvedDepth = value == PassKind.ColorGrade || _pixelGridHeight > 0 || IsGlade;
             ResourceName = value == PassKind.ColorGrade ? "Relink · HDR LUT (Before Transparency)" : "Relink · Film + Bloom (After Transparency)";
         }
     }
@@ -30,11 +30,23 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
         set
         {
             _pixelGridHeight = value;
-            AccessResolvedDepth = _pass == PassKind.ColorGrade || value > 0;
+            AccessResolvedDepth = _pass == PassKind.ColorGrade || value > 0 || IsGlade;
         }
     }
+    // Only the glade level supplies both maps. Other worlds keep the standard Relink passes.
+    [Export] public Texture2D GladeSun { get; set; }
+    [Export] public Texture2D GladeNoise { get; set; }
+    internal volatile float GladeTime;
+    internal volatile float GladeNight;
+    internal volatile float GladeCloud;
+    internal volatile float GladeTwilight;
+    internal volatile float GladeSunX = .52f;
+    internal volatile float GladeFocus = 9.1f;
+    private bool IsGlade => GladeSun != null && GladeNoise != null;
+
     internal const string CharacterSpriteGroup = "relink_character_sprites";
     internal const string DetailParticleGroup = "relink_detail_particles";
+    internal const string DetailMeshGroup = "relink_detail_meshes";
     private readonly record struct SpriteQuad(Vector3 Origin, Vector3 Up, Rect2 Bounds, float DepthPadding = 0);
     private volatile SpriteQuad[] _sprites = System.Array.Empty<SpriteQuad>();
     private Rid _spriteBuffer;
@@ -62,7 +74,7 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
         using var effectsOwner = (Godot.Collections.Array)effects;
         foreach (var effect in effects)
         {
-            if (effect is not RelinkPostProcessEffect film || film.Pass != PassKind.FilmAndBloom || film.PixelGridHeight <= 0) continue;
+            if (effect is not RelinkPostProcessEffect film || film.Pass != PassKind.FilmAndBloom || film.PixelGridHeight <= 0 || film.IsGlade) continue;
             var quads = new System.Collections.Generic.List<SpriteQuad>();
             var nodes = world.GetTree().GetNodesInGroup(CharacterSpriteGroup);
             var sceneWorld = world.GetViewport().FindWorld3D();
@@ -76,6 +88,17 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
                 Vector2 scale = new(pose.Basis.X.Length(), pose.Basis.Y.Length());
                 quads.Add(new(pose.Origin, pose.Basis.Y.Normalized(), new Rect2(new Vector2(box.Position.X, box.Position.Y) * scale,
                     new Vector2(box.Size.X, box.Size.Y) * scale)));
+            }
+            var meshes = world.GetTree().GetNodesInGroup(DetailMeshGroup);
+            using var meshesOwner = (Godot.Collections.Array)meshes;
+            foreach (var node in meshes)
+            {
+                if (node is not MeshInstance3D mesh || !mesh.IsVisibleInTree() || mesh.GetWorld3D() != sceneWorld) continue;
+                Transform3D pose = mesh.GlobalTransform;
+                Aabb box = mesh.GetAabb();
+                Vector2 scale = new(pose.Basis.X.Length(), pose.Basis.Y.Length());
+                quads.Add(new(pose.Origin, Vector3.Up, new Rect2(new Vector2(box.Position.X, box.Position.Y) * scale,
+                    new Vector2(box.Size.X, box.Size.Y) * scale), .02f));
             }
             var particles = world.GetTree().GetNodesInGroup(DetailParticleGroup);
             using var particlesOwner = (Godot.Collections.Array)particles;
@@ -196,8 +219,8 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
         if (Pass == PassKind.ColorGrade) CreatePipeline("grade", out _gradeShader, out _gradePipeline);
         else
         {
-            CreatePipeline("bloom", out _bloomShader, out _bloomPipeline);
-            CreatePipeline("film", out _filmShader, out _filmPipeline);
+            CreatePipeline(IsGlade ? "glade_finish" : "bloom", out _bloomShader, out _bloomPipeline);
+            CreatePipeline(IsGlade ? "glade_grid" : "film", out _filmShader, out _filmPipeline);
         }
         return !_failed;
     }
@@ -300,14 +323,14 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
         return buffers.GetTextureSlice(_context, name, view, 0, 1, 1);
     }
 
-    private static Vector2I PixelGridStart(RenderSceneData scene, uint view, Vector2I size, int block)
+    private static Vector2I PixelGridStart(RenderSceneData scene, uint view, Vector2I size, int block, Vector3 anchor = default)
     {
         if (block == 1) return Vector2I.Zero;
         Projection projection = scene.GetViewProjection(view);
         // Anchor block edges to the projected world origin. A sideways pan then carries the
         // same samples with the canopy instead of re-binning it against the screen border.
         Transform3D camera = scene.GetCamTransform();
-        Vector3 origin = camera.AffineInverse().Origin;
+        Vector3 origin = camera.AffineInverse() * anchor;
         Vector4 clip = projection * new Vector4(origin.X, origin.Y, origin.Z, 1);
         float depth = clip.W;
         // The village floor is at Y=0. Track a plane a fifth of the way up to
@@ -322,6 +345,11 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
 
     private void FilmAndBloom(RenderSceneBuffersRD buffers, Rid color, Vector2I size, uint view, RenderSceneData scene)
     {
+        if (IsGlade)
+        {
+            GladeFilm(buffers, color, size, view, scene);
+            return;
+        }
         Rid[] levels = new Rid[5];
         Rid source = color;
         Vector2I levelSize = size;
@@ -351,6 +379,40 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
         Dispatch(_filmShader, _filmPipeline, uniforms, grid,
             new float[] { size.X, size.Y, Mathf.Max(.01f, Profile.Exposure), bloomEnabled ? Mathf.Clamp(Profile.BloomIntensity, 0, 1) : 0,
                 block, start.X, start.Y, spriteCount });
+    }
+
+    private void GladeFilm(RenderSceneBuffersRD buffers, Rid color, Vector2I size, uint view, RenderSceneData scene)
+    {
+        Rid depth = buffers.GetDepthLayer(view, false);
+        if (!depth.IsValid) return;
+        Rid painted = Buffer(buffers, "glade", size, view);
+        var finish = new Array<RDUniform>
+        {
+            ImageUniform(0, painted), SampleUniform(1, color), SampleUniform(2, depth),
+            SampleUniform(3, RenderingServer.TextureGetRdTexture(GladeNoise.GetRid())),
+            SampleUniform(4, RenderingServer.TextureGetRdTexture(GladeSun.GetRid()))
+        };
+        // Map reverse-Z device coordinates directly back into the painter's frame.
+        var camera = scene.GetCamTransform();
+        camera.Origin = (camera * scene.GetViewEyeOffset(view) - ForestGladeComponent3D.Origin) / ForestGladeComponent3D.Unit;
+        camera.Basis = camera.Basis.Scaled(Vector3.One / ForestGladeComponent3D.Unit);
+        Projection m = new Projection(camera) * scene.GetViewProjection(view).Inverse();
+        Dispatch(_bloomShader, _bloomPipeline, finish, size, new float[] {
+            m.X.X, m.X.Y, m.X.Z, m.X.W, m.Y.X, m.Y.Y, m.Y.Z, m.Y.W,
+            m.Z.X, m.Z.Y, m.Z.Z, m.Z.W, m.W.X, m.W.Y, m.W.Z, m.W.W,
+            camera.Origin.X, camera.Origin.Y, camera.Origin.Z, GladeFocus,
+            size.X, size.Y, GladeTime, GladeNight,
+            GladeCloud, GladeTwilight, GladeSunX, 0
+        });
+
+        int height = PixelGridHeight;
+        int block = height > 0 ? Math.Clamp((int)MathF.Floor((float)size.Y / height + .5f), 2, 12) : 1;
+        var uniforms = new Array<RDUniform> { ImageUniform(0, color), SampleUniform(1, painted) };
+        Vector2I start = PixelGridStart(scene, view, size, block, ForestGladeComponent3D.Origin);
+        var grid = new Vector2I((size.X - start.X + block - 1) / block, (size.Y - start.Y + block - 1) / block);
+        float strength = (height >= 540 ? .57f : 1f) * MathF.Min(1, size.Y / (1.7f * Math.Max(1, height)));
+        Dispatch(_filmShader, _filmPipeline, uniforms, grid,
+            new float[] { size.X, size.Y, strength, height, block, start.X, start.Y, 0 });
     }
 
     private int BindCharacterPlanes(Array<RDUniform> uniforms, RenderSceneData scene, uint view, bool needPlanes)

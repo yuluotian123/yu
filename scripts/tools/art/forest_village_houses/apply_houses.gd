@@ -34,7 +34,7 @@ func apply() -> void:
 		home.move_child(building,index)
 		building.owner = village
 		building.add_to_group("camera_near_fade",true)
-		# All ten original Building instances had zero local position/rotation.
+		# All six original Building instances had zero local position/rotation.
 		# New meshes are already authored at level scale, so only the old scale is retired.
 		assert(String(previous.transform).contains("O: (0.0, 0.0, 0.0)"),"Original pivot must be verified: "+asset.household)
 		building.transform = Transform3D.IDENTITY
@@ -49,7 +49,7 @@ func apply() -> void:
 	preload("res://scripts/tools/art/forest_town/material_palette.gd").new().save_resource(packed,ENV)
 	var report := FileAccess.open("res://assets/resources/art/forest_village/houses_level_integration.json",FileAccess.WRITE)
 	report.store_string(JSON.stringify({"entrance_positions_preserved":true,"original_building_positions_preserved":true,"original_building_directions_preserved":true,"changes":changes},"\t"))
-	print("FOREST_HOUSES_APPLIED: ten one-to-one replacements; original building pivots and directions verified")
+	print("FOREST_HOUSES_APPLIED: six one-to-one replacements; original building pivots and directions verified")
 	village.queue_free()
 	await process_frame
 	quit()

@@ -55,5 +55,5 @@ AbilitySystem 负责授予、轮询技能输入、冷却、优先级、并发、
 
 - [中段横扫](../../assets/resources/weapons/greatsword_attack.tres)及其[时间轴](../../assets/resources/weapons/greatsword_attack_timeline.tres)，保留 `greatsword_attack` ID
 - [上段下劈](../../assets/resources/weapons/greatsword_attack_high.tres)及其[时间轴](../../assets/resources/weapons/greatsword_attack_high_timeline.tres)
-- [下段前刺](../../assets/resources/weapons/greatsword_attack_low.tres)及其[时间轴](../../assets/resources/weapons/greatsword_attack_low_timeline.tres)
+- [下段上挑](../../assets/resources/weapons/greatsword_attack_low.tres)及其[时间轴](../../assets/resources/weapons/greatsword_attack_low_timeline.tres)
 - [换势表现 Timeline](../../assets/resources/weapons/greatsword_stance_effect.tres)，由实际换势开始驱动，不注册为技能

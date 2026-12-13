@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=4]
+
+[ext_resource type="Shader" path="res://assets/shaders/town/hearth/inside.gdshader" id="1_0eitg"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/forest_village/interiors/01_chief.res" id="2_u2hmu"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/forest_glade/noise.res" id="3_cb2kf"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/forest_village/houses/painterly_house_atlas_v3_normal.res" id="4_0cluc"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/forest_village/houses/painterly_house_atlas_v3.res" id="5_hk30x"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0eitg")
+shader_parameter/patterns = ExtResource("3_cb2kf")
+shader_parameter/surface = ExtResource("5_hk30x")
+shader_parameter/relief = ExtResource("4_0cluc")
+shader_parameter/cavity = ExtResource("2_u2hmu")
+shader_parameter/use_normal_texture = true
+shader_parameter/accents = PackedVector3Array(0.59607846, 0.18431373, 0.1882353, 0.14117648, 0.3882353, 0.3882353, 0.93333334, 0.72156864, 0.35686275)
+shader_parameter/lamps = PackedVector4Array(-0.513, 1.161, -2.214, 0.28, -2.32, 0.56, -1.61, 1.46, -2.721, 1.512, -1.74, 0.28, -2.832, 1.581, -1.78, 0.28, -2.262, 1.495, -1.756, 0.65527, 2.524, 1.777, 0.015, 0.7623, 2.36, 0.96, 0.563, 0.28, 0.947, 0.9, -0.902, 0.28)
+shader_parameter/bounds = Vector2(3.1, 2.5)
+shader_parameter/day = 1.0
+shader_parameter/hero = Vector3(0, 0.5, 0)
+shader_parameter/dusk = 0.0

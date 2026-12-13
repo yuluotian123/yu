@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://76v0cfjmtjqe"
+path="res://.godot/imported/glade_grid.glsl-1b5f4f218b7df2da6b455557dd29cbbc.res"
+
+[deps]
+
+source_file="res://assets/shaders/rendering/relink_post/glade_grid.glsl"
+dest_files=["res://.godot/imported/glade_grid.glsl-1b5f4f218b7df2da6b455557dd29cbbc.res"]
+
+[params]
+

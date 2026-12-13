@@ -1,0 +1,282 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c5tn1hdt78oew"]
+
+[ext_resource type="Texture2D" uid="uid://dfdd353eya7hf" path="res://assets/textures/sprites/amber_fox_style_v2/greatsword_stance_transition/breath-entries.png" id="atlas"]
+
+[sub_resource type="AtlasTexture" id="stance_high_to_low_breath_1_1"]
+atlas = ExtResource("atlas")
+region = Rect2(1, 1537, 126, 206)
+margin = Rect2(82, 142, 194, 178)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_high_to_low_breath_1_2"]
+atlas = ExtResource("atlas")
+region = Rect2(129, 1537, 133, 189)
+margin = Rect2(75, 159, 187, 195)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_high_to_low_breath_2_1"]
+atlas = ExtResource("atlas")
+region = Rect2(264, 1537, 126, 206)
+margin = Rect2(82, 142, 194, 178)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_high_to_low_breath_2_2"]
+atlas = ExtResource("atlas")
+region = Rect2(392, 1537, 133, 189)
+margin = Rect2(75, 159, 187, 195)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_high_to_mid_breath_1_1"]
+atlas = ExtResource("atlas")
+region = Rect2(1, 1, 126, 213)
+margin = Rect2(84, 135, 194, 171)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_high_to_mid_breath_1_2"]
+atlas = ExtResource("atlas")
+region = Rect2(129, 1, 124, 218)
+margin = Rect2(86, 130, 196, 166)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_high_to_mid_breath_2_1"]
+atlas = ExtResource("atlas")
+region = Rect2(255, 1, 126, 213)
+margin = Rect2(84, 135, 194, 171)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_high_to_mid_breath_2_2"]
+atlas = ExtResource("atlas")
+region = Rect2(383, 1, 124, 218)
+margin = Rect2(86, 130, 196, 166)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_low_to_high_breath_1_1"]
+atlas = ExtResource("atlas")
+region = Rect2(1, 1921, 140, 188)
+margin = Rect2(87, 160, 180, 196)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_low_to_high_breath_1_2"]
+atlas = ExtResource("atlas")
+region = Rect2(143, 1921, 149, 188)
+margin = Rect2(72, 160, 171, 196)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_low_to_high_breath_2_1"]
+atlas = ExtResource("atlas")
+region = Rect2(294, 1921, 140, 188)
+margin = Rect2(87, 160, 180, 196)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_low_to_high_breath_2_2"]
+atlas = ExtResource("atlas")
+region = Rect2(436, 1921, 149, 188)
+margin = Rect2(72, 160, 171, 196)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_low_to_mid_breath_1_1"]
+atlas = ExtResource("atlas")
+region = Rect2(1, 1153, 139, 188)
+margin = Rect2(90, 160, 181, 196)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_low_to_mid_breath_1_2"]
+atlas = ExtResource("atlas")
+region = Rect2(142, 1153, 129, 188)
+margin = Rect2(96, 160, 191, 196)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_low_to_mid_breath_2_1"]
+atlas = ExtResource("atlas")
+region = Rect2(273, 1153, 139, 188)
+margin = Rect2(90, 160, 181, 196)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_low_to_mid_breath_2_2"]
+atlas = ExtResource("atlas")
+region = Rect2(414, 1153, 129, 188)
+margin = Rect2(96, 160, 191, 196)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_mid_to_high_breath_1_1"]
+atlas = ExtResource("atlas")
+region = Rect2(1, 385, 131, 184)
+margin = Rect2(93, 164, 189, 200)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_mid_to_high_breath_1_2"]
+atlas = ExtResource("atlas")
+region = Rect2(134, 385, 132, 182)
+margin = Rect2(93, 166, 188, 202)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_mid_to_high_breath_2_1"]
+atlas = ExtResource("atlas")
+region = Rect2(268, 385, 131, 184)
+margin = Rect2(93, 164, 189, 200)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_mid_to_high_breath_2_2"]
+atlas = ExtResource("atlas")
+region = Rect2(401, 385, 132, 182)
+margin = Rect2(93, 166, 188, 202)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_mid_to_low_breath_1_1"]
+atlas = ExtResource("atlas")
+region = Rect2(1, 769, 132, 186)
+margin = Rect2(92, 162, 188, 198)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_mid_to_low_breath_1_2"]
+atlas = ExtResource("atlas")
+region = Rect2(135, 769, 137, 185)
+margin = Rect2(89, 163, 183, 199)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_mid_to_low_breath_2_1"]
+atlas = ExtResource("atlas")
+region = Rect2(274, 769, 132, 186)
+margin = Rect2(92, 162, 188, 198)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_mid_to_low_breath_2_2"]
+atlas = ExtResource("atlas")
+region = Rect2(408, 769, 137, 185)
+margin = Rect2(89, 163, 183, 199)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_high_to_low_breath_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_high_to_low_breath_1_2")
+}],
+"loop": 0,
+"name": &"stance_high_to_low_breath_1",
+"speed": 50.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_high_to_low_breath_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_high_to_low_breath_2_2")
+}],
+"loop": 0,
+"name": &"stance_high_to_low_breath_2",
+"speed": 50.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_high_to_mid_breath_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_high_to_mid_breath_1_2")
+}],
+"loop": 0,
+"name": &"stance_high_to_mid_breath_1",
+"speed": 54.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_high_to_mid_breath_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_high_to_mid_breath_2_2")
+}],
+"loop": 0,
+"name": &"stance_high_to_mid_breath_2",
+"speed": 54.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_low_to_high_breath_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_low_to_high_breath_1_2")
+}],
+"loop": 0,
+"name": &"stance_low_to_high_breath_1",
+"speed": 50.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_low_to_high_breath_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_low_to_high_breath_2_2")
+}],
+"loop": 0,
+"name": &"stance_low_to_high_breath_2",
+"speed": 50.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_low_to_mid_breath_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_low_to_mid_breath_1_2")
+}],
+"loop": 0,
+"name": &"stance_low_to_mid_breath_1",
+"speed": 44.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_low_to_mid_breath_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_low_to_mid_breath_2_2")
+}],
+"loop": 0,
+"name": &"stance_low_to_mid_breath_2",
+"speed": 44.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_mid_to_high_breath_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_mid_to_high_breath_1_2")
+}],
+"loop": 0,
+"name": &"stance_mid_to_high_breath_1",
+"speed": 54.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_mid_to_high_breath_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_mid_to_high_breath_2_2")
+}],
+"loop": 0,
+"name": &"stance_mid_to_high_breath_2",
+"speed": 54.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_mid_to_low_breath_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_mid_to_low_breath_1_2")
+}],
+"loop": 0,
+"name": &"stance_mid_to_low_breath_1",
+"speed": 50.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stance_mid_to_low_breath_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_mid_to_low_breath_2_2")
+}],
+"loop": 0,
+"name": &"stance_mid_to_low_breath_2",
+"speed": 50.0
+}]

@@ -1,20 +1,57 @@
 # 双手大剑攻击参考与制作
 
-更新：2026-11-18。当前采用用户确认的 **v27**，三架势各一次完整普攻、各 64 帧。预览和操作说明见[主角人物档案](../characters/protagonist.md)。下方“下一轮架势参考候选”是研究记录，尚未替换现用动作；旧版时长、已撤下的关键图提示词和失败方案不再作为制作要求。
+上段下砸使用 16 张按原片时钟曝光的全身视频画格（v40）。中段横扫和下段上挑各 64 帧，每次换势 16 帧。[主角动作与实机动图](../characters/protagonist.md)
+
+上段取《怪物猎人：世界：冰原》大剑慢放中第一砸的侧面重播，01:39.000 起手，01:41.667 触地，01:43.600 结束。参考画面水平翻转到游戏默认朝向。中段取 01:57 一组动作开头的横扫，侧面和正面重播用于核对转肩及剑身在画面中的缩短。[参考视频](https://www.bilibili.com/video/BV1G4L96EEfK/?t=99) · [上段同速逐帧对照](../characters/media/protagonist/greatsword-high-reference-v40.mp4)
 
 快速查看：[配图对照](#配图对照) · [三段轮廓](#三段轮廓与优先方向) · [10 组 Bilibili 候选](#bilibili-候选清单) · [选择顺序](#选择顺序与后续拆解) · [骨骼源转序列帧](#骨骼来源与序列帧交付)。
 
-## 当前动作
+## 2026-11-29 横版动作设计
+
+三套架势共用狐耳剑士原画、双手大剑和脚底锚点。上、中、下段的命中画格从零计数，分别为 F11、F19、F23。
+
+| 架势 | 画面设计与核对位置 | Pinterest 动作参考 |
+| --- | --- | --- |
+| 上段 | 身前起手，剑在转背时缩短，再绕到身后。F7 抬膝，F11 剑尖落地，随后头部压低到握柄附近并短暂停留。 | [大剑挥动草稿 GIF](https://www.pinterest.com/pin/305541155972628944/) |
+| 中段 | 剑在身前平架，回拉时缩短侧面可见的剑身，横扫时重新展开。对照准备、挥出与随挥的三个剪影。 | [像素攻击动画的关键姿势](https://co.pinterest.com/pin/107523509847122845/) |
+| 下段 | 压低腰带，剑拖在身后，向前上方挑起。蹲姿要看得清后膝、前靴与尾巴之间的空隙。 | [弓步全身姿势线稿](https://es.pinterest.com/pin/208361920254264683/) |
+
+步态和落地承重另可对照这两张序列图。[跑动分解](https://www.pinterest.com/pin/540432024014955136/) · [起跳至落地分解](https://www.pinterest.com/pin/678354762592272694/)
+
+使用安装 Pillow、NumPy、SciPy 和 PyAV 的 Python 运行 `python scripts/tools/art/build_sword_forms.py --aseprite <Aseprite可执行文件>`，可从全身原画表和呼吸视频重建十二份可编辑动画、游戏图集和逐帧检查页。动作触点与承重脚在原生游戏画布上对齐。每个可编辑画格保留完整人物与剑。[全身原画与曝光表](../../scripts/tools/art/fullbody_sword_forms.py) · [上段原生脚步慢放](../characters/media/protagonist/greatsword-footwork-v35.gif) · [F11 靴底对照](protagonist-anatomy-frames.html#attack_high/11/legs)
+
+## 2026-11-22 动作归档
 
 | 架势 | 动作与收势 | 蓄势 | 挥出 | 触点 | 收势 | 总时长 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 上段 | 蹬腿送髋、胸肩下压带刀下劈；低位承重，收肘后慢提剑回高架 | 300 ms | 75 ms | 25 ms | 1200 ms | 1.600 秒 |
-| 中段 | 从后侧蓄剑，腰肩带刃向前横切；继续随挥、承重收柄，再回肩架 | 301.875 ms | 194.063 ms | 43.125 ms | 840.938 ms | 1.380 秒 |
+| 中段 | 从后侧蓄剑，腰肩带刃向前横切；继续随挥、承重收柄，再回肩架 | 215.625 ms | 194.063 ms | 43.125 ms | 927.188 ms | 1.380 秒 |
 | 下段 | 先收柄到腰侧，后腿蹬地向前平刺，再沿原线收回低架 | 376.14 ms | 79.19 ms | 59.39 ms | 752.28 ms | 1.267 秒 |
 
-上段第 12–15 帧累计前移为 0、14、34、48 原生像素，对应 0.300–0.375 秒、总距离约 0.1986 米。实际位移通过 CharacterBody3D 碰撞执行；触点完成前移，之后站在落点收势。中、下段没有额外前移。
+上段 F12–15 的累计位移采样为 0、48、48、48，总距离约 0.1986 米。CharacterBody3D 在下劈加速时进身，F13 达到终点。F14 前脚踩实，F15 剑触地后站在落点收势。中、下段沿用画面内的重心变化。
 
-上段 23–62 帧使用原角色完整的站定收势，身体、头肩、双手和腿来自同一姿势，不分段拼接，不逐帧居中。上段 40 帧和中段 31 帧的钢刃以现用待机母版修整，按护手连接并保留人物遮挡。首末帧精确接回原待机。
+### 采用的参考和关键帧
+
+| 动作 | 选取的依据 | 游戏内的改动（帧号从 0 开始） |
+| --- | --- | --- |
+| 上段 | R02 在 00:19.694 的高架截图用于核对举剑轮廓。项目此前归档的《怪物猎人》大剑演示用于对照沉身及停顿 | 0–11 帧上抬，12–14 帧快速下劈，15 帧触地。16–23 帧人物压低一次，剑尖留在落点。24–34 帧收肘，35–63 帧缓慢提回额前 |
+| 中段 | 保留主角已确认的肩后斜架和此前横切片段的出刀方向。R06 列在横切候选中，影片尚待逐帧核对 | 0–9 帧起手，10–18 帧向前横切，19–20 帧经过触点，21–30 帧继续随挥。31–41 帧收回重心与握柄，42–63 帧回肩架 |
+| 下段 | R01 P40 在 01:00.912 的姿势图用于核对斜刃轮廓。游戏取自己角色胸前交叉的较低手位 | 第 23 帧进入前刺触点，26–42 帧先沿原方向收回，到 43–63 帧才转回原斜架 |
+| 六向切段 | 项目原有三组全身姿势提供架势和手位，R05 提供回到架势的设计主题 | 同一张头部原画跟随颈部平移，剑和握柄沿同一条弧线转动。0–4 帧启动，5–11 帧可弹反，12–15 帧到位 |
+
+R04、R06、R07 的条目保留为主题候选。项目自行设定帧号、时长和位移，并在 Godot 内核对。两张网页截图用来比较架势轮廓。
+
+### 同一人物在三种架势中的表现
+
+六个切段方向都采用中段原画里的耳朵、头发和面部。上段下劈 F15–24 的剑刃逐像素固定，前膝与脚踝随身体一起缓冲。对照动图使用同一固定镜头，同时展示全身和脚步近景。[六向切段](../characters/media/protagonist/greatsword-stance-switch-comparison-v4.gif) · [上段下劈](../characters/media/protagonist/greatsword-high-footwork-v32.gif)
+
+下图记录此前的 v29 攻击与 v3 切段，上排为该次修正前，下排为该次修正后。
+
+![三段攻击与六向切段同步对照，上排修正前、下排修正后](../characters/media/protagonist/greatsword-character-stability-v29.gif)
+
+三段取用原待机的眼鼻、披肩浅边、腰包扣和靴形。按每帧姿势分别对齐头、腰和双脚，保留挥剑时的头部倾斜、马尾摆动和握柄遮挡。上段蓄力时前靴的水平滑动从 40 原生像素降到 0。剑尖触地后，两只靴底也各自停在落点。上段转下段时，头部相邻帧的最大水平位移从 16 像素降到 2 像素。[逐帧定位数据](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/character-stability.json)
+
+![三段脸部和衣饰放大，依次为原待机、修正前和修正后](../characters/media/protagonist/greatsword-character-details-v29.png)
 
 ## 动作参考
 
@@ -96,7 +133,7 @@ R01 [原作者播放列表](https://www.youtube.com/playlist?list=PLRRwBtI2PdRFo
 
 用户已允许寻找骨骼动画作为制作参考，离线转成序列帧。优先检查 R09 的绑定方法和 R10 的原作者资产；另保留 [GameDevHero Two Handed Sword Animations V2](https://gamedev-hero.itch.io/two-handed-sword-animations-v2) 与 [Kevin Iglesias 免费近战动画](https://kevdev.itch.io/human-melee-animatons-free) 作为后续可编辑源候选。这些不是已选中的动作，三段轮廓、文件内容及使用范围应在实际选用时核对。
 
-后续采用骨骼来源时，应把动作调整到现用人物、大剑和三种持剑基准上，再以固定视角和脚底锚点离线渲染、修帧。游戏内继续使用透明序列帧；本轮只整理参考，没有替换 v27、导入第三方资产或恢复已取消的实时骨骼方案。
+后续采用骨骼来源时，可把动作调整到现用人物、大剑和三种持剑基准上，再以固定视角和脚底锚点离线渲染、修帧。本次在 Aseprite 中沿用项目的全身姿势和待机人设，游戏播放透明序列帧。
 
 ## 制作约束与来源
 
@@ -104,16 +141,16 @@ R01 [原作者播放列表](https://www.youtube.com/playlist?list=PLRRwBtI2PdRFo
 - 双手握同一连续剑柄，保持人物比例、衣服、腰包侧别及大剑结构；中段刀刃朝前切出，不倒放出刀作为收势。
 - 不在贴图上绘制刀光、模糊或粒子；当前三架势无武器攻击特效。换势周身粒子由独立场景管理。
 - 现用完整动作的制作来源是本地 ComfyUI MiniMax H3，Aseprite 负责选帧、定时、透明化及局部修整；不将视频生成称为逐帧手绘。下一轮也允许采用骨骼动画离线渲染序列帧，见上方研究记录。
-- [制作配置](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/production.json)中的 `source_parts` 和 `source_pose_map` 是当前来源依据。v10、v12、v17、v21、v22 的文件名可能仍是现用源，不能仅按版本号删除。
+- [制作配置](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/production.json)中的 `source_parts` 与 `source_pose_map` 记录姿势库来源。`indices` 选择各播放帧的源姿，`pose_track` 记录固定脚底的重心调整。v10、v12、v17、v21、v22 的文件名可能仍是现用源，不能仅按版本号删除。
 - `generation_input_files` 保存现用工作流与原始输入的对应关系；[关键姿势](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/keyposes.json)只保留当前制作所需记录及提示词。中段整段试片仅用于关键图来源，未直接作为播放片段。
 - [逐像素修正](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/pixel-corrections.json)记录 alpha 与钢刃修改；原始视频、RGB 源帧、可编辑 Aseprite 和独立导出一起保留。PNG/APNG 是像素依据，GIF 用于观看。
 
 ## 重新封装与验证
 
-读取当前 `production.json`，使用含 PyAV、NumPy、Pillow 的 Python 运行 `scripts/tools/art/package_stance_attacks.py --assemble` 无损拼接，再运行 `--prepare` 提取 RGB；随后在 Aseprite 执行 `scripts/tools/art/build_stance_attacks.lua`，最后运行 Python 包装脚本生成 APNG、审计映射及技能时间轴。
+读取当前 `production.json`，用装有 PyAV、NumPy、Pillow 和 SciPy 的 Python 运行 `scripts/tools/art/package_stance_attacks.py --assemble` 无损拼接，再运行 `--prepare` 提取 RGB。上段的两只靴子有独立的透明生图原稿，提示词在制作配置的 `high_boot_art.prompt`。用 Aseprite 运行 `scripts/tools/art/sample_downstroke_boots.lua` 即可重取原生尺寸，再运行 `scripts/tools/art/high_downstroke.py` 将靴口、膝踝和全身关键姿势配回同一序列。用 Aseprite 运行 `scripts/tools/art/build_stance_attacks.lua`，随后运行攻击包装脚本生成 APNG、帧映射和技能时间轴。六向切段使用 `scripts/tools/art/package_stance_transitions.py --build --aseprite <Aseprite 可执行文件>` 重建。[双靴生图原稿](../../assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/downstroke-boots-imagegen.png)
 
 每招使用 64 个等长 Godot 播放条目，上段 40 fps，中段约 46.376812 fps，下段约 50.513023 fps。Aseprite/APNG 按累计边界取整到毫秒；`records` 分别保存整数 `duration_ms` 与运行时 `runtime_duration_ms`。`holds` 记录节奏点，`phases` 使用从 0 开始、右端不含的帧范围。
 
 高架攻击的 `root_motion.source_forward_pixels` 描述源图提取偏移，`root_motion.forward_pixels` 描述物理前移，两者独立。当前源图不需要逐帧水平抵消。技能 Timeline 与冷却覆盖完整动作；换势等待收势完成，连续点击不续招。
 
-v27 已核对 192 帧源图与修正台账、独立 Aseprite 导出、图集、APNG、Godot 导入，以及左右各两次实际播放。完整玩法、碰墙和取消检查沿用运行逻辑未变的 v26 结果。导出一致不能替代角色结构、力量感或连贯性的目视检查；没有独立全轮廓人工标注或盲审。详见[当前复核记录](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/visual-review.json)。
+v29 的 192 张攻击帧和当时的 96 张过渡帧曾核对独立导出、图集、APNG 和 Godot 导入。左右朝向的三招各录制两遍，覆盖每招全部 64 帧。四次上段收势的物理位移均为零。森林关卡实测了木桩命中与切段弹反。[v29 复核记录](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/visual-review.json)

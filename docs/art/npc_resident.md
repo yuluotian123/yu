@@ -2,7 +2,7 @@
 
 保留当前运行图集、身份参考、关键稿、源视频、生成配置与导出工具；重复逐帧 PNG、视频解码中间帧及旧测试入口已移除。
 
-用户确定首名 NPC 为普通居民：人类少女，神情有点冷漠，灰色与绿色色调。交付角色设定、透明 idle 与行走动画。使用 generate-pixel-block-characters 和 pixel-character-animation-workflow。
+用户确定首名 NPC 为普通居民，是一位神情有点冷漠、采用灰绿色调的人类少女。本页归档角色设定、透明 idle 与行走动画。绘制静态图时，以本页第一版设定为造型依据，画风参照 `generate-pixel-block-characters`。
 
 ## 造型与版本
 

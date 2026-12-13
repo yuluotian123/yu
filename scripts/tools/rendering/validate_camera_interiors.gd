@@ -1,5 +1,5 @@
 extends SceneTree
-## Native regression against the actual ten houses and three forest tree meshes.
+## Native regression against the actual six houses and three forest tree meshes.
 const PARAM := "camera_solid_hide"
 var effect: Resource
 var camera: Camera3D
@@ -53,7 +53,7 @@ func run() -> void:
 	effect.set("RestoreSeconds",0.0)
 	effect.call("OnInit")
 	var houses := get_nodes_in_group("village_house")
-	assert(houses.size() == 10)
+	assert(houses.size() == 6)
 	for house: Node3D in houses:
 		var building: Node3D = house.get_node("Building")
 		var model: MeshInstance3D = building.get_node("Model")
@@ -125,5 +125,5 @@ func run() -> void:
 	var modules := root.get_node_or_null("StandaloneModules")
 	if modules != null: modules.queue_free()
 	await frames(2)
-	print("CAMERA_INTERIORS_VALIDATED: all 10 houses + 3 tree variants; adjacent geometry and native shadow/GI retained")
+	print("CAMERA_INTERIORS_VALIDATED: all 6 houses + 3 tree variants; adjacent geometry and native shadow/GI retained")
 	quit()

@@ -34,6 +34,7 @@ Godot C# 游戏项目的统一文档入口。当前引擎与构建方式见[引�
 | --- | --- |
 | [相机系统](rendering/camera.md)、[HD-2D 相机](rendering/hd2d-camera.md) | 运行时架构与场景构图 |
 | [DDGI](rendering/ddgi-implementation.md) | 引擎实现、场景接线、参数与验证 |
+| [林隙 · 森林小镇](rendering/forest-glade.md) | 正式关卡、镜头、光照、天气、细像素和烘焙流程 |
 | [场景表面](rendering/town-rendering.md)、[后处理](rendering/relink-post.md) | 材质、光照、像素取样与颜色处理 |
 | [双手大剑移动参考](art/greatsword-movement-references.md) | 持剑步法参考、三段移动约束与来源 |
 | [双手大剑攻击参考](art/greatsword-attack-references.md) | 三段设定与参考配图、10 组 Bilibili 候选、握持与回架差异、骨骼源转帧方向 |
@@ -43,7 +44,6 @@ Godot C# 游戏项目的统一文档入口。当前引擎与构建方式见[引�
 ## 开发工具与许可
 
 - [配置编辑器](tools/config-editor.md)、[运行时调试面板](tools/runtime-gm.md)
-- [项目清理与工具维护](tools/project-maintenance.md)
 - [Godot MCP 工具包](tools/godot-mcp/README.md)、[工具包配套技能](tools/godot-mcp/skills/)
 - [项目许可中文说明](licenses/project-LICENSE.zh-CN.md)、[Godot MCP 许可](licenses/godot-mcp-LICENSE)、[第三方归属](licenses/godot-mcp-attributions.md)
 
@@ -51,6 +51,8 @@ Godot C# 游戏项目的统一文档入口。当前引擎与构建方式见[引�
 
 项目说明、模块手册、工具指南与提示词统一放在 `docs/`，从本索引或对应目录索引链接，不在源码和资源目录重复维护。许可证原文集中在 `docs/licenses/`。
 
-临时日志、截图、验证脚本与生成中间文件使用被忽略的 `.godot/<任务名>/`，完成后清理。保留仍使用的美术源文件、Godot 导入缓存和构建依赖；代码删除前检查动态加载、图节点注册与制作工具引用。
+临时日志、截图和中间输出放在 `.godot/<任务名>/`，任务完成后清理。删除资源前，用 Godot 的 `ResourceLoader.GetDependencies` 检查场景和二进制 `.res`，并核对动态路径、世界目录、图节点注册和美术重建输入。2026-11-15 归档的旧动画及其 SHA-256 清单位于本机 `.godot/project-cleanup-20261115/`。
+
+检查世界保存与退出时，使用 `assets/scenes/tests/world_save.tscn` 和 `scripts/tools/gameplay/validate_world_exit.gd`。武器和架势的游戏检查入口是 `assets/scenes/tests/weapon_stances.tscn`，原画与导入检查见[美术工作流](art/README.md)。
 
 项目自身文档统一使用简体中文，代码标识符、命令和路径保持原样；MCP 配套文档按原版保留。主角需求与改动统一维护在[主角人物档案](characters/protagonist.md)，跳跃只展示完整动作。

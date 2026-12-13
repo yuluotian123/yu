@@ -32,11 +32,6 @@ namespace Framework.UI
             base.InternalCreate();
         }
 
-        internal override void InternalRefresh()
-        {
-            base.InternalRefresh();
-        }
-
         internal override void InternalUpdate(double delta)
         {
             if (!IsPrepare || !IsVisible)

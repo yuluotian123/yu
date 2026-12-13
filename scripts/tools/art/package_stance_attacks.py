@@ -9,6 +9,12 @@ import struct
 import zlib
 from pathlib import Path
 
+if __name__ == '__main__':
+    import sys
+    from build_sword_forms import route_packager
+    if route_packager("attack", sys.argv[1:]):
+        raise SystemExit(0)
+
 import av
 import numpy as np
 from PIL import Image
@@ -103,6 +109,14 @@ def update_ability_timelines(config):
             link = spec.get('link_time_ms', spec['duration_ms']) / 1000
             hit = nodes[f'hit_{step}']
             hit['Duration'] = link
+            if 'contact_reach' in spec:
+                # Repack the marker alongside the drawing that actually makes contact.
+                markers = [marker for marker in hit.get('Markers', []) if marker.get('Label') != '普攻触点']
+                markers.append({'$type': 'yu:FlowTimelineMarker', 'Label': '普攻触点', 'Enabled': True,
+                                'Time': spec['holds']['impact_frame'] / spec['runtime_fps'],
+                                'Actions': [{'$type': 'yu:GameLogic.AbilityMeleeContactAction',
+                                             'Reach': spec['contact_reach'], 'Damage': 1}]})
+                hit['Markers'] = markers
             hit['Tracks'] = [track for track in hit['Tracks'] if not any(
                 clip.get('Action', {}).get('$type') == 'yu:GameLogic.AbilityRootMotionAction' for clip in track['Clips'])]
             motion = spec.get('root_motion')
@@ -148,17 +162,39 @@ def update_ability_timelines(config):
         ability.write_text(text, encoding='utf-8')
 
 
+def pose_coordinates(width, height, track, pose):
+    """Reconstruct the Aseprite nearest-neighbour sampling map in source pixels."""
+    x, y = np.meshgrid(np.arange(width), np.arange(height))
+    cx, cy = track['pivot']
+    dx, dy, degrees = pose
+    top = cy + 6 + np.maximum(0, x - cx - 9) * .82
+    bottom = np.maximum(track['ankle'], top + 14)
+    weight = np.clip((bottom - y) / (bottom - top), 0, 1)
+    weight *= weight * (3 - 2 * weight)
+    angle = np.deg2rad(degrees)
+    tx, ty = x - dx - cx, y - dy - cy
+    sx = np.floor(x + weight * (cx + np.cos(angle)*tx + np.sin(angle)*ty - x) + .5).astype(int)
+    sy = np.floor(y + weight * (cy - np.sin(angle)*tx + np.cos(angle)*ty - y) + .5).astype(int)
+    valid = (sx >= 0) & (sx < width) & (sy >= 0) & (sy < height)
+    return np.clip(sy, 0, height - 1), np.clip(sx, 0, width - 1), valid
+
+
 def package(config):
     manifest = json.loads((META / 'manifest.json').read_text(encoding='utf-8'))
+    identity_guides = None
+    if config.get('character_stability'):
+        import stance_identity
+        identity_guides = stance_identity.guides(ROOT / config['character_stability'])
+        manifest['character_stability'] = config['character_stability']
     manifest['authoring_mode'] = config.get('authoring_mode', 'comfyui')
     manifest['authoring_steps'] = config.get('authoring_steps', [])
     manifest['art_revision'] = config.get('art_revision', config['revision'])
     manifest['authoring_sources'] = config.get('authoring_sources', [])
     if config.get('stability_revision'):
         manifest['stability_revision'] = config['stability_revision']
-    manifest['alpha'] = (f"Green chroma dominance > {config['chroma_dominance']}; "
-                         'per-pixel Aseprite matte and steel repairs are recorded in pixel-corrections.json. '
-                         'Body and grip come from complete source poses; canonical idle endpoints are exact.')
+    manifest['alpha'] = (f"Green chroma dominance > {config['chroma_dominance']}. "
+                         'Recorded matte and steel repairs precede the body pose and optional character detail layers. '
+                         'Visible colours and alpha are verified after compositing. Canonical idle endpoints are exact.')
     corrections = json.loads((ROOT / config['pixel_corrections']).read_text(encoding='utf-8'))['clips'] if config.get('pixel_corrections') else {}
     validation = {}
     w, h = config['canvas']; ox, oy = config['idle_offset']
@@ -182,7 +218,11 @@ def package(config):
         for n, (im, record) in enumerate(zip(frames, clip['records'])):
             rgba = np.array(im); foreground = rgba[:, :, 3] > 0
             assert np.isin(rgba[:, :, 3], [0, 255]).all()
-            if record['source_kind'] != 'video':
+            if record['source_kind'] == 'registered_downstroke':
+                from high_downstroke import composite
+                expected = composite(n)
+                assert np.array_equal(rgba,expected), (key,n,'registered blade and body')
+            elif record['source_kind'] != 'video':
                 expected = startpoint if n == 0 else endpoint
                 assert np.array_equal(rgba[:, :, 3], expected[:, :, 3])
                 assert np.array_equal(rgba[foreground], expected[foreground])
@@ -190,7 +230,8 @@ def package(config):
                 rgb = np.array(Image.open(path / 'source-rgb' / f"{record['video_frame']:03d}.png").convert('RGB'))
                 rgb16 = rgb.astype(np.int16)
                 expected_alpha = ~((rgb16[:, :, 1]-rgb16[:, :, 0] > config['chroma_dominance']) & (rgb16[:, :, 1]-rgb16[:, :, 2] > config['chroma_dominance']))
-                edit = corrections.get(key, {}).get(str(n), {})
+                source_slot = record['video_frame'] if spec.get('pose_track') else n
+                edit = corrections.get(key, {}).get(str(source_slot), {})
                 for x, y in edit.get('erase', []):
                     expected_alpha[y, x] = False
                 expected_rgb = rgb.copy()
@@ -202,8 +243,20 @@ def package(config):
                     assert not expected_alpha[:, :root_x].any(), 'Root extraction must not clip art'
                     expected_alpha = np.pad(expected_alpha[:, root_x:], ((0, 0), (0, root_x)))
                     expected_rgb = np.pad(expected_rgb[:, root_x:], ((0, 0), (0, root_x), (0, 0)))
-                assert np.array_equal(foreground, expected_alpha)
-                assert np.array_equal(rgba[foreground, :3], expected_rgb[foreground])
+                if 'pose' in record:
+                    sy, sx, valid = pose_coordinates(w, h, spec['pose_track'], record['pose'])
+                    expected_alpha = expected_alpha[sy, sx] & valid
+                    expected_rgb = expected_rgb[sy, sx]
+                if identity_guides is not None:
+                    source = np.dstack((expected_rgb, expected_alpha.astype('uint8')*255))
+                    guide = identity_guides[clip['name']][n]
+                    stable = stance_identity.raster(source, guide, 13 <= n <= 27, stance)
+                    expected_rgb, expected_alpha = stable[:,:,:3], stable[:,:,3] > 0
+                assert np.array_equal(foreground, expected_alpha), (key, n, 'alpha')
+                assert np.array_equal(rgba[foreground, :3], expected_rgb[foreground]), (key, n, 'visible RGB')
+            if spec.get('pose_track'):
+                independent = Image.open(path / 'sources/aseprite-export' / f'{n:03d}.png').convert('RGBA')
+                assert np.array_equal(np.asarray(independent), rgba), (key, n, 'editable export')
             assert np.array_equal(atlas[n//6*h:(n//6+1)*h, n%6*w:(n%6+1)*w], rgba)
             record['sha256'] = hashlib.sha256((path / 'frames' / f'attack_{n:03d}.png').read_bytes()).hexdigest()
         pack_apng(path / 'attack.apng', frames, times)
@@ -216,7 +269,7 @@ def package(config):
             'torso': [180, 190, 370, 315], 'hands_and_weapon': [45, 10, 490, 345],
             'legs': [170, 265, 365, 365], 'tail_and_pouch': [135, 225, 370, 355],
         }
-        write_json(audit_path, {
+        audit = {
             'authoring_mode': config.get('authoring_mode', 'comfyui'),
             'video': relative(ROOT / spec['video']),
             'frames': [relative(path / 'frames' / f"attack_{r['frame']:03d}.png") for r in selected],
@@ -227,10 +280,22 @@ def package(config):
             'timing_note': 'Uniform runtime frames; Aseprite/APNG round cumulative boundaries to milliseconds. Full timing is in manifest.json.',
             'validation_note': 'package_stance_attacks.py checks source RGB, recorded matte repairs and root_translation_x exactly over the full canvas. Raw reports go to .godot/art-validation/greatsword_stance_attack/.',
             'regions': spec.get('audit_regions', [{'name': name, 'bounds': bounds} for name, bounds in regions.items()]),
-        })
+        }
+        if spec.get('pose_track'):
+            audit.pop('video')
+            audit.pop('root_translation_x')
+            audit.update(reference_frames=relative(path / 'sources/aseprite-export' / '*.png'),
+                         reference_source='RGBA read back from the saved Aseprite animation.',
+                         frames=relative(path / 'frames' / 'attack_*.png'), source_indices=list(range(len(frames))),
+                         frame_durations_ms=times,
+                         validation_note='Source pose, matte repairs, pose sampling and any guided character details are verified against every output pixel by the packer.')
+            if spec.get('downstroke_range'):
+                audit['expected_masks'] = audit['reference_frames']
+                audit['expected_mask_source'] = 'Alpha exported independently from the saved layered high-guard Aseprite file.'
+        write_json(audit_path, audit)
         validation[key] = {'frames': len(frames), 'duration_seconds': sum(times)/1000,
             'all_video_frames_retained_in_order': spec['indices'] == list(range(len(frames))),
-            'visible_video_rgb_exact_except_recorded_repairs': True,
+            'source_rgba_exact_after_recorded_repairs_and_pose_sampling': True,
             'recorded_rgb_repair_pixels': sum(len(edit.get('restore', [])) for edit in corrections.get(key, {}).values()),
             'recorded_matte_edits_exact': True, 'binary_alpha': True,
             'root_extraction_pixels': source_curve,

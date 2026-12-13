@@ -11,6 +11,7 @@ namespace GameLogic
         [Export] public SpriteFrames Frames { get; set; }
         [Export] public SpriteFrames AdditionalFrames { get; set; }
         [Export] public SpriteFrames TransitionFrames { get; set; }
+        [Export] public SpriteFrames TransitionBreathEntries { get; set; }
         [Export] public SpriteFrames ActionFrames { get; set; }
         [Export] public SpriteFrames AttackFrames { get; set; }
         [Export] public SpriteFrames JumpFrames { get; set; }
@@ -44,6 +45,32 @@ namespace GameLogic
 
         public Vector2I FrameSizeFor(StringName animation) => HasAnimation(animation)
             ? (Vector2I)FramesFor(animation).GetFrameTexture(animation, 0).GetSize() : FrameSize;
+
+        // Only the equipment instance's first three drawings change. The clip
+        // name and its frame clock still drive the same parry and finish events.
+        public void PrepareTransitionEntry(AnimatedSprite3D sprite, string clip, string sourceIdle)
+        {
+            if (TransitionBreathEntries == null || TransitionFrames?.HasAnimation(clip) != true ||
+                TransitionFrames.GetFrameCount(clip) < 3) return;
+            SpriteFrames playback = sprite.SpriteFrames;
+            bool fromIdle = sprite.Animation == sourceIdle;
+            int phase = 0;
+            if (fromIdle)
+            {
+                int count = playback.GetFrameCount(sourceIdle);
+                phase = (3 * sprite.Frame + count / 2) / count % 3;
+            }
+            string entry = clip + "_breath_" + phase;
+            bool hasEntry = phase != 0 && TransitionBreathEntries.HasAnimation(entry) &&
+                TransitionBreathEntries.GetFrameCount(entry) == 2;
+            for (int i = 0; i < 3; i++)
+            {
+                Texture2D texture = TransitionFrames.GetFrameTexture(clip, i);
+                if (i == 0 && fromIdle) texture = playback.GetFrameTexture(sourceIdle, sprite.Frame);
+                if (i > 0 && hasEntry) texture = TransitionBreathEntries.GetFrameTexture(entry, i - 1);
+                playback.SetFrame(clip, i, texture, TransitionFrames.GetFrameDuration(clip, i));
+            }
+        }
 
         // Compose per equipment instance; never mutate the shared art resources.
         public SpriteFrames CreatePlaybackFrames()

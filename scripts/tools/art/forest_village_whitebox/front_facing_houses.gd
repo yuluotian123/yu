@@ -1,6 +1,6 @@
 extends RefCounted
 ## Preserve household locations; turn side-facing entrances and join their original access lanes.
-const TURNED := ["Host","Smith","Carpenter","FarmerEast","FarmerWest","Smallholder"]
+const TURNED := ["Host","Smith","FarmerEast","FarmerWest"]
 
 func apply(village: Node3D, builder: SceneTree) -> void:
 	for name_: String in TURNED:

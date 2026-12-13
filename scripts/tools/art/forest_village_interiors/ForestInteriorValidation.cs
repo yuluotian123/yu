@@ -14,9 +14,8 @@ public partial class ForestInteriorValidation : Node
     WorldModule _world;
     int _checks;
     static readonly (string Name,string Household)[] Houses={
-        ("01_chief","Chief"),("02_host","Host"),("03_smith","Smith"),("04_carpenter","Carpenter"),
-        ("05_herbalist","Herbalist"),("06_forester","Forester"),("07_gatherer","Gatherer"),
-        ("08_farmer_east","FarmerEast"),("09_farmer_west","FarmerWest"),("10_smallholder","Smallholder")};
+        ("01_chief","Chief"),("02_host","Host"),("03_smith","Smith"),
+        ("07_gatherer","Gatherer"),("08_farmer_east","FarmerEast"),("09_farmer_west","FarmerWest")};
 
     public override async void _Ready()
     {
@@ -74,6 +73,22 @@ public partial class ForestInteriorValidation : Node
         }
         throw new InvalidOperationException($"Walking stalled: {target}; player={_world.Player.GlobalPosition}; closest={closest}");
     }
+    void CheckLighting(bool interior)
+    {
+        var sprites=GetTree().GetNodesInGroup(RelinkPostProcessEffect.CharacterSpriteGroup);
+        using var group=(Godot.Collections.Array)sprites;
+        int count=0;
+        foreach(var node in sprites)
+        {
+            if(node is not AnimatedSprite3D sprite||!sprite.IsVisibleInTree())continue;
+            if(sprite.MaterialOverride is not ShaderMaterial paint
+                || paint.GetShaderParameter("interior").AsBool()!=interior
+                || paint.GetShaderParameter("fox").AsGodotObject() is not Texture2D)
+                throw new InvalidOperationException($"Missing lighting on {sprite.GetPath()}");
+            count++;
+        }
+        Check(count>0,$"{count} visible characters lit in {(interior?"room":"forest")}");
+    }
     async Task Capture(string name)
     {
         await Frames(15);
@@ -100,7 +115,7 @@ public partial class ForestInteriorValidation : Node
             var transition=portal.GetComponent<WorldTransitionComponent3D>();
             var area=portal.GetNode<Area3D>(transition.AreaPath);
             var trigger=area.GetChild<CollisionShape3D>(0);
-            Check(transition.Automatic&&area.CollisionLayer==0&&trigger.Shape is BoxShape3D box&&box.Size.IsEqualApprox(new(.82f,1.65f,.36f)),household+" precise Area3D doorway, no solid portal body");
+            Check(transition.Automatic&&area.CollisionLayer==0&&trigger.Shape is BoxShape3D box&&box.Size.IsEqualApprox(new(.82f,1.65f,.46f)),household+" precise Area3D doorway, no solid portal body");
             var arrival=portal.GetComponent<WorldSpawnPointComponent3D>().Transform;
             _world.Player.GlobalTransform=arrival;
             _world.Player.GetComponent<CharacterMovementComponent3D>().SyncBodyToOwner();
@@ -116,6 +131,15 @@ public partial class ForestInteriorValidation : Node
             root=_world.CurrentContext.Owner;
             Check(root.GetMeta("household").AsString()==household,household+" correct interior scene");
             Check(_world.Player.GetNode<CharacterBody3D>("PhysicsBody").IsOnFloor(),household+" arrival supported by floor");
+            var camera=root.GetNode<Camera3D>("CameraRig/Camera3D");
+            Check(camera.Fov<41f && camera.GlobalPosition.DistanceTo(_world.Player.GlobalPosition)<5.85f,
+                household+" close entrance framing");
+            var actor=_world.Player.GetNode<AnimatedSprite3D>("VisualRoot/AnimatedSprite3D");
+            var character=actor.MaterialOverride as ShaderMaterial;
+            Check(character!=null && character.GetShaderParameter("interior").AsBool()
+                && character.GetShaderParameter("fox").AsGodotObject() is Texture2D,
+                household+" lit animation in room");
+            await Capture(name+"_entry");
             var mesh=root.GetNode<MeshInstance3D>("Interior/Model");
             Check(mesh.Mesh is ArrayMesh,household+" authored furnished model");
             for(int i=0;i<mesh.Mesh.GetSurfaceCount();i++)
@@ -136,6 +160,20 @@ public partial class ForestInteriorValidation : Node
                 await WalkTo(Vector3.Zero);
             }
             await Capture(name);
+            var surface=(ShaderMaterial)mesh.MaterialOverride;
+            var film=(ShaderMaterial)mesh.GetNode<MeshInstance3D>("WindowLight").MaterialOverride;
+            var clock=ModuleSystem.GetModule<ITimeOfDayModule>().Clock;
+            var date=clock.State;
+            root.FindChild("Midnight",true,false).EmitSignal(BaseButton.SignalName.Pressed);
+            await Frames(6);
+            Check(surface.GetShaderParameter("day").AsSingle()<.01f && film.GetShaderParameter("day").AsSingle()<.01f
+                && character.GetShaderParameter("day").AsSingle()<.01f,
+                household+" midnight interior and window illumination");
+            CheckLighting(true);
+            await Capture(name+"_night");
+            clock.SetDate(date.Day,date.Hour);
+            await Frames(6);
+            Check(surface.GetShaderParameter("day").AsSingle()>.99f,household+" daytime exposure restored");
             var returnPortal=root.GetNode<GameObject3D>("TownPortal");
             var exit=returnPortal.GetComponent<WorldTransitionComponent3D>();
             Check(exit.TargetLevel.Id==forest.Id,household+" return targets the forest");
@@ -143,6 +181,11 @@ public partial class ForestInteriorValidation : Node
             await ToSignal(GetTree().CreateTimer(.8),SceneTreeTimer.SignalName.Timeout);
             await WalkTo(returnPortal.GetNode<Marker3D>("UsePosition").GlobalPosition,destination);
             await ReadyLevel(forest.Id);
+            CheckLighting(false);
+            Check(actor.MaterialOverride is ShaderMaterial outdoors && outdoors!=character
+                && !outdoors.GetShaderParameter("interior").AsBool()
+                && outdoors.GetShaderParameter("fox").AsGodotObject() is Texture2D,
+                household+" restores forest character lighting");
             Check((_world.Player.GlobalPosition-returnPosition).Length()<.20f,$"{household} returns to its own yard: expected={returnPosition}, actual={_world.Player.GlobalPosition}");
             if(household=="Host")
             {

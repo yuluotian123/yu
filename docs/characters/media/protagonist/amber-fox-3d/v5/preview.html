@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>琥珀狐 · 轻跃跑  /  V5</title>
+<style>
+:root{color-scheme:light;--c:#44271e;--muted:#836656;--rust:#9f4418;--gold:#ffbb55;--line:#e2cfbb;--sheet:#fcf7ef}
+*{box-sizing:border-box}body{margin:0;background:#f5ebdd;color:var(--c);font:14px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(94%,1350px);margin:auto;padding:14px 0 24px}
+header,nav,.controls,.views,.switch,.title,aside,.foot{display:flex;align-items:center}
+header,aside,.foot{justify-content:space-between}header{padding:3px 0 15px;border-bottom:1px solid var(--line)}
+.title{gap:14px}header svg{width:43px;height:43px}h1{font:700 27px/1.3 SimSun,serif;letter-spacing:.08em;margin:0}
+.small,.digits{font:600 12px/1.4 Consolas,monospace;letter-spacing:.08em;color:var(--rust)}.small{letter-spacing:.15em;font-size:11px}
+a,button{font:inherit;color:inherit}a{text-decoration:none;font-weight:600}button{border:0;background:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:18px}
+a:hover,button:hover{color:var(--rust)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+button[aria-pressed=true]{color:#fffaf1;background:var(--c)}header nav{gap:18px}header nav a:last-child{background:var(--gold);border-radius:7px;padding:7px 14px}
+aside{margin:13px 0;gap:10px;flex-wrap:wrap}.views,.switch{gap:3px}.views{flex-wrap:wrap}
+.stage{position:relative;background:var(--sheet);border-radius:15px;border:1px solid var(--line);overflow:hidden;box-shadow:0 6px 22px #43170009}
+canvas{display:block;width:auto;height:clamp(300px,calc(100svh - 277px),min(730px,52vw));max-width:100%;margin:auto;cursor:pointer}
+.stage.single canvas{height:clamp(320px,calc(100svh - 277px),min(760px,104vw))}
+#notice{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--sheet);padding:15px;border-radius:12px;min-width:16em;text-align:center}
+.corner{position:absolute;left:20px;top:18px;pointer-events:none;color:var(--muted);font:600 12px Consolas,monospace;letter-spacing:.07em}
+.controls{gap:12px;padding:11px 18px;border-top:1px solid #ecdccc;background:#fffaf4}
+#play{background:var(--gold);font-weight:bold;border-radius:50%;width:40px;height:40px;padding:0;font-family:Arial,sans-serif;font-size:16px}.controls button{font-size:17px;padding:4px}
+#bar{accent-color:var(--rust);min-width:0;flex:1;cursor:pointer;height:30px;margin:0}
+#frame{font-size:14px;min-width:67px;text-align:center}#phase{font-weight:bold;min-width:70px;text-align:center}
+.foot{gap:10px;color:var(--muted);font-size:13px;flex-wrap:wrap;padding:14px 0}
+kbd{background:#fff8ec;border:1px solid #dac3ac;border-bottom-width:2px;border-radius:5px;padding:1px 5px}
+@media(max-width:770px){.small,.corner,.help{display:none}h1{font-size:21px}.title{gap:7px}header svg{width:32px;height:32px}header nav{font-size:12px;gap:12px}header nav a:last-child{padding:6px 9px}aside{justify-content:center;gap:4px;margin:8px auto}.controls{padding:9px;gap:5px}.controls button{font-size:15px}#play{width:32px;height:32px}button{padding:6px 9px;font-size:13px}.stage:not(.single) canvas{height:auto;width:100%}.stage.single canvas{height:auto;width:min(100%,54svh)}#phase{font-size:12px;min-width:0}#frame{min-width:0;font-size:12px}.foot{font-size:12px;justify-content:center}}
+@media(max-width:425px){.title svg{display:none}#phase{display:none}.views{justify-content:center}header nav{gap:8px}header nav a:first-child{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="title">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#653324" d="M4 3 20 14h8L44 3l-3 21 4 6-21 15L3 30l4-6Z"/><path fill="#ffbb55" d="m7 10 12 9 5-2 5 2 12-9-2 14 4 5-19 14L5 29l4-5Z"/><path fill="#fff6e9" d="m6 28 12 2 6 8 6-8 12-2-18 15Z"/><path fill="#653324" d="m13 24 7 3-1 2-6-3zm22 0-7 3 1 2 6-3zM20 37h8l-4 4z"/></svg>
+<h1>琥珀狐 · 轻跃跑</h1><span class="small">AMBER FOX &nbsp; / &nbsp; 05</span></div>
+<nav><a href="../v4/compare.html">V4 设定</a><a href="AmberFox-run.mp4">视频 ↗</a><a href="AmberFox-v5.blend" download>Blender 工程 ↓</a></nav></header>
+<aside>
+<nav class="views" aria-label="机位">
+<button data-cam="Spring,Side" aria-pressed="true">双机位</button><button data-cam="Spring">斜前</button><button data-cam="Side">侧面</button><button data-cam="Front">正面</button><button data-cam="Back">背面</button><button data-cam="Front,Back">正背对照</button>
+</nav>
+<nav class="switch" aria-label="速度"><button data-rate=".25">0.25×</button><button data-rate=".5">0.5×</button><button data-rate="1" aria-pressed="true">1×</button></nav>
+</aside>
+<section class="stage" id="stage">
+<canvas id="screen" width="1280" height="720" aria-label="琥珀狐的 Blender 跑步动画"></canvas>
+<div class="corner">32 FRAMES &nbsp; / &nbsp; 48 FPS</div>
+<div id="notice" role="status">载入跑步动作…</div>
+<div class="controls">
+<button id="play" title="播放或暂停" aria-label="暂停">Ⅱ</button><button id="back" aria-label="前一帧" title="前一帧">◀</button><button id="next" aria-label="后一帧" title="后一帧">▶</button>
+<output id="frame" class="digits">01 / 32</output>
+<input id="bar" type="range" aria-label="当前帧" min="1" max="32" step="1" value="1">
+<output id="phase">左脚落地</output>
+</div></section>
+<div class="foot"><span>原地循环与向前跑共用步态，每圈两步，位移版每圈前进 2.52 米。</span><span class="help"><kbd>空格</kbd> 播放或暂停　<kbd>←</kbd> <kbd>→</kbd> 逐帧查看</span></div>
+</main>
+<script>
+const get=id=>document.getElementById(id)
+const surface=get('screen'),ctx=surface.getContext('2d'),bar=get('bar')
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,rate=1,clock=0,previous=0,last=-1
+let views=matchMedia('(max-width: 560px)').matches?['Spring']:['Spring','Side']
+const images={}
+function press(attr,v){
+ for(const el of document.querySelectorAll('['+attr+']'))el.setAttribute('aria-pressed',String(el.getAttribute(attr)===v))
+}
+function draw(){
+ const t=Math.floor(clock)%32,j=t%16
+ if(t===last||!views.every(v=>images[v]?.naturalWidth))return
+ last=t
+ views.forEach((v,k)=>ctx.drawImage(images[v],(t%8)*640,Math.floor(t/8)*720,640,720,k*640,0,640,720))
+ get('notice').hidden=true
+ get('frame').textContent=String(t+1).padStart(2,'0')+' / 32'
+ get('phase').textContent=j>10?'腾空':(t<16?'左脚':'右脚')+(j===0?'落地':j<=4?'缓冲':j<9?'支撑':'蹬离')
+ bar.value=t+1
+}
+function camera(key){
+ views=key.split(',')
+ surface.width=640*views.length
+ get('stage').classList.toggle('single',views.length===1)
+ press('data-cam',key)
+ last=-1
+ get('notice').hidden=false
+ draw()
+}
+function toggle(v){
+ playing=v
+ get('play').textContent=playing?'Ⅱ':'▶'
+ get('play').setAttribute('aria-label',playing?'暂停':'播放')
+ previous=0
+}
+function seek(n){toggle(false);clock=(n+32)%32;draw()}
+function tick(now){
+ if(playing&&previous&&views.every(v=>images[v]?.naturalWidth))clock=(clock+(now-previous)*rate*.048)%32
+ previous=now
+ draw()
+ requestAnimationFrame(tick)
+}
+for(const b of document.querySelectorAll('[data-cam]'))b.onclick=()=>camera(b.dataset.cam)
+for(const b of document.querySelectorAll('[data-rate]'))b.onclick=()=>{rate=Number(b.dataset.rate);press('data-rate',b.dataset.rate)}
+get('play').onclick=surface.onclick=()=>toggle(!playing)
+get('back').onclick=()=>seek(Math.floor(clock)-1)
+get('next').onclick=()=>seek(Math.floor(clock)+1)
+bar.oninput=()=>seek(Number(bar.value)-1)
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle(!playing)}
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();seek(Math.floor(clock)+(e.key==='ArrowLeft'?-1:1))}
+})
+document.addEventListener('visibilitychange',()=>{previous=0})
+camera(views.join(','))
+toggle(playing)
+for(const v of ['Spring','Side','Front','Back']){
+ const im=images[v]=new Image()
+ im.onload=draw
+ im.onerror=()=>{get('notice').textContent='请保留 frames 目录，或使用上方的视频链接。';get('notice').hidden=false}
+ im.src='frames/'+v+'.webp'
+}
+requestAnimationFrame(tick)
+</script>
+</body>
+</html>

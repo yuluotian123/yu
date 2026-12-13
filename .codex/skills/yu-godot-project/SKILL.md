@@ -38,7 +38,8 @@ Put game art under one type-first tree; use domain subfolders such as town, envi
 
 ## Workflow
 
-- 涉及主角设定、外观、动作或玩法的任务，先阅读 `docs/characters/protagonist.md` 及其中的新需求。完成后同步设定图、动作 GIF、参数和改动记录，保留用户未处理的原始需求。主角当前仅使用大剑；跳跃文档只保留完整动作，不展示分段版本。
+- 涉及主角设定、外观、动作或玩法的任务，先阅读[主角档案](../../../docs/characters/protagonist.md)及其中的新需求。绘制静态主角时，优先使用用户本次指定的原画，默认对照[项目主角原画](../../../assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/sources/maincharacter-optimized-v2.png)。画风与造型依照 `generate-pixel-block-characters`。
+- 修改静态设定时，同步受影响的设定图和文字。修改动作资源或玩法时，再同步相应动作预览、参数与改动记录。保留用户未处理的原始需求。主角当前仅使用大剑。跳跃文档只保留完整动作。
 
 - Start by searching with `rg` and reading the nearby implementation before editing.
 - Load `../../../docs/architecture/project.md` when you need the project layout, build targets, namespaces, or subsystem entry points.

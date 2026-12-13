@@ -27,6 +27,7 @@ func run() -> void:
 	for asset: Dictionary in manifest.assets:
 		var doc := GLTFDocument.new()
 		var state := GLTFState.new()
+		state.handle_binary_image_mode = GLTFState.HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED
 		assert(doc.append_from_file(LIB.MODELS+asset.file,state) == OK)
 		var source := doc.generate_scene(state)
 		var meshes := source.find_children("*","MeshInstance3D",true,false)

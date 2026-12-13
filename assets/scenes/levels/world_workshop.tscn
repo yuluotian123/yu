@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c48to2pjjyor7"]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/02_host.Pitcher.res" id="pitcher_mesh"]
+[ext_resource type="Script" path="res://scripts/gamelogic/rendering/HearthInteriorComponent3D.cs" id="hearth_script"]
 [ext_resource type="Resource" uid="uid://c60nrvv1uf412" path="res://assets/resources/world/levels/world_workshop.tres" id="3_kl1ku"]
 [ext_resource type="NavigationMesh" path="res://assets/resources/world/navigation/forest_village_interiors/02_host.tres" id="6_85it7"]
 [ext_resource type="Resource" uid="uid://tvvnn53j7lvu" path="res://assets/resources/world/levels/forest_town_level.tres" id="10_k335l"]
@@ -12,24 +14,22 @@
 [ext_resource type="Script" uid="uid://ck7kt1crja8by" path="res://scripts/gamelogic/world/components/WorldStockComponent3D.cs" id="18_fsks3"]
 [ext_resource type="Script" uid="uid://dgcnyfdrn8fih" path="res://scripts/gamelogic/world/components/WorldUsageCapacityComponent3D.cs" id="19_85it7"]
 [ext_resource type="Script" uid="uid://cwxgjh08tnovp" path="res://scripts/gamelogic/world/components/WorldOpeningHoursComponent3D.cs" id="20_ofgid"]
-[ext_resource type="Material" path="res://assets/materials/environment/forest_village/interiors/wood.tres" id="21_03cug"]
-[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_town/crate.mesh.res" id="22_nr050"]
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/02_host.Chest.res" id="22_nr050"]
 [ext_resource type="Script" uid="uid://54cu81pa7exo" path="res://scripts/gamelogic/world/components/WorldLiquidComponent3D.cs" id="23_q4e3v"]
-[ext_resource type="Shader" path="res://assets/shaders/town/town_toon.gdshader" id="25_0h7eh"]
 [ext_resource type="PackedScene" path="res://assets/scenes/environment/forest_village/interiors/02_host.tscn" id="25_ofgid"]
-[ext_resource type="Texture2D" path="res://assets/textures/environment/forest_village/houses/painterly_house_atlas_v3.res" id="26_dpbfg"]
-[ext_resource type="Texture2D" path="res://assets/textures/rendering/ggx_energy.res" id="27_ve1bi"]
-[ext_resource type="Texture2D" path="res://assets/textures/environment/forest_village/houses/painterly_house_atlas_v3_normal.res" id="28_fn6g0"]
-[ext_resource type="Texture2D" path="res://assets/textures/environment/forest_village/houses/painterly_house_atlas_v3_roughness.res" id="29_idqy4"]
 [ext_resource type="Script" uid="uid://bvu87kbykbhnp" path="res://scripts/gamelogic/ai/runtime/AiWorldComponent3D.cs" id="ai"]
 [ext_resource type="Script" uid="uid://b4n2camra5xqy" path="res://scripts/gamelogic/camera/SceneCameraComponent3D.cs" id="camera"]
-[ext_resource type="Resource" uid="uid://d3j7g4vybewnk" path="res://assets/resources/camera/hd2d_free_3d.tres" id="camera_profile"]
+[ext_resource type="Resource" path="res://assets/resources/camera/hearth.tres" id="camera_profile"]
 [ext_resource type="Script" uid="uid://cpqin6xd785ir" path="res://scripts/gamelogic/gameobject/Component3D.cs" id="component"]
 [ext_resource type="Script" uid="uid://2wsybt7iy6nd" path="res://scripts/gamelogic/world/components/WorldLevelContextComponent3D.cs" id="context"]
 [ext_resource type="PackedScene" uid="uid://b66h2k1q55477" path="res://assets/scenes/ui/runtime_gm.tscn" id="gm"]
 [ext_resource type="Script" uid="uid://b8lrfl22s2bfx" path="res://scripts/gamelogic/gameobject/GameObject3D.cs" id="host"]
 [ext_resource type="Script" uid="uid://ds7blco3fe604" path="res://scripts/gamelogic/world/components/WorldSpawnPointComponent3D.cs" id="spawn"]
 [ext_resource type="Script" uid="uid://dym3osxbqgwj8" path="res://scripts/gamelogic/world/components/WorldTransitionComponent3D.cs" id="transition"]
+
+[sub_resource type="Resource" id="hearth"]
+script = ExtResource("hearth_script")
+PanLimits = Vector2(0.68, 0.93)
 
 [sub_resource type="Resource" id="Resource_ve1bi"]
 script = ExtResource("context")
@@ -47,8 +47,8 @@ script = ExtResource("camera")
 FramingOriginPath = NodePath("../CameraFramingTarget")
 Profile = ExtResource("camera_profile")
 UseComponentFraming = true
-CameraOffset = Vector3(0, 5.2, 7.2)
-CameraRotationDegrees = Vector3(-36, 0, 0)
+CameraOffset = Vector3(0, 2.149, 4.78)
+CameraRotationDegrees = Vector3(-21.0, 0, 0)
 
 [sub_resource type="Resource" id="Resource_plst4"]
 script = ExtResource("transition")
@@ -113,77 +113,6 @@ script = ExtResource("23_q4e3v")
 [sub_resource type="Resource" id="Resource_dpbfg"]
 script = ExtResource("17_gi7gi")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kek8q"]
-resource_name = "Forest village interiors · Plaster"
-render_priority = 0
-shader = ExtResource("25_0h7eh")
-shader_parameter/weather_wetness = 0.0
-shader_parameter/weather_puddles = 0.0
-shader_parameter/weather_puddles_enabled = false
-shader_parameter/weather_puddle_coverage = 0.55
-shader_parameter/weather_puddle_scale = 0.85
-shader_parameter/weather_darkening = 0.24
-shader_parameter/weather_wet_roughness = 0.14
-shader_parameter/weather_puddle_roughness = 0.045
-shader_parameter/weather_wet_specular = 0.6
-shader_parameter/weather_rain = 0.0
-shader_parameter/weather_ripple_strength = 0.14
-shader_parameter/weather_ripple_scale = 1.7
-shader_parameter/weather_ripple_speed = 1.35
-shader_parameter/weather_snow = 0.0
-shader_parameter/weather_snow_color = Color(0.91, 0.95, 1, 1)
-shader_parameter/weather_snow_roughness = 0.86
-shader_parameter/weather_time = 0.0
-shader_parameter/wet_darkening_strength = 0.75
-shader_parameter/wet_film_strength = 0.13
-shader_parameter/wet_roughness_min = 0.82
-shader_parameter/wet_specular_scale = 1.0
-shader_parameter/wet_puddle_coverage_scale = 1.0
-shader_parameter/ggx_energy_lut = ExtResource("27_ve1bi")
-shader_parameter/toon_strength = 1.0
-shader_parameter/toon_softness = 0.22
-shader_parameter/painterly_strength = 0.92
-shader_parameter/painterly_light_wrap = 0.55
-shader_parameter/painterly_dapple_strength = 0.0
-shader_parameter/painterly_dapple_scale = 0.18
-shader_parameter/painterly_shadow_lift = 0.4
-shader_parameter/painterly_path_clearance = 0.0
-shader_parameter/painterly_atlas = ExtResource("26_dpbfg")
-shader_parameter/base_color = Color(0.50888133, 0.38642943, 0.21223073, 1)
-shader_parameter/use_texture = true
-shader_parameter/albedo_texture = ExtResource("26_dpbfg")
-shader_parameter/texture_average = Vector3(0.93, 0.93, 0.93)
-shader_parameter/texture_detail = 0.7
-shader_parameter/use_vertex_color = false
-shader_parameter/use_vertex_coverage = false
-shader_parameter/vertex_coverage_cutoff = 0.32
-shader_parameter/use_ground_contact = false
-shader_parameter/ground_contact_rect = Vector4(0, 0, 1, 1)
-shader_parameter/ground_contact_from_vertex = false
-shader_parameter/ground_contact_height = 0.38
-shader_parameter/ground_contact_strength = 1.0
-shader_parameter/color_saturation = 1.02
-shader_parameter/uv_scale = Vector2(0.23, 0.23)
-shader_parameter/uv_offset = Vector2(0.01, 0.76)
-shader_parameter/emission_color = Vector3(0, 0, 0)
-shader_parameter/emission_luminance_units = false
-shader_parameter/emission_intensity = 1.0
-shader_parameter/surface_roughness = 1.0
-shader_parameter/surface_metallic = 0.0
-shader_parameter/specular_strength = 0.08
-shader_parameter/use_orm_texture = false
-shader_parameter/use_roughness_texture = true
-shader_parameter/roughness_texture = ExtResource("29_idqy4")
-shader_parameter/ao_light_affect = 0.0
-shader_parameter/use_normal_texture = true
-shader_parameter/normal_texture = ExtResource("28_fn6g0")
-shader_parameter/normal_scale = 0.28
-
-[sub_resource type="CylinderMesh" id="bottle_mesh"]
-top_radius = 0.12
-bottom_radius = 0.15
-height = 0.5
-
 [sub_resource type="CylinderShape3D" id="bottle_shape"]
 height = 0.5
 radius = 0.15
@@ -194,12 +123,12 @@ radius = 0.95
 
 [sub_resource type="Environment" id="Environment_qk0c1"]
 background_mode = 1
-background_color = Color(0.13, 0.17, 0.17, 1)
+background_color = Color(0.054, 0.034, 0.065, 1)
 background_intensity = 1800.0
 ambient_light_source = 2
 ambient_light_color = Color(0.66, 0.73, 0.73, 1)
 ambient_light_energy = 0.75
-tonemap_mode = 2
+tonemap_mode = 0
 
 [sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_ppkvo"]
 exposure_aperture = 8.0
@@ -231,12 +160,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 [node name="CameraRig" type="Node3D" parent="." unique_id=1243985191]
 process_priority = 100
 script = ExtResource("host")
-Components = Array[ExtResource("component")]([SubResource("camera")])
+Components = Array[ExtResource("component")]([SubResource("camera"), SubResource("hearth")])
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=1185930094]
-transform = Transform3D(1, 0, 0, 0, 0.809017, 0.58778524, 0, -0.58778524, 0.809017, 0, 5.72, 7.2)
+transform = Transform3D(1, 0, 0, 0, 0.9335804, 0.3583679, 0, -0.3583679, 0.9335804, 0, 2.669, 4.78)
 current = true
-fov = 47.0
+fov = 39.8
 near = 0.03
 far = 40.0
 
@@ -271,8 +200,7 @@ metadata/_world_placement = "4b208b24b610436cbc5b418b7cc0c455"
 transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0.22, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Storage/Body" unique_id=1440899462]
-transform = Transform3D(2.0833335, 0, 0, 0, 2.0408163, 0, 0, 0, 1.8691587, 0, -0.4897959, 0)
-material_override = ExtResource("21_03cug")
+transform = Transform3D(2.2727273, 0, 0, 0, 2.2727273, 0, 0, 0, 2.2727273, 0, 0, 0)
 mesh = ExtResource("22_nr050")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Storage/Body" unique_id=269419005]
@@ -300,8 +228,7 @@ metadata/_world_placement = "03b5672e717f455a9e7ede84e5a10b04"
 transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0.22, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="StorageCopy/Body" unique_id=1702458042]
-transform = Transform3D(2.0833335, 0, 0, 0, 2.0408163, 0, 0, 0, 1.8691587, 0, -0.4897959, 0)
-material_override = ExtResource("21_03cug")
+transform = Transform3D(2.2727273, 0, 0, 0, 2.2727273, 0, 0, 0, 2.2727273, 0, 0, 0)
 mesh = ExtResource("22_nr050")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StorageCopy/Body" unique_id=1852883842]
@@ -329,8 +256,7 @@ metadata/_world_placement = "ea0383a6f51c4d1bb92086dcac699d2c"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Bottle/Body" unique_id=315835767]
-material_override = SubResource("ShaderMaterial_kek8q")
-mesh = SubResource("bottle_mesh")
+mesh = ExtResource("pitcher_mesh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bottle/Body" unique_id=1962202126]
 shape = SubResource("bottle_shape")
@@ -353,8 +279,10 @@ metadata/theme = "交易柜台、货架与客居床位"
 metadata/cutaway_interior = true
 
 [node name="ExitSign" type="Label3D" parent="." unique_id=811562329]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.12, 2.28)
-pixel_size = 0.003
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.58, 2.28)
+render_priority = 116
+outline_render_priority = 115
+pixel_size = 0.00265
 billboard = 1
 text = "出门"
 
@@ -366,7 +294,7 @@ camera_attributes = SubResource("CameraAttributesPhysical_ppkvo")
 
 [node name="WindowDaylight" type="DirectionalLight3D" parent="EnvironmentRig" unique_id=133999578]
 transform = Transform3D(0.88294756, 0.36994863, -0.2890356, 0, 0.6156615, 0.7880107, 0.46947157, -0.6957722, 0.5435968, 0, 0, 0)
-light_intensity_lux = 11000.0
+light_intensity_lux = 4100.0
 light_color = Color(0.83, 0.91, 1, 1)
 shadow_enabled = true
 directional_shadow_max_distance = 18.0

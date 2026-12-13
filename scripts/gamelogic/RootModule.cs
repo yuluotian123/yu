@@ -16,8 +16,6 @@ public sealed partial class RootModule : Node
     public GameState GameState{ get; private set; }
 
 
-    private const int DEFAULT_DPI = 96; // default windows dpi
-
     [Export]
     private int frameRate = 120;
 

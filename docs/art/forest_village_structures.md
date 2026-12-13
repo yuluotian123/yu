@@ -1,6 +1,6 @@
 # 森林聚落栅栏与木桥
 
-正式森林关卡共享的聚落环境已替换 24 段院落、生产区栅栏和一座溪流木桥。使用与十户房屋相同的暖褐旧木、浅木、苔灰石和暗铁配色及手绘材质图集，保留森林中的原生光照、DDGI、雨雪和相机材质协议。
+白盒聚落环境已替换 24 段院落、生产区栅栏和一座溪流木桥。使用与六户房屋相同的暖褐旧木、浅木、苔灰石和暗铁配色及手绘材质图集，保留森林中的原生光照、DDGI、雨雪和相机材质协议。
 
 栅栏由带斜切帽的倒角木柱、两道横梁、交替方向的斜撑和方形铁钉组成。木柱每个 216 三角面；两种两米栏片各 1,188 三角面，按原始端点分段缩放。木纹沿构件长轴展开，底部以顶点色混入少量苔绿。院落开口、两道简化横栏碰撞及原有端点保持一致。
 
@@ -21,6 +21,6 @@
 1. Blender 后台执行 `build_structures.py`，输出四个 GLB 和独立源文件。
 2. 项目 Godot 执行 `--headless --path . --script res://scripts/tools/art/forest_village_structures/import_structures.gd`，生成共享材质、四个 LOD 网格和木桥预制场景。
 3. 执行 `apply_structures.gd`，按保存的端点替换栅栏，并替换桥梁实例；可重复执行。只更新聚落中的这些结构。
-4. 执行既有 `forest_village_whitebox/rebuild_navigation.gd`，刷新导航并检查 13 条连接。完整 `build_village.gd` 已调用同一结构装配库，重建布局时继续使用正式模型。
+4. 执行既有 `forest_village_whitebox/rebuild_navigation.gd`，刷新导航并检查 9 条连接。完整 `build_village.gd` 已调用同一结构装配库，重建布局时继续使用正式模型。
 
-普通 Vulkan 渲染进程执行 `validate_structures.gd`，检查独立模型、桥底、实际森林中的栅栏与桥梁、固定光照下的法线开关对照、场景独立天气材质和雨雪状态，并用角色同尺寸胶囊体双向走过木桥。截图位于 `.godot/forest-village-structures/`；原生 `validate_village.gd` 的 60 项通行检查通过，重烘后导航含 2,567 个多边形，13 条连接通过。C# 构建 0 错误，8 个既有警告。
+普通 Vulkan 渲染进程执行 `validate_structures.gd`，检查独立模型、桥底、实际森林中的栅栏与桥梁、固定光照下的法线开关对照、场景独立天气材质和雨雪状态，并用角色同尺寸胶囊体双向走过木桥。截图位于 `.godot/forest-village-structures/`；原生 `validate_village.gd` 的 48 项通行检查通过，重烘后导航含 2,398 个多边形，9 条连接通过。

@@ -35,7 +35,7 @@ func run() -> void:
 	NavigationServer3D.free_rid(region)
 	NavigationServer3D.free_rid(map)
 	preload("res://scripts/tools/art/forest_town/material_palette.gd").new().save_resource(nav,NAV)
-	print("VILLAGE_NAVIGATION_SAVED: ",nav.get_polygon_count()," polygons; cell height=",nav.cell_height,"; 13 routes connected; resident floor=",floor_point.y)
+	print("VILLAGE_NAVIGATION_SAVED: ",nav.get_polygon_count()," polygons; cell height=",nav.cell_height,"; ",targets.size()," routes connected; resident floor=",floor_point.y)
 	village.queue_free()
 	await process_frame
 	quit()

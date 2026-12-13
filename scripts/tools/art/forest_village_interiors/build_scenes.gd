@@ -80,7 +80,7 @@ func import_models(manifest: Dictionary) -> void:
 	assert(doc.append_from_file(MODEL+"forest_village_interiors.glb",state) == OK)
 	var source := doc.generate_scene(state)
 	var meshes := source.find_children("*","MeshInstance3D",true,false)
-	assert(meshes.size() == 10)
+	assert(meshes.size() == 6)
 	for asset: Dictionary in manifest.assets:
 		var found: MeshInstance3D
 		for node: MeshInstance3D in meshes:
@@ -103,9 +103,9 @@ func import_models(manifest: Dictionary) -> void:
 		prefab.set_meta("household",asset.household)
 		prefab.set_meta("theme",asset.theme)
 		prefab.set_meta("cutaway_interior",true)
-		var visual := MeshInstance3D.new()
+		# The Blender layout is the collision source. The furnished mesh is baked separately.
+		var visual: MeshInstance3D = load(ROOMS+"hearth/"+asset.name+".tscn").instantiate()
 		visual.name = "Model"
-		visual.mesh = load(MODEL+asset.name+".mesh.res")
 		prefab.add_child(visual)
 		var body := StaticBody3D.new()
 		body.name = "Collision"
@@ -135,12 +135,12 @@ func lighting(level: Node3D, asset: Dictionary) -> void:
 	world.name = "WorldEnvironment"
 	world.environment = Environment.new()
 	world.environment.background_mode = Environment.BG_COLOR
-	world.environment.background_color = Color(.13,.17,.17)
+	world.environment.background_color = Color(.054,.034,.065)
 	world.environment.background_intensity = 1800.0
 	world.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	world.environment.ambient_light_color = Color(.66,.73,.73)
 	world.environment.ambient_light_energy = .75
-	world.environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	world.environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	world.camera_attributes = CameraAttributesPhysical.new()
 	(world.camera_attributes as CameraAttributesPhysical).exposure_shutter_speed = 30.0
 	(world.camera_attributes as CameraAttributesPhysical).exposure_aperture = 8.0
@@ -148,7 +148,7 @@ func lighting(level: Node3D, asset: Dictionary) -> void:
 	var daylight := DirectionalLight3D.new()
 	daylight.name = "WindowDaylight"
 	daylight.rotation_degrees = Vector3(-52,-28,0)
-	daylight.light_intensity_lux = 11000
+	daylight.light_intensity_lux = 4100
 	daylight.light_color = Color(.83,.91,1.0)
 	daylight.shadow_enabled = true
 	daylight.directional_shadow_max_distance = 18
@@ -218,26 +218,32 @@ func scene_for(asset: Dictionary, definition: Resource) -> Node3D:
 	library.configure(level.get_node("TownPortal"),load("res://assets/resources/world/levels/forest_town_level.tres"),"from_workshop" if legacy else "from_house_"+String(asset.household).to_snake_case(),"from_town",at,Transform3D(Basis.IDENTITY,spawn))
 	var exit_label := Label3D.new()
 	exit_label.name = "ExitSign"
-	exit_label.position = Vector3(.70,1.12,float(asset.depth)/2-.12)
+	exit_label.position = Vector3(.58,.58,float(asset.depth)/2-.12)
 	exit_label.text = "出门"
 	exit_label.font_size = 32
-	exit_label.pixel_size = .003
+	exit_label.pixel_size = .00265
+	exit_label.render_priority = 116
+	exit_label.outline_render_priority = 115
 	exit_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	level.add_child(exit_label)
 	var camera: Camera3D = level.get_node("CameraRig/Camera3D")
-	camera.position = Vector3(0,5.72,7.2)
-	camera.rotation_degrees = Vector3(-36,0,0)
+	camera.position = Vector3(0,2.669,4.78)
+	camera.rotation_degrees = Vector3(-21,0,0)
 	camera.current = true
-	camera.fov = 47
+	camera.fov = 39.8
 	camera.near = .03
 	camera.far = 40
 	var controller := library.component(level.get_node("CameraRig"),"SceneCameraComponent3D")
-	controller.set("Profile",load("res://assets/resources/camera/hd2d_free_3d.tres"))
+	controller.set("Profile",load("res://assets/resources/camera/hearth.tres"))
 	controller.set("FramingOriginPath",NodePath("../CameraFramingTarget"))
 	controller.set("UseComponentFraming",true)
-	controller.set("CameraOffset",Vector3(0,5.2,7.2))
-	controller.set("CameraRotationDegrees",Vector3(-36,0,0))
-	level.get_node("CameraRig").process_priority = 100
+	controller.set("CameraOffset",Vector3(0,2.149,4.78))
+	controller.set("CameraRotationDegrees",Vector3(-21,0,0))
+	var camera_host := level.get_node("CameraRig")
+	var art := behavior("rendering/HearthInteriorComponent3D")
+	art.set("PanLimits",Vector2(float(asset.width)*.5-1.52,.93))
+	camera_host.set("Components",[controller,art])
+	camera_host.process_priority = 100
 	lighting(level,asset)
 	if legacy:
 		level.get_node("Storage").position = Vector3(1.75,0,1.76)
@@ -249,22 +255,16 @@ func scene_for(asset: Dictionary, definition: Resource) -> Node3D:
 			storage.get_node("Body").scale = Vector3(.44,.44,.44)
 			storage.get_node("Body").position.y = .22
 			var crate_visual: MeshInstance3D = storage.get_node("Body/Mesh")
-			crate_visual.mesh = load("res://assets/models/environment/forest_town/crate.mesh.res")
-			var bounds := crate_visual.mesh.get_aabb()
-			crate_visual.scale = Vector3.ONE/bounds.size
-			crate_visual.position = -bounds.get_center()*crate_visual.scale
-			crate_visual.visible = true
-			crate_visual.material_override = mats.Wood
+			crate_visual.mesh = load(MODEL+"hearth/02_host.Chest.res")
+			crate_visual.scale = Vector3.ONE/.44
+			crate_visual.position = Vector3.ZERO
+			crate_visual.material_override = null
 			storage.get_node("UsePosition").position = Vector3(-.65,0,.12)
 		level.get_node("Bottle").position = Vector3(0,0,-2.0)
 		level.get_node("Bottle").scene_file_path = ""
 		var bottle_mesh: MeshInstance3D = level.get_node("Bottle/Body/Mesh")
-		var pottery: ShaderMaterial = mats.Plaster.duplicate()
-		pottery.set_shader_parameter("use_vertex_color",false)
-		pottery.set_shader_parameter("base_color",Color("bda77f").srgb_to_linear())
-		pottery.set_shader_parameter("uv_scale",Vector2(.23,.23))
-		pottery.set_shader_parameter("uv_offset",Vector2(.01,.76))
-		bottle_mesh.material_override = pottery
+		bottle_mesh.mesh = load(MODEL+"hearth/02_host.Pitcher.res")
+		bottle_mesh.material_override = null
 	level.set_meta("household",asset.household)
 	level.editor_description = asset.display_name+"室内："+asset.theme+"。正门往返，后侧封闭；屋顶和前墙按游戏镜头剖开。"
 	return level
@@ -312,10 +312,17 @@ func run() -> void:
 		save_scene(level,LEGACY if asset.household == "Host" else LEVELS+asset.name+".tscn")
 		level.free()
 	var forest: Node3D = load(FOREST).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
-	library.apply(forest)
-	save_scene(forest,FOREST)
+	# Only the whitebox derives entrances from Building/DoorAnchor.
+	# Glade's six portals have their own placements in the level scene.
+	if forest.has_node("Village/Households"):
+		library.apply(forest)
+		save_scene(forest,FOREST)
+	else:
+		for asset: Dictionary in manifest.assets:
+			var portal_path: String = "WorkshopPortal" if asset.household == "Host" else "HouseEntrances/"+asset.household
+			assert(forest.has_node("Village/Art/"+asset.household) and forest.has_node(portal_path), "Missing home: "+asset.household)
 	forest.free()
 	var compiler: RefCounted = load("res://scripts/tools/art/forest_village_interiors/ForestInteriorAuthoring.cs").new()
 	compiler.call("CompileWorld")
-	print("FOREST_INTERIORS_BUILT: ten furnished rooms, sealed rear walls, ten precise front doors; legacy storage retained")
+	print("FOREST_INTERIORS_BUILT: six furnished rooms, sealed rear walls, six precise front doors; legacy storage retained")
 	quit()

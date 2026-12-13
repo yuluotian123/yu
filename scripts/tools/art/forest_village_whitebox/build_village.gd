@@ -10,23 +10,18 @@ const TREE_MODELS := ["oak_broad","hornbeam_tall","oak_sweeping"]
 const SHRUB_MODELS := ["hazel_round","hazel_tall","woodland_low"]
 const HOUSE_MODELS := {
 	"Chief":["01_chief",1.0], "Host":["02_host",1.0],
-	"Smith":["03_smith",1.0], "Carpenter":["04_carpenter",1.0],
-	"Herbalist":["05_herbalist",1.0], "Forester":["06_forester",1.0],
+	"Smith":["03_smith",1.0],
 	"Gatherer":["07_gatherer",1.0], "FarmerEast":["08_farmer_east",1.0],
-	"FarmerWest":["09_farmer_west",1.0], "Smallholder":["10_smallholder",1.0]
+	"FarmerWest":["09_farmer_west",1.0]
 }
 const GROUND_MATERIAL := "res://assets/materials/environment/forest_town/ground.tres"
 const HOUSES := [
 	["Chief", "01 村长家", Vector3(-1,0,-18), Vector3(7.2,3.5,6.0), 0.0, "议事、调解、公共账册；门廊面向共同空地"],
 	["Host", "02 杂货与待客户", Vector3(-12,0,12), Vector3(7.5,3.1,6.0), 90.0, "入口附近接待来客；前店后宅，兼储货"],
 	["Smith", "03 工具修补户", Vector3(21,0,10), Vector3(6.0,2.8,5.2), -90.0, "村边修补农具；独立炉台与防火空地"],
-	["Carpenter", "04 木工户", Vector3(-24,0,-5), Vector3(6.4,2.8,5.6), 90.0, "接林道与村路；院内锯台和木料"],
-	["Herbalist", "05 草药照护户", Vector3(12,0,-18), Vector3(5.6,2.8,5.4), 0.0, "安静短巷中的家庭照护；后院种植草药"],
-	["Forester", "06 伐木户", Vector3(-23,0,-20), Vector3(5.8,2.7,5.4), 20.0, "林内家庭；后侧接生产林道"],
 	["Gatherer", "07 猎采户", Vector3(-12,0,-7), Vector3(5.6,2.7,5.2), 0.0, "兼采集、晾晒与季节劳动；邻里共用短巷"],
 	["FarmerEast", "08 东田农户", Vector3(11,0,20), Vector3(5.8,2.8,5.4), -90.0, "前门接村路，后院通向耕地"],
 	["FarmerWest", "09 西田农户", Vector3(-11,0,25), Vector3(6.0,2.8,5.6), 90.0, "与另一农户共享晒场、农具与田间路"],
-	["Smallholder", "10 小畜养户", Vector3(21,0,-6), Vector3(5.8,2.7,5.2), -90.0, "住宅与围栏分开；外缘草场兼少量蜂箱"]
 ]
 
 var mats: Dictionary = {}
@@ -365,7 +360,7 @@ func make_house(parent: Node, entry: Array) -> void:
 func build_environment() -> Node3D:
 	village = Node3D.new()
 	village.name = "ForestVillageWhitebox"
-	village.editor_description = "森林内部聚落白模：连续乔木林中的十户林隙住宅，以穿林小径连接公共井、议事处和家庭生产小院。"
+	village.editor_description = "森林内部聚落白模：连续乔木林中的六户林隙住宅，以穿林小径连接公共井、议事处和家庭生产小院。"
 	annotations = node(village,"Annotations")
 	annotations.visible = false
 	var land := node(village,"Terrain")
@@ -378,13 +373,9 @@ func build_environment() -> Node3D:
 	route(roads,"EasternServiceRoad",[Vector3(3,0,3),Vector3(11,0,5),Vector3(18,0,3),Vector3(25,0,5),Vector3(32,0,3),Vector3(48,0,3)],2.5)
 	route(roads,"WesternTimberRoad",[Vector3(2,0,1),Vector3(-6,0,0),Vector3(-13,0,2),Vector3(-18,0,1),Vector3(-20,0,-6),Vector3(-19,0,-11),Vector3(-30,0,-12),Vector3(-42,0,-11)],2.3)
 	route(roads,"NorthLane",[Vector3(3,0,-8),Vector3(7,0,-12),Vector3(12,0,-11),Vector3(17,0,-13),Vector3(21,0,-11)],1.8)
-	route(roads,"ForesterLane",[Vector3(-21.5,0,-15.9),Vector3(-20,0,-12),Vector3(-19,0,-8)],2.5)
-	route(roads,"HerbalistDoor",[Vector3(12,0,-13.7),Vector3(12,0,-11)],2.0)
 	route(roads,"GathererDoor",[Vector3(-12,0,-2.8),Vector3(-12,0,1)],2.2)
-	route(roads,"CarpenterDoor",[Vector3(-19.6,0,-5),Vector3(-18.7,0,-5)],2.4)
 	route(roads,"HostDoor",[Vector3(-7.4,0,12),Vector3(2,0,12)],3.0)
 	route(roads,"SmithDoor",[Vector3(16.8,0,10),Vector3(14,0,10),Vector3(14,0,3)],3.2)
-	route(roads,"SmallholderDoor",[Vector3(16.8,0,-6),Vector3(15,0,-6),Vector3(15,0,3)],2.5)
 	route(roads,"EastFarmDoor",[Vector3(6.7,0,20),Vector3(2,0,20)],2.8)
 	route(roads,"WestFarmDoor",[Vector3(-6.6,0,25),Vector3(2,0,25)],2.8)
 	route(roads,"FieldPath",[Vector3(-23,0,34),Vector3(-16,0,36),Vector3(-9,0,33),Vector3(2,0,34),Vector3(10,0,33),Vector3(18,0,35),Vector3(26,0,34)],1.8)
@@ -616,7 +607,7 @@ func build() -> void:
 	environment_scene.free()
 	var level: Node3D = load("res://scripts/gamelogic/gameobject/GameObject3D.cs").new()
 	level.name = "ForestVillageWhitebox"
-	level.editor_description = "F1总览 / F2平面 / F3步行 / L标注 / R回入口。10户独立白模。按设计假设组织家庭兼业、公共水井、短巷和生产通路。"
+	level.editor_description = "F1总览 / F2平面 / F3步行 / L标注 / R回入口。6户独立白模。按设计假设组织家庭兼业、公共水井、短巷和生产通路。"
 	var environment_instance: Node3D = load(ENV_PATH).instantiate()
 	environment_instance.name = "Village"
 	level.add_child(environment_instance)
@@ -691,7 +682,7 @@ func build() -> void:
 	hud.name = "HUD"
 	level.add_child(hud)
 	hud_label(hud,"Title","林中聚落 / 生活型白模",Vector2(28,22),30)
-	hud_label(hud,"Subtitle","连续森林 · 10 户林隙住宅 · 穿林小径",Vector2(30,65),17)
+	hud_label(hud,"Subtitle","连续森林 · 6 户林隙住宅 · 穿林小径",Vector2(30,65),17)
 	hud_label(hud,"ModeLabel","村落总览",Vector2(30,94),15)
 	var help := hud_label(hud,"Help","F1 总览    F2 平面    F3 步行    L 标注    R 回入口    |    WASD 移动 · 空格跳跃",Vector2.ZERO,16)
 	help.anchor_top = 1
@@ -702,5 +693,5 @@ func build() -> void:
 	add_component(level,"res://scripts/gamelogic/camera/BlockoutPreviewComponent3D.cs")
 	save_scene(level,LEVEL_PATH)
 	level.free()
-	print("FOREST_VILLAGE_WHITEBOX_BUILT: 10 households; ",LEVEL_PATH)
+	print("FOREST_VILLAGE_WHITEBOX_BUILT: 6 households; ",LEVEL_PATH)
 	quit()

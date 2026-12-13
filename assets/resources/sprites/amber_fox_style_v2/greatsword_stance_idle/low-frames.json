@@ -1,1442 +1,5762 @@
 [
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 0,
+    "video_frame": 0,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          102,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      59,
+      203,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 0,
-    "source_frame": 0,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      91,
-      173,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10046,
+    "sha256": "2aab8efc5d9cd47ea6bbcbbd286748c8786c3f18de4eeac0497657e02f58744b",
     "atlas_region": [
       0,
       0,
       320,
       384
-    ],
-    "sha256": "5b7feaa8bff81d5502ebc58550cb322d69b69f283e14b262007a31d8b585d872"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 1,
+    "video_frame": 1,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      61,
+      204,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      292
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 1,
-    "source_frame": 1,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      90,
-      173,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10044,
+    "sha256": "475244448de53c6c6cee4211bd096dde9efed9854307eafd08c608d7f435e1a7",
     "atlas_region": [
       320,
       0,
       320,
       384
-    ],
-    "sha256": "6839f5dab36fb0e9b048305a6f7797888f5ae2b60f0e64da3fd4d0dad31c24c5"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 2,
+    "video_frame": 2,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      61,
+      205,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      292
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 2,
-    "source_frame": 2,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      89,
-      173,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10045,
+    "sha256": "0cae9d0b0b55e209b5e0644ecb35e5daec2513dd6ed65fc21d2736e9c50aa1c1",
     "atlas_region": [
       640,
       0,
       320,
       384
-    ],
-    "sha256": "7fb79d466ff7ffee0f3e9c166d02c0f5c79f2e8b7166a44633a913dd7a52ef36"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 3,
+    "video_frame": 3,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          102,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      61,
+      204,
+      227,
+      347
+    ],
+    "guard": [
+      130,
+      292
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 3,
-    "source_frame": 3,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      89,
-      173,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10048,
+    "sha256": "5bf791663e314750b69b58f7c0d1c9ae2a5e9be4b80e09570494cbeed72acf69",
     "atlas_region": [
       960,
       0,
       320,
       384
-    ],
-    "sha256": "569d0c4d7f89c1e918bcae8e58b78ed774b63744463e7728333a709dca00e820"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 4,
+    "video_frame": 4,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      61,
+      204,
+      227,
+      347
+    ],
+    "guard": [
+      130,
+      292
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 4,
-    "source_frame": 4,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      89,
-      173,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10049,
+    "sha256": "059a59c2962677e2e46df95f4c93b50a1f9326127f8c431ac39f6dd370d5aada",
     "atlas_region": [
       1280,
       0,
       320,
       384
-    ],
-    "sha256": "ca06b149669e8004096ec7cb5dae8985be37b0cabfccfd2490f7be95f072a780"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 5,
+    "video_frame": 5,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      203,
+      226,
+      347
+    ],
+    "guard": [
+      131,
+      293
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 5,
-    "source_frame": 5,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      89,
-      173,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10026,
+    "sha256": "dd25aed2154742b88a4844800207b92ba89b6ed6c250a9230f2b959df686dd6c",
     "atlas_region": [
       1600,
       0,
       320,
       384
-    ],
-    "sha256": "298608efafe5ac8d43693046283593624d61d323b20c0254136f9b7020e307f0"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 6,
+    "video_frame": 6,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      204,
+      226,
+      347
+    ],
+    "guard": [
+      131,
+      294
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 6,
-    "source_frame": 6,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      89,
-      172,
-      246,
+      57,
+      202,
+      227,
       347
     ],
+    "opaque_pixels": 9971,
+    "sha256": "de4a8232dca18dfc2f831a314d8959933fc07cc5e97f86a194f9aaed7633f5e2",
     "atlas_region": [
       1920,
       0,
       320,
       384
-    ],
-    "sha256": "81aac37fbbf6eb70c0b3a8acb209f9570cc5e7fe566dec77bbea658faba70d64"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 7,
+    "video_frame": 7,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      203,
+      227,
+      347
+    ],
+    "guard": [
+      131,
+      294
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 7,
-    "source_frame": 7,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      89,
-      172,
-      246,
+      57,
+      202,
+      227,
       347
     ],
+    "opaque_pixels": 9956,
+    "sha256": "456f6df661d745d1499c4b94a06ac24598da9ead86c8fdd58bb8befffc4c9b6d",
     "atlas_region": [
       2240,
       0,
       320,
       384
-    ],
-    "sha256": "71fa6d06745ec488fffd67859aaabd0d6d3f22a9ec1531f2ee68e56f42888f1b"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 8,
+    "video_frame": 8,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      63,
+      202,
+      226,
+      347
+    ],
+    "guard": [
+      131,
+      293
+    ],
+    "tip": [
+      58,
+      321
+    ],
     "frame": 8,
-    "source_frame": 8,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      89,
-      172,
-      246,
+      59,
+      202,
+      227,
       347
     ],
+    "opaque_pixels": 9858,
+    "sha256": "80d76cf1e483b39b440f70d02b4d4e1b2edc9764ac469c500b885f95bd09d042",
     "atlas_region": [
       0,
       384,
       320,
       384
-    ],
-    "sha256": "75ebbeba5a9bf49a98b1e78278949e6f89b648627bdc32008581fe07d5f08304"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 9,
+    "video_frame": 9,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      65,
+      202,
+      227,
+      347
+    ],
+    "guard": [
+      131,
+      293
+    ],
+    "tip": [
+      58,
+      321
+    ],
     "frame": 9,
-    "source_frame": 9,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      89,
-      172,
-      246,
+      59,
+      201,
+      227,
       347
     ],
+    "opaque_pixels": 9797,
+    "sha256": "1fb430d4de04aca9d564f29d5f9d80e07701f863cf238058b4bcf45907786cbf",
     "atlas_region": [
       320,
       384,
       320,
       384
-    ],
-    "sha256": "a72f22743aa2d135db7f92c55f879d48a1c1e7221e7e0aeb2ec7b63d59e6b550"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 10,
+    "video_frame": 10,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      65,
+      199,
+      227,
+      347
+    ],
+    "guard": [
+      132,
+      293
+    ],
+    "tip": [
+      60,
+      322
+    ],
     "frame": 10,
-    "source_frame": 10,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      89,
-      172,
-      246,
+      61,
+      200,
+      227,
       347
     ],
+    "opaque_pixels": 9542,
+    "sha256": "d876697a07b6c21338e00666b71b70607b049f99ad0cde9f5cbaf85b183ee21d",
     "atlas_region": [
       640,
       384,
       320,
       384
-    ],
-    "sha256": "89651945873f0b070f3bcd76954fd9eeedd8d0bfa603fb72d9574df1a8e2c470"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 11,
+    "video_frame": 11,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          102,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      201,
+      227,
+      347
+    ],
+    "guard": [
+      133,
+      293
+    ],
+    "tip": [
+      60,
+      322
+    ],
     "frame": 11,
-    "source_frame": 11,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 1,
     "bounds": [
-      89,
-      172,
-      246,
+      61,
+      200,
+      227,
       347
     ],
+    "opaque_pixels": 9540,
+    "sha256": "f3dc5d8e094fc435a583204094de50297382e7cdf8e0f25a15719d4aef6c435b",
     "atlas_region": [
       960,
       384,
       320,
       384
-    ],
-    "sha256": "e6abe5c2e4f830dbc22a51cebeb54e43845582b2abecb2481f19da220dcc9947"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 12,
+    "video_frame": 12,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      68,
+      200,
+      227,
+      347
+    ],
+    "guard": [
+      133,
+      292
+    ],
+    "tip": [
+      61,
+      323
+    ],
     "frame": 12,
-    "source_frame": 12,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 1,
     "bounds": [
-      89,
-      172,
-      246,
+      61,
+      199,
+      227,
       347
     ],
+    "opaque_pixels": 9465,
+    "sha256": "1b864f5ea7638d527048f79bba32d8863d3fe4cfed458f278ce44870ac2d29c0",
     "atlas_region": [
       1280,
       384,
       320,
       384
-    ],
-    "sha256": "1b934ecfa488a8507deee75c3cdef7abe00bd3a540be0d1b27d6573495e3ef08"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 13,
+    "video_frame": 13,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      80,
+      200,
+      227,
+      347
+    ],
+    "guard": [
+      132,
+      292
+    ],
+    "tip": [
+      62,
+      324
+    ],
     "frame": 13,
-    "source_frame": 13,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 2,
     "bounds": [
-      89,
-      171,
-      246,
+      62,
+      199,
+      227,
       347
     ],
+    "opaque_pixels": 9462,
+    "sha256": "dea2bf1224d1f900a709c3bfdf847b5c3f958f0e80404a0bc464a22750aae5b2",
     "atlas_region": [
       1600,
       384,
       320,
       384
-    ],
-    "sha256": "fc3175cb01436df90958abc1f29270846adbc845f7bae1acdbcc4fb90990106a"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 14,
+    "video_frame": 14,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      69,
+      198,
+      227,
+      347
+    ],
+    "guard": [
+      133,
+      292
+    ],
+    "tip": [
+      63,
+      324
+    ],
     "frame": 14,
-    "source_frame": 14,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 2,
     "bounds": [
-      89,
-      171,
-      243,
+      63,
+      198,
+      227,
       347
     ],
+    "opaque_pixels": 9416,
+    "sha256": "bc6817fda24698fdd7008882c419f9e7bbae3d2315de52ce0fa5acf0c6d1dbf6",
     "atlas_region": [
       1920,
       384,
       320,
       384
-    ],
-    "sha256": "d8332496d51319a54139426d53c0b4e8d9894a4206789027ee895eba81323826"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 15,
+    "video_frame": 15,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      70,
+      198,
+      227,
+      347
+    ],
+    "guard": [
+      134,
+      292
+    ],
+    "tip": [
+      64,
+      324
+    ],
     "frame": 15,
-    "source_frame": 15,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -3,
-    "isolated_tail_pixels_removed": 2,
     "bounds": [
-      89,
-      171,
-      243,
+      64,
+      197,
+      227,
       347
     ],
+    "opaque_pixels": 9528,
+    "sha256": "c75cfeceaac61d862326603f08ec73a89cc12331a879547f3592a49f175a012c",
     "atlas_region": [
       2240,
       384,
       320,
       384
-    ],
-    "sha256": "8178e2308cb61e7f6f40fb0408fef5144f969cea22a4d94b378af22bf1fcb0fa"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 16,
+    "video_frame": 16,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      67,
+      198,
+      227,
+      347
+    ],
+    "guard": [
+      134,
+      292
+    ],
+    "tip": [
+      64,
+      324
+    ],
     "frame": 16,
-    "source_frame": 16,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -2,
-    "isolated_tail_pixels_removed": 2,
     "bounds": [
-      90,
-      171,
-      243,
+      64,
+      197,
+      227,
       347
     ],
+    "opaque_pixels": 9532,
+    "sha256": "19e12ba4b145bc5502ebf2be195c6d70e97447cc1700297b4fcad74a6feff670",
     "atlas_region": [
       0,
       768,
       320,
       384
-    ],
-    "sha256": "8f4bb16525a0d008d1378275672a177779519dd2a21413382e2552565c0235a2"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 17,
+    "video_frame": 17,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          102,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      69,
+      198,
+      226,
+      347
+    ],
+    "guard": [
+      133,
+      291
+    ],
+    "tip": [
+      64,
+      324
+    ],
     "frame": 17,
-    "source_frame": 17,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -2,
-    "isolated_tail_pixels_removed": 2,
     "bounds": [
-      91,
-      171,
-      243,
+      64,
+      197,
+      227,
       347
     ],
+    "opaque_pixels": 9546,
+    "sha256": "03bd6ef29992543ee545df112d8f717a374a467e3fddce11dd52b4a2d5ccad65",
     "atlas_region": [
       320,
       768,
       320,
       384
-    ],
-    "sha256": "cb35f488b9aac218a542070a5f86b173367b7d399f56fac15802729643001799"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 18,
+    "video_frame": 18,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      66,
+      197,
+      226,
+      347
+    ],
+    "guard": [
+      133,
+      291
+    ],
+    "tip": [
+      64,
+      324
+    ],
     "frame": 18,
-    "source_frame": 18,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -2,
-    "isolated_tail_pixels_removed": 2,
     "bounds": [
-      91,
-      171,
-      246,
+      64,
+      197,
+      227,
       347
     ],
+    "opaque_pixels": 9619,
+    "sha256": "a9f06e11d391e69399d05946b69b2b754e1b28581ec36d325686a4a54fd80524",
     "atlas_region": [
       640,
       768,
       320,
       384
-    ],
-    "sha256": "7dd2e520571275f40fdfde600fc8655fc4fc54568ddd8200d89da0c5645207f9"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 19,
+    "video_frame": 19,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      69,
+      198,
+      226,
+      347
+    ],
+    "guard": [
+      133,
+      290
+    ],
+    "tip": [
+      63,
+      324
+    ],
     "frame": 19,
-    "source_frame": 19,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -2,
-    "isolated_tail_pixels_removed": 2,
     "bounds": [
-      91,
-      171,
-      243,
+      64,
+      197,
+      227,
       347
     ],
+    "opaque_pixels": 9626,
+    "sha256": "ee80f5b6ac4668bf896039a7e6523e4d3023ecad594cb3a6127e20c4f54b175a",
     "atlas_region": [
       960,
       768,
       320,
       384
-    ],
-    "sha256": "84ebf50a3e808711e280366bd74d0cd9e8a361d18210a5fa86b343a30ce0fd8f"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 20,
+    "video_frame": 20,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      69,
+      198,
+      226,
+      347
+    ],
+    "guard": [
+      133,
+      290
+    ],
+    "tip": [
+      63,
+      324
+    ],
     "frame": 20,
-    "source_frame": 20,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -2,
-    "isolated_tail_pixels_removed": 2,
     "bounds": [
-      91,
-      171,
-      243,
+      63,
+      197,
+      227,
       347
     ],
+    "opaque_pixels": 9618,
+    "sha256": "c3c64f4c5ffd0ddc9c65e0439fb10359695d76f56c5f3e82efa5cda207b6508a",
     "atlas_region": [
       1280,
       768,
       320,
       384
-    ],
-    "sha256": "f360729adb44db1656a7884e3e253b70d4511303cb898a46ad0a81cad59b7c6a"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 21,
+    "video_frame": 21,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      68,
+      198,
+      226,
+      347
+    ],
+    "guard": [
+      133,
+      290
+    ],
+    "tip": [
+      63,
+      324
+    ],
     "frame": 21,
-    "source_frame": 21,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -1,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      91,
-      171,
-      243,
+      63,
+      197,
+      227,
       347
     ],
+    "opaque_pixels": 9615,
+    "sha256": "8f7b2774c05cbfac992360c98cd8f88cdb9a3c0b8b88c5992af53a09ae26125d",
     "atlas_region": [
       1600,
       768,
       320,
       384
-    ],
-    "sha256": "05357631f88c37c2119900671839a8a9c8ffdf970ce6d9192831acbda094962d"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 22,
+    "video_frame": 22,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      68,
+      198,
+      227,
+      347
+    ],
+    "guard": [
+      133,
+      290
+    ],
+    "tip": [
+      64,
+      324
+    ],
     "frame": 22,
-    "source_frame": 22,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -1,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      91,
-      171,
-      243,
+      64,
+      197,
+      227,
       347
     ],
+    "opaque_pixels": 9649,
+    "sha256": "a85de1b89b598e2eabf1368649e573b84b0f67858a2d5cfafe62146ba0d13203",
     "atlas_region": [
       1920,
       768,
       320,
       384
-    ],
-    "sha256": "9c16c9703a3ec6a0e2bb9fb1f50d014094c46778a812279b06dce18cd7cdb381"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 23,
+    "video_frame": 23,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      69,
+      198,
+      226,
+      347
+    ],
+    "guard": [
+      133,
+      290
+    ],
+    "tip": [
+      63,
+      324
+    ],
     "frame": 23,
-    "source_frame": 23,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -1,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      91,
-      171,
-      243,
+      64,
+      197,
+      227,
       347
     ],
+    "opaque_pixels": 9651,
+    "sha256": "1dfca5ef9420119f62eb7533ee9fc267dd5d4c267277cfba1871900d14f0bfc0",
     "atlas_region": [
       2240,
       768,
       320,
       384
-    ],
-    "sha256": "7170313a0d19be4098277fc25010584738d4f6d4c5cb215be8c53828723bc1c8"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 24,
+    "video_frame": 24,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      68,
+      200,
+      227,
+      347
+    ],
+    "guard": [
+      133,
+      290
+    ],
+    "tip": [
+      63,
+      324
+    ],
     "frame": 24,
-    "source_frame": 24,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": -1,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      93,
-      171,
-      243,
+      63,
+      197,
+      227,
       347
     ],
+    "opaque_pixels": 9655,
+    "sha256": "85fb8ad3c61e4f7ba228234304ff3644d0b27384c927c60ffdae3f6c77fe4ce2",
     "atlas_region": [
       0,
       1152,
       320,
       384
-    ],
-    "sha256": "09301347d918295d76217c60399a41f69b3d37a89ca4ba962bab16d456489b30"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 25,
+    "video_frame": 25,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      69,
+      199,
+      227,
+      347
+    ],
+    "guard": [
+      133,
+      291
+    ],
+    "tip": [
+      63,
+      325
+    ],
     "frame": 25,
-    "source_frame": 25,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": -1,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      93,
-      170,
-      243,
+      63,
+      198,
+      227,
       347
     ],
+    "opaque_pixels": 9684,
+    "sha256": "5354246d19f63eafcea167e7247f84c71df96c0105e40cf272213ca4c7265173",
     "atlas_region": [
       320,
       1152,
       320,
       384
-    ],
-    "sha256": "466ec6b6940645cd2ee395e7ac21b3255c05a10aee2e30c499ee945d6463702f"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 26,
+    "video_frame": 26,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      75,
+      199,
+      226,
+      347
+    ],
+    "guard": [
+      132,
+      290
+    ],
+    "tip": [
+      63,
+      324
+    ],
     "frame": 26,
-    "source_frame": 26,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 0,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      93,
-      170,
-      246,
+      63,
+      198,
+      227,
       347
     ],
+    "opaque_pixels": 9665,
+    "sha256": "1c3794136f891fa5b6a6304a6d86ff9eceb15c89d7501563db5e168092cdce60",
     "atlas_region": [
       640,
       1152,
       320,
       384
-    ],
-    "sha256": "e0fcda95d582a2adfdd4d7e33d72519c42a671603bc049cce709ae2b178bb257"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 27,
+    "video_frame": 27,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      70,
+      200,
+      226,
+      347
+    ],
+    "guard": [
+      132,
+      290
+    ],
+    "tip": [
+      63,
+      324
+    ],
     "frame": 27,
-    "source_frame": 27,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 0,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      93,
-      170,
-      246,
+      63,
+      198,
+      227,
       347
     ],
+    "opaque_pixels": 9657,
+    "sha256": "35b3ef0d75eeb27080f9563dbff74773aa5f7cc1a7893170e0e43ca52769552b",
     "atlas_region": [
       960,
       1152,
       320,
       384
-    ],
-    "sha256": "3600300beba5694f7a024ad53f8a8278a63ae09d8a131d279757b893fbc9268e"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 28,
+    "video_frame": 28,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      77,
+      198,
+      227,
+      347
+    ],
+    "guard": [
+      133,
+      292
+    ],
+    "tip": [
+      62,
+      324
+    ],
     "frame": 28,
-    "source_frame": 28,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 0,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      93,
-      170,
-      246,
+      62,
+      199,
+      227,
       347
     ],
+    "opaque_pixels": 9691,
+    "sha256": "7aaf770dda9dbe968a4e6ff118e07953bc5d90b5c1779232c34a3ffc536c4efa",
     "atlas_region": [
       1280,
       1152,
       320,
       384
-    ],
-    "sha256": "e7f294ff460c59b8940e45e07486d7bd3f91a1cfa7b2303b666b841a170c1460"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 29,
+    "video_frame": 29,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          207,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      73,
+      201,
+      227,
+      347
+    ],
+    "guard": [
+      132,
+      292
+    ],
+    "tip": [
+      62,
+      324
+    ],
     "frame": 29,
-    "source_frame": 29,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 1,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      93,
-      169,
-      246,
+      62,
+      199,
+      227,
       347
     ],
+    "opaque_pixels": 9687,
+    "sha256": "c377e20b36cc953f4e4ca568e0397bedbeabbd059cd34ef8d5183d7f7af40776",
     "atlas_region": [
       1600,
       1152,
       320,
       384
-    ],
-    "sha256": "723c62f9d2a225e3532171a7ad837cc4866120c06c75a563d96ad77bb43ae53e"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 30,
+    "video_frame": 30,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      68,
+      203,
+      227,
+      347
+    ],
+    "guard": [
+      131,
+      291
+    ],
+    "tip": [
+      60,
+      323
+    ],
     "frame": 30,
-    "source_frame": 30,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 1,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      93,
-      169,
-      246,
+      61,
+      200,
+      227,
       347
     ],
+    "opaque_pixels": 9736,
+    "sha256": "749825c81f8ecedefb6d25edc494bdb0b5caaeb60ac0d4ef42dec5be252cd30a",
     "atlas_region": [
       1920,
       1152,
       320,
       384
-    ],
-    "sha256": "d494d9f1eb5b4a83b0ee37e1038acf547d87d3a1c7c9fabe80ff070b4045a61c"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 31,
+    "video_frame": 31,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      63,
+      203,
+      227,
+      347
+    ],
+    "guard": [
+      132,
+      291
+    ],
+    "tip": [
+      61,
+      323
+    ],
     "frame": 31,
-    "source_frame": 31,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 1,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      93,
-      169,
-      246,
+      61,
+      200,
+      227,
       347
     ],
+    "opaque_pixels": 9746,
+    "sha256": "a7647d6258e0a95c3224bf408ad6ffea287796ea0ef061461abbc61d0147f5f3",
     "atlas_region": [
       2240,
       1152,
       320,
       384
-    ],
-    "sha256": "22bed9aa3d5187158872340ddcc7dc397ab08a0f365a5295098839d590fc1c9d"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 32,
+    "video_frame": 32,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      66,
+      200,
+      227,
+      347
+    ],
+    "guard": [
+      131,
+      292
+    ],
+    "tip": [
+      60,
+      322
+    ],
     "frame": 32,
-    "source_frame": 32,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 1,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      93,
-      169,
-      246,
+      60,
+      201,
+      227,
       347
     ],
+    "opaque_pixels": 9764,
+    "sha256": "ba12a9fc45cd02e20e264bcffddbca0f6a2a918778e951f3150dc245cdf39a19",
     "atlas_region": [
       0,
       1536,
       320,
       384
-    ],
-    "sha256": "2c4b9c8de102dbe338d9cab3e8feb0f3394c29a014f5d58a08303491de983dfb"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 33,
+    "video_frame": 33,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      66,
+      203,
+      227,
+      347
+    ],
+    "guard": [
+      131,
+      292
+    ],
+    "tip": [
+      60,
+      323
+    ],
     "frame": 33,
-    "source_frame": 33,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      246,
+      60,
+      201,
+      227,
       347
     ],
+    "opaque_pixels": 9763,
+    "sha256": "48e0e60a37ea6c9cde4a92ebc666ebf10180aa5cdcd8781fcd766e420df8eae7",
     "atlas_region": [
       320,
       1536,
       320,
       384
-    ],
-    "sha256": "b5ab8da4014d0522f471f998103cee13a3a99a13baecc7216c30dedc8be1e2c8"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 34,
+    "video_frame": 34,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          223,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      63,
+      202,
+      227,
+      347
+    ],
+    "guard": [
+      131,
+      293
+    ],
+    "tip": [
+      60,
+      322
+    ],
     "frame": 34,
-    "source_frame": 34,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      59,
+      202,
+      227,
       347
     ],
+    "opaque_pixels": 9855,
+    "sha256": "6d19cc3787e34102d2c919e6ae6859ab89f4bf73c49f459d9b3f60045ab93a2c",
     "atlas_region": [
       640,
       1536,
       320,
       384
-    ],
-    "sha256": "fbd6301e6c42dc558b8a33ece6d942d4dea17a353fc34fb490f79819010182e3"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 35,
+    "video_frame": 35,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      61,
+      203,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      292
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 35,
-    "source_frame": 35,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 9928,
+    "sha256": "acfc49d8f00a6796cfb24f318ca1d38069d1d1510763786ea1ac859ffefac0d2",
     "atlas_region": [
       960,
       1536,
       320,
       384
-    ],
-    "sha256": "de57e01236f5d06c9b2e28248638aad5976b286d748e187bf3e457f111273f66"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 36,
+    "video_frame": 36,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      63,
+      204,
+      226,
+      347
+    ],
+    "guard": [
+      129,
+      292
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 36,
-    "source_frame": 36,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 9945,
+    "sha256": "6aaa69095fba1f8bf8e047fafa1edb06381e0806797dd9bd168396603d67a961",
     "atlas_region": [
       1280,
       1536,
       320,
       384
-    ],
-    "sha256": "aa14c89b0a88430c1c6ee61eeec5d97cc14a695a488cb0c745686f525d7b9888"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 37,
+    "video_frame": 37,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          102,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      62,
+      204,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      292
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 37,
-    "source_frame": 37,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 9932,
+    "sha256": "01983484f72862490bf9b2d03ddc97b312b8e2e82e2d8f01590cf8fe4da992cb",
     "atlas_region": [
       1600,
       1536,
       320,
       384
-    ],
-    "sha256": "609a3585525f41c44e4ada07050ee63d85146ff2d83384010964d9087726af4f"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 38,
+    "video_frame": 38,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      66,
+      204,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 38,
-    "source_frame": 38,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 9929,
+    "sha256": "987c6b4e8f2f8b791374c7d1a63fd41a5e90945ecca1c21ac6fd7b4293c445d5",
     "atlas_region": [
       1920,
       1536,
       320,
       384
-    ],
-    "sha256": "a8eb67e25216a968345111a42ceb5a6a36b2554892b793115b57623654084650"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 39,
+    "video_frame": 39,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      204,
+      226,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 39,
-    "source_frame": 39,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 9942,
+    "sha256": "d7102a5bf4741e1099e061155c0eabb70b9f776305a500845ed55c63191ebcfc",
     "atlas_region": [
       2240,
       1536,
       320,
       384
-    ],
-    "sha256": "5b80fc42611d9ba1b850ab45cea9706099a2aa6f2daa238c6c426c7549cb9997"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 40,
+    "video_frame": 40,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      69,
+      205,
+      226,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 40,
-    "source_frame": 40,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 9896,
+    "sha256": "3363456e54b7058147d80dfa4af5f92a6578dd9e6965f04b96cf0e4780e7bd53",
     "atlas_region": [
       0,
       1920,
       320,
       384
-    ],
-    "sha256": "7b2357676e1330d6739b41bbaadf78d8e9c3fa1fde0bd1f8f24669479d10ffc2"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 41,
+    "video_frame": 41,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      69,
+      205,
+      226,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 41,
-    "source_frame": 41,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 9896,
+    "sha256": "6eff2ddd20e3f7a9d24ad9ff5f70ca2032e819ab4ab58523ce42e0296404d087",
     "atlas_region": [
       320,
       1920,
       320,
       384
-    ],
-    "sha256": "979031fc866d96734a5bdd07c63464dc3296fdeac86ccfbe0e3d0833be5781c8"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 42,
+    "video_frame": 42,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      70,
+      204,
+      226,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 42,
-    "source_frame": 42,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 9898,
+    "sha256": "d1ad95af739db93c11794aaba42c75e39735e014789fc8e5324923540f8a1f45",
     "atlas_region": [
       640,
       1920,
       320,
       384
-    ],
-    "sha256": "9e7a95e000fbf2a8e91fab8bc2edbbbf3ed21cb26a7d7bf314122c3972623e58"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 43,
+    "video_frame": 43,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      204,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 43,
-    "source_frame": 43,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 9931,
+    "sha256": "bb2144614cbaa1e5de88ba12efa43d8861b548887358bd7d1bc0d1fda3eef92f",
     "atlas_region": [
       960,
       1920,
       320,
       384
-    ],
-    "sha256": "a7d869afb018e2289b56528a6cb12dc815104332bcc6542daab01d16da9dcd37"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 44,
+    "video_frame": 44,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      69,
+      204,
+      226,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 44,
-    "source_frame": 44,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 9930,
+    "sha256": "5bc78f74f49a4b236733c2ee413d405c02e52c5f270474fc676050664786e0ba",
     "atlas_region": [
       1280,
       1920,
       320,
       384
-    ],
-    "sha256": "443fc590efb70f7875573132c0d744eac22a2384dc4c144c3a7dd7b18580d872"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 45,
+    "video_frame": 45,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      66,
+      204,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 45,
-    "source_frame": 45,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 9930,
+    "sha256": "0289112ba22fcb8f07f98614d49d42e052fb4c669d65c86a6b4781b9be3a1055",
     "atlas_region": [
       1600,
       1920,
       320,
       384
-    ],
-    "sha256": "212c6be4710a507528f0d8fe998bcb0bcfe435f0baf47dd195814241aa59c24d"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 46,
+    "video_frame": 46,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      69,
+      203,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 46,
-    "source_frame": 46,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10003,
+    "sha256": "ff938e3b3a8511367814cfc2709f789b3cdc24324821ce74f00df1177cd85179",
     "atlas_region": [
       1920,
       1920,
       320,
       384
-    ],
-    "sha256": "3fb912417584246ea5cdf7fc619a2e16f7c1f01c49a2fec03da8bd81187ed380"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 47,
+    "video_frame": 47,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      204,
+      226,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 47,
-    "source_frame": 47,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      244,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10015,
+    "sha256": "6bb70e481faa823737c79e70e4e65903f19db722afbadb4b2672477cdb5d1236",
     "atlas_region": [
       2240,
       1920,
       320,
       384
-    ],
-    "sha256": "074c127ed0ce62f85f9d1f6c9abf46efd5a2c718a135dc9414042fc0e4e8130e"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 48,
+    "video_frame": 48,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      69,
+      204,
+      226,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 48,
-    "source_frame": 48,
-    "upper_lift_px": 2,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      169,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10014,
+    "sha256": "07a2a8d7379fd6554e1627d2e18b6e799cb7c4e5f287a9d70436c376e7a91bed",
     "atlas_region": [
       0,
       2304,
       320,
       384
-    ],
-    "sha256": "0f32f93adebb8b3fa3ed914c9b21302e0dcee0cf4195f0c82ba45d184a88e7ad"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 49,
+    "video_frame": 49,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      204,
+      226,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 49,
-    "source_frame": 49,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      170,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10056,
+    "sha256": "cc0d266dd534d85030feadc8469d1ebdc89fe9d7b9540fad6bc552a52bbb0b0c",
     "atlas_region": [
       320,
       2304,
       320,
       384
-    ],
-    "sha256": "44f656101020e51496e8a426da86ab0a9add11b8e5ee8da9d879cdb9db6eee89"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 50,
+    "video_frame": 50,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          223,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      66,
+      204,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 50,
-    "source_frame": 50,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      170,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10055,
+    "sha256": "1cefa8e2a2b5739f0a1521ad5d755f7fdfa0734cd6bc6225f2b2742d8977431c",
     "atlas_region": [
       640,
       2304,
       320,
       384
-    ],
-    "sha256": "e0a010c5f5d954f4c576cfdf6f301953e3e350a9f6b9387eba0e665ad0ac2575"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 51,
+    "video_frame": 51,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          223,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      70,
+      203,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 51,
-    "source_frame": 51,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 3,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      170,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10057,
+    "sha256": "919911a4c04d394a4461ba42f25ff5dacd2e6f0f5d014d5c9e67760f327a0529",
     "atlas_region": [
       960,
       2304,
       320,
       384
-    ],
-    "sha256": "b39c342cb3dea5b7a82bdbb9ba654568570ce15cd1e28ccb9b0823c41777fe50"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 52,
+    "video_frame": 52,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      204,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 52,
-    "source_frame": 52,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      171,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10052,
+    "sha256": "c9309854709c8bcecf7d998193d355e85f653929af8d0a1a1a08789c05af73f7",
     "atlas_region": [
       1280,
       2304,
       320,
       384
-    ],
-    "sha256": "9063c1914ee687e75abdb3f7cc59a841365e1fbfbda611acdc7187b156f58ca6"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 53,
+    "video_frame": 53,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      62,
+      205,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 53,
-    "source_frame": 53,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      171,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10049,
+    "sha256": "9a41b2e90b74e4c07a8440ec14fb2fdc37acc895742ca4056e4aa9ceca580de4",
     "atlas_region": [
       1600,
       2304,
       320,
       384
-    ],
-    "sha256": "27f2dc9091dd73559057b3b12a0bd77a22fdcde7d574cb8ab6197942587824d4"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 54,
+    "video_frame": 54,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      204,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 54,
-    "source_frame": 54,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      171,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10054,
+    "sha256": "df2ba89de4ee0d82e4c096a3548e03633eae8d8cd12117007044bc6f18f8d627",
     "atlas_region": [
       1920,
       2304,
       320,
       384
-    ],
-    "sha256": "c2c06cb1fad61c4c9a289a22b44b86138112d6543e532c041347bf172db13c6c"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 55,
+    "video_frame": 55,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      205,
+      227,
+      347
+    ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 55,
-    "source_frame": 55,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      171,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10056,
+    "sha256": "f1a742f66ef7e8fa4cc48d79b67c6278e4738fd04fedfbe36b70337c06c59ea8",
     "atlas_region": [
       2240,
       2304,
       320,
       384
-    ],
-    "sha256": "aa7272bc27347d1c766a8a4572f111c346749ab5c2945cf57c58a890728a785d"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 56,
+    "video_frame": 56,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      204,
+      226,
+      347
+    ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 56,
-    "source_frame": 56,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      171,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10051,
+    "sha256": "03dec87964c4931a4910ee79649416a3b48a78f08cd040f2815dad0ee777bbef",
     "atlas_region": [
       0,
       2688,
       320,
       384
-    ],
-    "sha256": "56a0a341e3ceeecc996324a412baf1a516f051117fb2ce76e2aa10a9dce369cd"
+    ]
   },
   {
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 57,
+    "video_frame": 57,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      65,
+      204,
+      226,
+      347
+    ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
     "frame": 57,
-    "source_frame": 57,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 2,
-    "isolated_tail_pixels_removed": 0,
     "bounds": [
-      95,
-      171,
-      246,
+      57,
+      203,
+      227,
       347
     ],
+    "opaque_pixels": 10046,
+    "sha256": "5be5ee76c79f55f6ff097efe6e7f6606ca1e9c246c6736c1890ef2fe61b43c59",
     "atlas_region": [
       320,
       2688,
       320,
       384
-    ],
-    "sha256": "b74d625fc7f1b32ea479e0c8d00d28b7165f0dca61a5073f8a8b5ee1fa2a86a7"
+    ]
   },
   {
-    "frame": 58,
-    "source_frame": 58,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 1,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      93,
-      171,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 58,
+    "video_frame": 58,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      205,
+      226,
       347
     ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 58,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10050,
+    "sha256": "f17e4dab20fa1e9fdf1a46f82e33f3b27588ce0812c180709e60ff466b2e8ec9",
     "atlas_region": [
       640,
       2688,
       320,
       384
-    ],
-    "sha256": "6de219269b1b78f1db5e4687e9f5dd1778870ffd226daf84a67409e5df3fab5d"
+    ]
   },
   {
-    "frame": 59,
-    "source_frame": 59,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 1,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      93,
-      171,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 59,
+    "video_frame": 59,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      203,
+      226,
       347
     ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 59,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10052,
+    "sha256": "362b4b17c0cf96ece76980cb85523fb122b5f0187307d74894d2c5a34835e90c",
     "atlas_region": [
       960,
       2688,
       320,
       384
-    ],
-    "sha256": "48111445fd19a739eed297788134a18b394086d867923f90fb338aae0ce8f9a6"
+    ]
   },
   {
-    "frame": 60,
-    "source_frame": 60,
-    "upper_lift_px": 1,
-    "tail_extra_tip_dx_px": 1,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      93,
-      171,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 60,
+    "video_frame": 60,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      62,
+      204,
+      227,
       347
     ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 60,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10050,
+    "sha256": "db8bb80277edec6d4f4fd2ae4d293d0ef74ac9a30c70f9c9513742e91e6f9352",
     "atlas_region": [
       1280,
       2688,
       320,
       384
-    ],
-    "sha256": "afddc9d6bc132999ae78a2a6b821e69d9b1b8e9b4c131cde9465275f09b26f0a"
+    ]
   },
   {
-    "frame": 61,
-    "source_frame": 61,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": 1,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      93,
-      172,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 61,
+    "video_frame": 61,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      66,
+      204,
+      226,
       347
     ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 61,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10048,
+    "sha256": "b8c4d8961c47207eb49d3fe186bf5c50b6c7e9ad365f9c69e60c0b801aba9a28",
     "atlas_region": [
       1600,
       2688,
       320,
       384
-    ],
-    "sha256": "a6504645c0069256db3d7b743df4f5b9cb41bb0ce944ac9030a42a61dcfe0f93"
+    ]
   },
   {
-    "frame": 62,
-    "source_frame": 62,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": 0,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      93,
-      172,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 62,
+    "video_frame": 62,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          102,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      62,
+      203,
+      227,
       347
     ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 62,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10051,
+    "sha256": "fee1421428da8bfb376c910e8a056614f5182a5ff48c350bf33a998ba113ac9a",
     "atlas_region": [
       1920,
       2688,
       320,
       384
-    ],
-    "sha256": "0729fd1e85f7e4103f40758c6a1cacf3b441af880b6bf8339fff03c603aa803b"
+    ]
   },
   {
-    "frame": 63,
-    "source_frame": 63,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": 0,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      93,
-      172,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 63,
+    "video_frame": 63,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          223,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      66,
+      203,
+      227,
       347
     ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 63,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10050,
+    "sha256": "24090f9b7ffd03051d58e5ef561a06fc10040e5cffa16f1a6db6b99c73177f9e",
     "atlas_region": [
       2240,
       2688,
       320,
       384
-    ],
-    "sha256": "e28181704e2ab3ffbe36d141d3d3b1e835f0614b57887e2baadfc0853919306e"
+    ]
   },
   {
-    "frame": 64,
-    "source_frame": 64,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": 0,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      93,
-      172,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 64,
+    "video_frame": 64,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      204,
+      226,
       347
     ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 64,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10054,
+    "sha256": "5cc809f99967d2872c8e55f8edacb040dcced79f29a03524128c6a8331ff63c2",
     "atlas_region": [
       0,
       3072,
       320,
       384
-    ],
-    "sha256": "8e8e5858971461623976dfb45c157681d0844dde7c400efd75f2800164e6f6e6"
+    ]
   },
   {
-    "frame": 65,
-    "source_frame": 65,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -1,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      93,
-      172,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 65,
+    "video_frame": 65,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          226,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      66,
+      204,
+      226,
       347
     ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 65,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10050,
+    "sha256": "08da396d0acef01fdbc030b75cb793d2aabdc0494fb56ae4368f7dc239ca2c85",
     "atlas_region": [
       320,
       3072,
       320,
       384
-    ],
-    "sha256": "a036c77b53e3ffb68d50ea64c998853a195e5e9c13aa831c90db5319152080ca"
+    ]
   },
   {
-    "frame": 66,
-    "source_frame": 66,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -1,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      93,
-      172,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 66,
+    "video_frame": 66,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      204,
+      227,
       347
     ],
+    "guard": [
+      129,
+      291
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 66,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10054,
+    "sha256": "b04d5e121b3d2234be844e22af670ea1c2b69671afc25a63c832405b38eff123",
     "atlas_region": [
       640,
       3072,
       320,
       384
-    ],
-    "sha256": "a7696b48efc9d17a1e3954273730bae19695e41b5dbdb615bd30450b3607e2e9"
+    ]
   },
   {
-    "frame": 67,
-    "source_frame": 67,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -1,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      91,
-      172,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 67,
+    "video_frame": 67,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          223,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      203,
+      227,
       347
     ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 67,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10053,
+    "sha256": "c16aa2134a0e6216384eb790c08b173fd176cd90009225365686daac2306cf8a",
     "atlas_region": [
       960,
       3072,
       320,
       384
-    ],
-    "sha256": "f58e27cf752fef94525532055e7adc24112b00d0e1f880b92712b797cfaaeb11"
+    ]
   },
   {
-    "frame": 68,
-    "source_frame": 68,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -1,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      91,
-      172,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 68,
+    "video_frame": 68,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          223,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      203,
+      227,
       347
     ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 68,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10051,
+    "sha256": "7b05d0cb93702c8e8a9dba302a3da58225c735b5aa2fbf7c9e1bb913d68772c2",
     "atlas_region": [
       1280,
       3072,
       320,
       384
-    ],
-    "sha256": "c1da87923c09dfef7f919c3f1cb86c19eff4de5693ae03187b7bf1d02478c0b1"
+    ]
   },
   {
-    "frame": 69,
-    "source_frame": 69,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -1,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      91,
-      172,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 69,
+    "video_frame": 69,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      62,
+      204,
+      227,
       347
     ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 69,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10055,
+    "sha256": "46b34e31cf834e2ea7a432eee1a6c94b38c2da8ede14e08f8635b8b7bacb022a",
     "atlas_region": [
       1600,
       3072,
       320,
       384
-    ],
-    "sha256": "27ea3581ea6c85d4894f8fdc983caf5773b3585542a4cb37d43246370ea683bd"
+    ]
   },
   {
-    "frame": 70,
-    "source_frame": 70,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -2,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      91,
-      172,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 70,
+    "video_frame": 70,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      64,
+      204,
+      227,
       347
     ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 70,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10052,
+    "sha256": "603bd4cc9308499f0ac779a831df5cbfafc30ace7ecbd85be3f907d7d8cf3db5",
     "atlas_region": [
       1920,
       3072,
       320,
       384
-    ],
-    "sha256": "63b96c2774ccc6a5ebb287f9fee00c1684361d07e8bd7a30a86b246a4cef61c4"
+    ]
   },
   {
-    "frame": 71,
-    "source_frame": 71,
-    "upper_lift_px": 0,
-    "tail_extra_tip_dx_px": -2,
-    "isolated_tail_pixels_removed": 0,
-    "bounds": [
-      91,
-      173,
-      246,
+    "source_art": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_idle/fullbody-v36/low.mov",
+    "source_drawing": 71,
+    "video_frame": 71,
+    "registration_xy": [
+      0,
+      1
+    ],
+    "boots": [
+      {
+        "cuff": [
+          111,
+          328
+        ],
+        "heel": [
+          101,
+          346
+        ],
+        "toe": [
+          123,
+          346
+        ],
+        "box": [
+          98,
+          328,
+          127,
+          347
+        ]
+      },
+      {
+        "cuff": [
+          208,
+          330
+        ],
+        "heel": [
+          198,
+          346
+        ],
+        "toe": [
+          222,
+          346
+        ],
+        "box": [
+          194,
+          330,
+          227,
+          347
+        ]
+      }
+    ],
+    "body_box": [
+      62,
+      204,
+      227,
       347
     ],
+    "guard": [
+      129,
+      290
+    ],
+    "tip": [
+      57,
+      320
+    ],
+    "frame": 71,
+    "bounds": [
+      57,
+      203,
+      227,
+      347
+    ],
+    "opaque_pixels": 10051,
+    "sha256": "7056b0be5b4931351d35408d2ab0fd5056174c87455e3d3a55253a3c6b08c926",
     "atlas_region": [
       2240,
       3072,
       320,
       384
-    ],
-    "sha256": "602d0ccaac08501e38ac77cfee20a112a726399a6e0b6d5c9b158df2a0d5b40d"
+    ]
   }
 ]

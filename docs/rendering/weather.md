@@ -6,9 +6,9 @@
 
 ## 使用
 
-运行 ForestTownLevel，按 **F8 → 天气**。默认开启自动天气；手动选择会关闭自动调度，再打开开关即可恢复。雨雪强度可实时调整。暂停时手动选择立即生效。「湿润程度」「地面积水」「地面积雪」可直接预览表面效果；「涟漪强度」调节水面扰动。推进游戏时间后继续自然变化。
+运行 ForestTownLevel，点击右上角 **GM · F8** 或按 F8 进入天气页。手动选择立即生效并关闭自动调度，重新打开开关即可恢复。暂停时也能预览降水。「湿润程度」「地面积水」「地面积雪」可单独调整表面效果。推进游戏时间后继续自然变化。
 
-`EnvironmentRig → Components → WeatherComponent3D → Profile` 提供配置；默认资源为 `res://assets/resources/weather/default_weather.tres`：
+`EnvironmentRig → Components → WeatherComponent3D → Profile` 提供配置。[林隙关卡](forest-glade.md)使用 `res://assets/resources/weather/forest_glade.tres`，通用配置保留在 `res://assets/resources/weather/default_weather.tres`。
 
 - `PeriodHours = 4`：每四个游戏小时重新抽取，可连续抽到相同天气。
 - `TransitionHours = 0.08`：过渡约 4.8 游戏分钟，在默认 20 分钟一天时约 4 秒。
@@ -43,7 +43,7 @@ GDScript / Graph 可通过宿主 `weather` 元数据调用 `SetWeather`、`SetAu
 
 ForestTownLevel 的 EnvironmentRig 还挂载 `WeatherSurfaceComponent3D`，`SurfaceRootPath = ../Village`。它复制作用范围内的材质并绑定原网格，退出/回收时恢复原绑定；贴图、树叶风动与边缘光仍使用原资源。河流、透明玻璃、天空、人物纸片不替换材质。
 
-森林聚落共用 `town_toon.gdshader`。降雨时泥地和石缝使用相同的世界坐标积水掩码，水面形成涟漪。凸起的装饰石板只受雨水浸湿。石缝采用不透明顶点覆盖裁剪，原地形继续负责行走支撑。
+森林聚落通过 `forest_glade/village.gdshader` 接入同一套天气表面采样。泥地和铺路石支持水膜与涟漪，屋顶、草木和路面按朝向和噪声积雪。
 
 雨雪逐渐加深建筑、路面、道具和植物的底色、降低粗糙度并增加水膜反射。雪天默认按雨天 55% 的程度湿润，并独立积累雪量；雪覆盖的区域转为柔和的粗糙雪面，压制下面的水膜反射。雨天另在启用 `weather_puddles_enabled` 的材质上积水。当前标记铺装石材 `Town_Structures_0.tres` 和路缘石 `Town_Structures_2.tres`，覆盖道路、桥面及路缘石，并根据朝上法线限制积水，墙面和树叶不会变成水塘。建筑与这两个地面材质统一使用 `town_toon.gdshader`；铺装、路缘石通过 `toon_strength = 0` 保留 Burley 漫反射，建筑默认 1。直接光的 Toon 明暗与 PBR 反射分开处理，非金属的天空和 SSR 反射保持有效。
 
@@ -75,7 +75,7 @@ surfaces.SetSnowState(0.85f);        // 独立预览积雪量
 
 ### 当前场景是否使用 PBR
 
-场景使用混合渲染。基础 Ground、部分导入表面使用 `StandardMaterial3D`；小镇建筑、道具、铺装及路缘石统一使用 `town_toon.gdshader`，树叶、花草使用专用卡通 Shader。统一 Shader 的 `light()` 处理 Toon/Burley 直接漫反射及 GGX 高光，天空反射和 SSR 使用原生 PBR 分支；支持可选法线与 ORM 贴图。树叶与花草仍使用自定义卡通受光。当前铺装资源以底色贴图为主，未绑定完整的法线与 ORM 贴图组。
+原白盒场景使用混合渲染。基础 Ground 和部分导入表面使用 `StandardMaterial3D`，建筑、道具和铺装使用 `town_toon.gdshader`。
 
 统一 Shader 通过 `toon_strength` 与 `toon_softness` 控制直接光的 Toon 明暗，雨雪与积水在同一材质中处理。直接高光保留 GGX 与多重散射能量补偿，材质共用离线 DFG 能量表，不新增绘制通道。人物仍是 AnimatedSprite3D 纸片，河流与天空保留专用 Shader。SSR 只能反射屏幕内的信息，无法保证屏幕外物体的完整倒影。原三层网格云已由昼夜组件采样并合入天空辐照，倒影与原云共用时间轴和天气颜色，详见 [材质和反射配置](town-rendering.md) 与 [Godot 环境与屏幕空间反射](https://docs.godotengine.org/en/4.6/tutorials/3d/environment_and_post_processing.html#screen-space-reflections-ssr)。
 

@@ -1,6 +1,8 @@
 {
-  "date": "2026-11-15",
-  "revision": 27,
+  "revision": 35,
+  "date": "2026-11-29",
+  "builder": "scripts/tools/art/build_sword_forms.py",
+  "poses": "scripts/tools/art/fullbody_sword_forms.py",
   "canvas": [
     512,
     384
@@ -9,2248 +11,116 @@
     256,
     347
   ],
-  "idle_offset": [
-    96,
-    0
-  ],
-  "preview": "greatsword-stance-attacks-v27.gif",
   "clips": [
     {
-      "stance": "high",
       "key": "high",
-      "step": 1,
-      "job": "6d9ab985-04bf-4b7c-a7d7-e399118c2c78",
-      "seed": 202611150222,
-      "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high.mkv",
-      "idle_frame": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/high/frames/idle_000.png",
-      "indices": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-        47,
-        48,
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63
-      ],
-      "fps": 40.0,
-      "timing_spans": [
-        [
-          0,
-          0,
-          25
-        ],
-        [
-          1,
-          1,
-          25
-        ],
-        [
-          2,
-          2,
-          25
-        ],
-        [
-          3,
-          3,
-          25
-        ],
-        [
-          4,
-          4,
-          25
-        ],
-        [
-          5,
-          5,
-          25
-        ],
-        [
-          6,
-          6,
-          25
-        ],
-        [
-          7,
-          7,
-          25
-        ],
-        [
-          8,
-          8,
-          25
-        ],
-        [
-          9,
-          9,
-          25
-        ],
-        [
-          10,
-          10,
-          25
-        ],
-        [
-          11,
-          11,
-          25
-        ],
-        [
-          12,
-          12,
-          25
-        ],
-        [
-          13,
-          13,
-          25
-        ],
-        [
-          14,
-          14,
-          25
-        ],
-        [
-          15,
-          15,
-          25
-        ],
-        [
-          16,
-          16,
-          25
-        ],
-        [
-          17,
-          17,
-          25
-        ],
-        [
-          18,
-          18,
-          25
-        ],
-        [
-          19,
-          19,
-          25
-        ],
-        [
-          20,
-          20,
-          25
-        ],
-        [
-          21,
-          21,
-          25
-        ],
-        [
-          22,
-          22,
-          25
-        ],
-        [
-          23,
-          23,
-          25
-        ],
-        [
-          24,
-          24,
-          25
-        ],
-        [
-          25,
-          25,
-          25
-        ],
-        [
-          26,
-          26,
-          25
-        ],
-        [
-          27,
-          27,
-          25
-        ],
-        [
-          28,
-          28,
-          25
-        ],
-        [
-          29,
-          29,
-          25
-        ],
-        [
-          30,
-          30,
-          25
-        ],
-        [
-          31,
-          31,
-          25
-        ],
-        [
-          32,
-          32,
-          25
-        ],
-        [
-          33,
-          33,
-          25
-        ],
-        [
-          34,
-          34,
-          25
-        ],
-        [
-          35,
-          35,
-          25
-        ],
-        [
-          36,
-          36,
-          25
-        ],
-        [
-          37,
-          37,
-          25
-        ],
-        [
-          38,
-          38,
-          25
-        ],
-        [
-          39,
-          39,
-          25
-        ],
-        [
-          40,
-          40,
-          25
-        ],
-        [
-          41,
-          41,
-          25
-        ],
-        [
-          42,
-          42,
-          25
-        ],
-        [
-          43,
-          43,
-          25
-        ],
-        [
-          44,
-          44,
-          25
-        ],
-        [
-          45,
-          45,
-          25
-        ],
-        [
-          46,
-          46,
-          25
-        ],
-        [
-          47,
-          47,
-          25
-        ],
-        [
-          48,
-          48,
-          25
-        ],
-        [
-          49,
-          49,
-          25
-        ],
-        [
-          50,
-          50,
-          25
-        ],
-        [
-          51,
-          51,
-          25
-        ],
-        [
-          52,
-          52,
-          25
-        ],
-        [
-          53,
-          53,
-          25
-        ],
-        [
-          54,
-          54,
-          25
-        ],
-        [
-          55,
-          55,
-          25
-        ],
-        [
-          56,
-          56,
-          25
-        ],
-        [
-          57,
-          57,
-          25
-        ],
-        [
-          58,
-          58,
-          25
-        ],
-        [
-          59,
-          59,
-          25
-        ],
-        [
-          60,
-          60,
-          25
-        ],
-        [
-          61,
-          61,
-          25
-        ],
-        [
-          62,
-          62,
-          25
-        ],
-        [
-          63,
-          63,
-          25
-        ]
-      ],
-      "duration_ms": 1600,
-      "source_parts": [
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "job": "6d9ab985-04bf-4b7c-a7d7-e399118c2c78",
-          "seed": 202611150222,
-          "playback": "forward",
-          "indices": [
-            0,
-            2,
-            4,
-            5,
-            7,
-            9,
-            11,
-            13,
-            15,
-            16,
-            17,
-            17,
-            20,
-            24,
-            28,
-            30,
-            32,
-            34,
-            36,
-            39,
-            43,
-            48,
-            55
-          ]
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "job": "0acc1c78-26d1-470a-90b0-18b78a269242",
-          "seed": 202611150104,
-          "indices": [
-            4,
-            6,
-            9,
-            11,
-            13,
-            15,
-            17,
-            19,
-            21,
-            23,
-            25,
-            34
-          ],
-          "playback": "forward"
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "job": "6e38a302-5f5a-45f2-b88a-4d8297c30816",
-          "seed": 202611150213,
-          "playback": "forward",
-          "indices": [
-            8,
-            10,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18,
-            19,
-            20,
-            21,
-            22,
-            23,
-            24,
-            25,
-            26,
-            27,
-            28,
-            29,
-            30,
-            31,
-            32,
-            33,
-            34,
-            35,
-            36,
-            37,
-            38
-          ]
-        }
-      ],
-      "strike_source_range": [
-        12,
-        15
-      ],
-      "holds": {
-        "windup_frame": 10,
-        "windup_hold_frames": 2,
-        "release_frame": 12,
-        "impact_frame": 15,
-        "impact_hold_frames": 1,
-        "recovery_frame": 16
-      },
       "ability_id": "greatsword_attack_high",
-      "selection_note": "Body-driven cut and low load through frame 22, then complete original-character planted recovery and slow rise from high-catch-v17/high-rise-v21. No mixed body segments or per-frame recentering; steel follows the source grip with recorded local repair.",
-      "rejected_source_frames": {},
-      "source_video_sha256": "c6646e3ff088574367d6c461dc553a5c95c93472d50c3244bdb69482097cb13e",
-      "source_review": "Body-driven cut and low load through frame 22, then complete original-character planted recovery and slow rise from high-catch-v17/high-rise-v21. No mixed body segments or per-frame recentering; steel follows the source grip with recorded local repair.",
-      "runtime_fps": 40.0,
-      "idle_endpoint_frames": [
-        63
-      ],
+      "duration_ms": 4600,
+      "holds": {
+        "windup_frame": 7,
+        "windup_hold_frames": 1,
+        "release_frame": 8,
+        "impact_frame": 11,
+        "impact_hold_frames": 2,
+        "recovery_frame": 13
+      },
       "phases": {
-        "windup": [
+        "front_guard": [
           0,
-          12
+          2
         ],
-        "release": [
-          12,
-          15
+        "turn_behind": [
+          2,
+          5
         ],
-        "contact": [
-          15,
+        "overhead_lift": [
+          5,
+          8
+        ],
+        "descent": [
+          8,
+          11
+        ],
+        "ground_contact": [
+          11,
+          13
+        ],
+        "recovery": [
+          13,
           16
-        ],
-        "blade_carry": [
-          16,
-          19
-        ],
-        "body_catch": [
-          19,
-          23
-        ],
-        "elbow_fold": [
-          23,
-          35
-        ],
-        "rise": [
-          35,
-          64
         ]
       },
-      "source_pose_map": [
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 0
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 2
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 4
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 5
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 7
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 9
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 11
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 13
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 15
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 16
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 17
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 17
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 20
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 24
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 28
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 30
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 32
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 34
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 36
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 39
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 43
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 48
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
-          "frame": 55
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 4
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 6
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 9
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 11
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 13
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 15
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 17
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 19
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 21
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 23
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 25
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
-          "frame": 34
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 8
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 10
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 12
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 13
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 14
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 15
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 16
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 17
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 18
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 19
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 20
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 21
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 22
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 23
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 24
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 25
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 26
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 27
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 28
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 29
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 30
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 31
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 32
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 33
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 34
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 35
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 36
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 37
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
-          "frame": 38
-        }
+      "contact_reach": 0.74,
+      "frames": 16,
+      "exposure_ticks": [
+        10,
+        8,
+        8,
+        13,
+        9,
+        8,
+        10,
+        6,
+        4,
+        2,
+        2,
+        5,
+        33,
+        9,
+        8,
+        3
       ],
-      "root_motion": {
-        "forward_pixels": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          14,
-          34,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48,
-          48
-        ],
-        "pixel_size": 0.004137931,
-        "metres": 0.198620688,
-        "method": "v26 physical step finishes at frame 15. v27 uses complete in-place body poses through recovery; no stitched legs or upper-body recentering. Source extraction is zero; world advance stays fixed during recovery.",
-        "source_forward_pixels": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "brake_frame": 15,
-        "track_name": "下劈前移",
-        "clip_name": "下劈进身与触地站定"
-      }
+      "timebase_hz": 30
     },
     {
-      "stance": "mid",
       "key": "mid",
-      "step": 1,
-      "job": "f1f20b0d-5ca2-464e-8e37-f5f8d83ad697",
-      "seed": 202611150214,
-      "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid.mkv",
-      "idle_frame": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/mid/frames/idle_000.png",
-      "indices": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-        47,
-        48,
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63
-      ],
-      "fps": 46.3768115942029,
-      "timing_spans": [
-        [
-          0,
-          0,
-          22
-        ],
-        [
-          1,
-          1,
-          21
-        ],
-        [
-          2,
-          2,
-          22
-        ],
-        [
-          3,
-          3,
-          21
-        ],
-        [
-          4,
-          4,
-          22
-        ],
-        [
-          5,
-          5,
-          21
-        ],
-        [
-          6,
-          6,
-          22
-        ],
-        [
-          7,
-          7,
-          21
-        ],
-        [
-          8,
-          8,
-          22
-        ],
-        [
-          9,
-          9,
-          22
-        ],
-        [
-          10,
-          10,
-          21
-        ],
-        [
-          11,
-          11,
-          22
-        ],
-        [
-          12,
-          12,
-          21
-        ],
-        [
-          13,
-          13,
-          22
-        ],
-        [
-          14,
-          14,
-          21
-        ],
-        [
-          15,
-          15,
-          22
-        ],
-        [
-          16,
-          16,
-          22
-        ],
-        [
-          17,
-          17,
-          21
-        ],
-        [
-          18,
-          18,
-          22
-        ],
-        [
-          19,
-          19,
-          21
-        ],
-        [
-          20,
-          20,
-          22
-        ],
-        [
-          21,
-          21,
-          21
-        ],
-        [
-          22,
-          22,
-          22
-        ],
-        [
-          23,
-          23,
-          22
-        ],
-        [
-          24,
-          24,
-          21
-        ],
-        [
-          25,
-          25,
-          22
-        ],
-        [
-          26,
-          26,
-          21
-        ],
-        [
-          27,
-          27,
-          22
-        ],
-        [
-          28,
-          28,
-          21
-        ],
-        [
-          29,
-          29,
-          22
-        ],
-        [
-          30,
-          30,
-          21
-        ],
-        [
-          31,
-          31,
-          22
-        ],
-        [
-          32,
-          32,
-          22
-        ],
-        [
-          33,
-          33,
-          21
-        ],
-        [
-          34,
-          34,
-          22
-        ],
-        [
-          35,
-          35,
-          21
-        ],
-        [
-          36,
-          36,
-          22
-        ],
-        [
-          37,
-          37,
-          21
-        ],
-        [
-          38,
-          38,
-          22
-        ],
-        [
-          39,
-          39,
-          21
-        ],
-        [
-          40,
-          40,
-          22
-        ],
-        [
-          41,
-          41,
-          22
-        ],
-        [
-          42,
-          42,
-          21
-        ],
-        [
-          43,
-          43,
-          22
-        ],
-        [
-          44,
-          44,
-          21
-        ],
-        [
-          45,
-          45,
-          22
-        ],
-        [
-          46,
-          46,
-          21
-        ],
-        [
-          47,
-          47,
-          22
-        ],
-        [
-          48,
-          48,
-          22
-        ],
-        [
-          49,
-          49,
-          21
-        ],
-        [
-          50,
-          50,
-          22
-        ],
-        [
-          51,
-          51,
-          21
-        ],
-        [
-          52,
-          52,
-          22
-        ],
-        [
-          53,
-          53,
-          21
-        ],
-        [
-          54,
-          54,
-          22
-        ],
-        [
-          55,
-          55,
-          22
-        ],
-        [
-          56,
-          56,
-          21
-        ],
-        [
-          57,
-          57,
-          22
-        ],
-        [
-          58,
-          58,
-          21
-        ],
-        [
-          59,
-          59,
-          22
-        ],
-        [
-          60,
-          60,
-          21
-        ],
-        [
-          61,
-          61,
-          22
-        ],
-        [
-          62,
-          62,
-          21
-        ],
-        [
-          63,
-          63,
-          22
-        ]
-      ],
-      "duration_ms": 1380,
-      "source_parts": [
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "job": "50751f66-49dd-40b8-9a61-6fefbdb9072f",
-          "seed": 202611150109,
-          "playback": "forward",
-          "indices": [
-            0,
-            7,
-            12,
-            14,
-            16,
-            20,
-            22,
-            25,
-            27,
-            29,
-            33,
-            36,
-            38,
-            38
-          ]
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "job": "9ea3fa88-cc62-47ff-8a5c-1fe629b65931",
-          "seed": 202611150110,
-          "playback": "forward",
-          "indices": [
-            4,
-            6,
-            9,
-            13,
-            14,
-            14,
-            18,
-            21,
-            24,
-            28,
-            28
-          ]
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "job": "f1f20b0d-5ca2-464e-8e37-f5f8d83ad697",
-          "seed": 202611150214,
-          "playback": "forward",
-          "indices": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18,
-            19,
-            20,
-            21,
-            22,
-            23,
-            24,
-            26,
-            28,
-            31,
-            34,
-            38
-          ]
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-          "job": "ab810f3b-4cca-4977-80ad-a87d45667a90",
-          "seed": 202611120103,
-          "playback": "forward",
-          "indices": [
-            23,
-            24,
-            25,
-            26,
-            27,
-            28,
-            29,
-            30,
-            34,
-            38
-          ]
-        }
-      ],
-      "strike_source_range": [
-        14,
-        23
-      ],
-      "holds": {
-        "windup_frame": 12,
-        "windup_hold_frames": 2,
-        "release_frame": 14,
-        "impact_frame": 23,
-        "impact_hold_frames": 2,
-        "recovery_frame": 25
-      },
       "ability_id": "greatsword_attack",
-      "selection_note": "Forward horizontal cut, continuous original-character follow-through, elbow fold and shoulder return. Steel repairs preserve grip and foreground occlusion; no artificial world translation.",
-      "rejected_source_frames": {},
-      "source_video_sha256": "e06d4e666a381ab0b49196b348122f06a23e4666809920c2b8751032818e4695",
-      "source_review": "Forward horizontal cut, continuous original-character follow-through, elbow fold and shoulder return. Steel repairs preserve grip and foreground occlusion; no artificial world translation.",
-      "runtime_fps": 46.3768115942029,
-      "idle_endpoint_frames": [
-        63
-      ],
+      "duration_ms": 1380,
+      "holds": {
+        "windup_frame": 8,
+        "windup_hold_frames": 2,
+        "release_frame": 10,
+        "impact_frame": 19,
+        "impact_hold_frames": 2,
+        "recovery_frame": 21
+      },
       "phases": {
         "windup": [
           0,
-          14
+          10
         ],
         "release": [
-          14,
-          23
+          10,
+          19
         ],
         "contact": [
-          23,
-          25
+          19,
+          21
         ],
         "blade_carry": [
-          25,
-          32
+          21,
+          31
         ],
         "body_catch_and_fold": [
-          32,
+          31,
           42
         ],
         "front_lift": [
           42,
-          54
+          55
         ],
-        "shoulder_settle": [
-          54,
+        "return_to_front": [
+          55,
           64
         ]
       },
-      "source_pose_map": [
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 0
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 7
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 12
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 14
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 16
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 20
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 22
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 25
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 27
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 29
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 33
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 36
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 38
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
-          "frame": 38
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "frame": 4
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "frame": 6
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "frame": 9
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "frame": 13
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "frame": 14
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "frame": 14
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "frame": 18
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "frame": 21
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "frame": 24
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "frame": 28
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
-          "frame": 28
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 1
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 2
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 3
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 4
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 5
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 6
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 7
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 8
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 9
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 10
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 11
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 12
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 13
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 14
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 15
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 16
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 17
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 18
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 19
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 20
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 21
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 22
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 23
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 24
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 26
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 28
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 31
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 34
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
-          "frame": 38
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-          "frame": 23
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-          "frame": 24
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-          "frame": 25
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-          "frame": 26
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-          "frame": 27
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-          "frame": 28
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-          "frame": 29
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-          "frame": 30
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-          "frame": 34
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-          "frame": 38
-        }
-      ]
+      "contact_reach": 0.91,
+      "frames": 64
     },
     {
-      "stance": "low",
       "key": "low",
-      "step": 1,
-      "job": "d3f68362-80b5-4873-bb13-7ef9ee4a91d5",
-      "seed": 202611111031,
-      "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low.mkv",
-      "idle_frame": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/low/frames/idle_000.png",
-      "indices": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-        47,
-        48,
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63
-      ],
-      "fps": 50.5130228887135,
-      "timing_spans": [
-        [
-          0,
-          0,
-          20
-        ],
-        [
-          1,
-          1,
-          20
-        ],
-        [
-          2,
-          2,
-          19
-        ],
-        [
-          3,
-          3,
-          20
-        ],
-        [
-          4,
-          4,
-          20
-        ],
-        [
-          5,
-          5,
-          20
-        ],
-        [
-          6,
-          6,
-          20
-        ],
-        [
-          7,
-          7,
-          19
-        ],
-        [
-          8,
-          8,
-          20
-        ],
-        [
-          9,
-          9,
-          20
-        ],
-        [
-          10,
-          10,
-          20
-        ],
-        [
-          11,
-          11,
-          20
-        ],
-        [
-          12,
-          12,
-          19
-        ],
-        [
-          13,
-          13,
-          20
-        ],
-        [
-          14,
-          14,
-          20
-        ],
-        [
-          15,
-          15,
-          20
-        ],
-        [
-          16,
-          16,
-          20
-        ],
-        [
-          17,
-          17,
-          19
-        ],
-        [
-          18,
-          18,
-          20
-        ],
-        [
-          19,
-          19,
-          20
-        ],
-        [
-          20,
-          20,
-          20
-        ],
-        [
-          21,
-          21,
-          20
-        ],
-        [
-          22,
-          22,
-          19
-        ],
-        [
-          23,
-          23,
-          20
-        ],
-        [
-          24,
-          24,
-          20
-        ],
-        [
-          25,
-          25,
-          20
-        ],
-        [
-          26,
-          26,
-          20
-        ],
-        [
-          27,
-          27,
-          19
-        ],
-        [
-          28,
-          28,
-          20
-        ],
-        [
-          29,
-          29,
-          20
-        ],
-        [
-          30,
-          30,
-          20
-        ],
-        [
-          31,
-          31,
-          20
-        ],
-        [
-          32,
-          32,
-          19
-        ],
-        [
-          33,
-          33,
-          20
-        ],
-        [
-          34,
-          34,
-          20
-        ],
-        [
-          35,
-          35,
-          20
-        ],
-        [
-          36,
-          36,
-          19
-        ],
-        [
-          37,
-          37,
-          20
-        ],
-        [
-          38,
-          38,
-          20
-        ],
-        [
-          39,
-          39,
-          20
-        ],
-        [
-          40,
-          40,
-          20
-        ],
-        [
-          41,
-          41,
-          19
-        ],
-        [
-          42,
-          42,
-          20
-        ],
-        [
-          43,
-          43,
-          20
-        ],
-        [
-          44,
-          44,
-          20
-        ],
-        [
-          45,
-          45,
-          20
-        ],
-        [
-          46,
-          46,
-          19
-        ],
-        [
-          47,
-          47,
-          20
-        ],
-        [
-          48,
-          48,
-          20
-        ],
-        [
-          49,
-          49,
-          20
-        ],
-        [
-          50,
-          50,
-          20
-        ],
-        [
-          51,
-          51,
-          19
-        ],
-        [
-          52,
-          52,
-          20
-        ],
-        [
-          53,
-          53,
-          20
-        ],
-        [
-          54,
-          54,
-          20
-        ],
-        [
-          55,
-          55,
-          20
-        ],
-        [
-          56,
-          56,
-          19
-        ],
-        [
-          57,
-          57,
-          20
-        ],
-        [
-          58,
-          58,
-          20
-        ],
-        [
-          59,
-          59,
-          20
-        ],
-        [
-          60,
-          60,
-          20
-        ],
-        [
-          61,
-          61,
-          19
-        ],
-        [
-          62,
-          62,
-          20
-        ],
-        [
-          63,
-          63,
-          20
-        ]
-      ],
+      "ability_id": "greatsword_attack_low",
       "duration_ms": 1267,
-      "source_parts": [
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "job": "d3f68362-80b5-4873-bb13-7ef9ee4a91d5",
-          "seed": 202611111031,
-          "indices": [
-            0,
-            1,
-            5,
-            6,
-            7,
-            7,
-            8,
-            9,
-            9,
-            11,
-            12,
-            13,
-            15,
-            17,
-            22,
-            30,
-            38,
-            38,
-            38
-          ],
-          "playback": "forward"
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
-          "job": "eb9dde34-0e60-492e-8f61-627f729c9d17",
-          "seed": 202611111003,
-          "indices": [
-            26,
-            27,
-            29,
-            30,
-            31,
-            31,
-            31
-          ],
-          "playback": "forward"
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "job": "ec1a9d0f-ad7a-4ebe-9019-1de0bf619666",
-          "seed": 202611111032,
-          "indices": [
-            1,
-            2,
-            3,
-            4,
-            4,
-            5,
-            5,
-            6,
-            7,
-            7,
-            8,
-            9,
-            9,
-            10,
-            11,
-            11,
-            12,
-            12,
-            13,
-            14,
-            14,
-            15,
-            16,
-            16,
-            17,
-            17,
-            18,
-            19,
-            19,
-            20,
-            21,
-            22,
-            23,
-            24,
-            25,
-            34,
-            38,
-            38
-          ],
-          "playback": "forward"
-        }
-      ],
-      "strike_source_range": [
-        19,
-        23
-      ],
       "holds": {
         "windup_frame": 16,
         "windup_hold_frames": 3,
@@ -2259,455 +129,3131 @@
         "impact_hold_frames": 3,
         "recovery_frame": 26
       },
-      "ability_id": "greatsword_attack_low",
-      "selection_note": "Approved forward thrust and return, 64 uniformly timed frames with loaded/contact holds. Source order and cumulative millisecond timing are preserved.",
-      "rejected_source_frames": {},
-      "source_video_sha256": "36253d86ca9d4b99004fbb40d3d22051b938923f2fb24be257bf5082031388c7",
-      "source_review": "Approved forward thrust and return, 64 uniformly timed frames with loaded/contact holds. Source order and cumulative millisecond timing are preserved.",
-      "runtime_fps": 50.5130228887135,
-      "source_pose_map": [
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 0
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 1
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 5
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 6
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 7
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 7
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 8
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 9
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 9
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 11
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 12
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 13
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 15
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 17
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 22
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 30
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 38
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 38
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
-          "frame": 38
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
-          "frame": 26
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
-          "frame": 27
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
-          "frame": 29
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
-          "frame": 30
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
-          "frame": 31
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
-          "frame": 31
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
-          "frame": 31
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 1
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 2
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 3
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 4
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 4
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 5
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 5
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 6
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 7
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 7
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 8
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 9
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 9
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 10
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 11
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 11
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 12
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 12
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 13
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 14
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 14
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 15
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 16
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 16
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 17
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 17
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 18
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 19
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 19
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 20
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 21
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 22
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 23
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 24
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 25
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 34
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 38
-        },
-        {
-          "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
-          "frame": 38
-        }
-      ],
-      "idle_endpoint_frames": [
-        62,
-        63
-      ]
-    }
-  ],
-  "chroma_dominance": 64,
-  "chroma_note": "Base green dominance >64 preserves tinted steel. Aseprite applies explicit one-pixel exterior spill/debris removal and documented local repairs; high-cut external source effects remain locally removed. Per-clip counts are in pixel-corrections.json. No global recoloring or quantization.",
-  "pipeline": {
-    "assembly": "ffv1 RGB lossless, decoded frames checked against original source parts",
-    "source_resolution": [
-      1024,
-      768
-    ],
-    "source_rate": 24,
-    "output_resize": "512x384 nearest; source RGB retained except recorded local steel repairs in pixel-corrections.json",
-    "runtime_timing": "64 uniform SpriteFrames entries per clip. Runtime FPS is 64/full duration; editable Aseprite/APNG use cumulative millisecond boundary rounding.",
-    "combo": "Each equipped stance currently uses entry -> one complete attack Timeline -> finished. Generic input-window/consume branching remains available and tested with an in-memory combo graph.",
-    "matte_corrections": "Aseprite applies the exact erase/restore coordinates; package verifies full expected RGBA, all unchanged retained RGB, atlas, APNG and continuation endpoints."
-  },
-  "generation_input_files": {
-    "low-load-v10-workflow.json": {
-      "low-reference-input-v10.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/input.png",
-      "low-loaded-input-v10.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/loaded-v10.png"
-    },
-    "low-thrust-v10-workflow.json": {
-      "low-reference-input-v10.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/input.png"
-    },
-    "low-return-v10-workflow.json": {
-      "low-impact-input-v10.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/impact-v10.png",
-      "low-reference-input-v10.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/input.png"
-    },
-    "mid-load-v17-workflow.json": {
-      "mid-input.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-input-v17.png",
-      "mid-loaded.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-loaded-v17.png"
-    },
-    "mid-cut-v17-workflow.json": {
-      "mid-loaded.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-loaded-v17.png",
-      "mid-contact.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-contact-v17.png"
-    },
-    "mid-full-v17-workflow.json": {
-      "mid-input.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-input-v17.png"
-    },
-    "high-body-v22-workflow.json": {
-      "high-input.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/high-input-v17.png",
-      "overshoot-v17.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/overshoot-v17.png"
-    },
-    "mid-inertia-v21-workflow.json": {
-      "mid-contact.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-contact-v17.png",
-      "raised-v12.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/raised-v12.png"
-    },
-    "mid-tail-v12-workflow.json": {
-      "mid-impact-input-v12.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/impact-v12.png",
-      "mid-stable-input-v12.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/input.png"
-    },
-    "high-catch-v17-workflow.json": {
-      "overshoot.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/overshoot-v17.png",
-      "fold.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/fold-v17.png"
-    },
-    "high-rise-v21-workflow.json": {
-      "fold.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/fold-v17.png",
-      "high-input.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/high-input-v17.png"
-    }
-  },
-  "pixel_corrections": "assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/pixel-corrections.json",
-  "derived_inputs": [
-    {
-      "image": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/loaded-v10.png",
-      "source_video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
-      "source_frame": 9,
-      "resize": "1024x768 -> 512x384 nearest -> 1024x768 nearest in Aseprite"
-    },
-    {
-      "image": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/impact-v10.png",
-      "source_video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
-      "source_frame": 31,
-      "resize": "1024x768 -> 512x384 nearest -> 1024x768 nearest in Aseprite"
-    },
-    {
-      "image": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/raised-v12.png",
-      "source_video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
-      "source_frame": 22,
-      "resize": "1024x768 -> 512x384 nearest -> 1024x768 nearest in Aseprite"
-    }
-  ],
-  "keyposes": "assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/keyposes.json",
-  "reference_design": {
-    "high": "Official Monster Hunter greatsword load, descending cut and knee/hip catch. Retains clean approved strike poses and newly stages low elbow fold/hilt retraction before rising back to high guard.",
-    "mid": "LIER horizontal-cut mechanics: coiled pelvis/ribs, coordinated turn and front-leg weight transfer, one continuous waist-height blade arc with an edge-aligned follow-through.",
-    "low": "Wapenkunst rules 4-5: elbow-led hilt retraction and stable point-forward thrust; rear-foot drive, then recovery along the same line.",
-    "character": "Eula official movement rhythm as a balance and step reference, adapted to this same young fox swordswoman with continuous two-handed grip."
-  },
-  "weapon_attack_effects": "Removed: animation-only attacks; stance-switch effects remain separate.",
-  "art_revision": 27,
-  "authoring_mode": "comfyui",
-  "authoring_steps": [
-    "Use the approved character and weapon. High uses body-driven cut, coherent planted recovery and slow rise; middle uses a forward horizontal cut with continuous recovery; low uses the approved thrust.",
-    "Select forward source poses from source_parts and retain exact canonical idle endpoints; each attack has 64 frames.",
-    "Apply recorded Aseprite matte and steel edits, preserving the source body, grip and foreground occlusion. Do not splice upper/lower bodies or recenter each pose.",
-    "High physics advance finishes at frame 15 during the downstroke. The source-image offset curve is independent from the runtime curve; recovery stays at the contact position.",
-    "Verify source RGBA plus pixel corrections, independent Aseprite exports, atlas/APNG, Godot import and both-facing player playback."
-  ],
-  "keypose_source_videos": [
-    {
-      "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-full-v17.mov",
-      "workflow": "mid-full-v17-workflow.json",
-      "job": "f16d69ed-ef66-489b-a28b-c4fd61ae4f39",
-      "seed": 202611150102,
-      "use": "Key extraction only; rejected for direct playback because of blade trail or looping return."
-    }
-  ],
-  "stability_revision": {
-    "revision": 27,
-    "baseline_revision": 26,
-    "request": "为什么下砸后一直在抖",
-    "cause": "v26 combined planted legs with upper-body frames containing follow-step bobbing, plus per-frame horizontal alignment; the physics position was fixed, but sprite posture oscillated.",
-    "method": "Use coherent complete original-character planted recovery poses, with original hands and body retained together; reuse the same idle steel master for blade consistency. Remove the stitched lower body and frame-by-frame upper-body offsets.",
-    "edited_high_frames": [
-      23,
-      24,
-      25,
-      26,
-      27,
-      28,
-      29,
-      30,
-      31,
-      32,
-      33,
-      34,
-      35,
-      36,
-      37,
-      38,
-      39,
-      40,
-      41,
-      42,
-      43,
-      44,
-      45,
-      46,
-      47,
-      48,
-      49,
-      50,
-      51,
-      52,
-      53,
-      54,
-      55,
-      56,
-      57,
-      58,
-      59,
-      60,
-      61,
-      62
-    ],
-    "source_art_revision": 22,
-    "physical_step_unchanged_from_v26": true,
-    "middle_and_low_unchanged": true,
-    "frame_count": 64,
-    "seconds": 1.6,
-    "phase": "low load -> elbow fold -> slow rise -> original idle",
-    "editable_source": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/whole-body-recovery-v27.aseprite",
-    "diagnostic": {
-      "v26": {
-        "head_warm_region_centroid_total_travel_xy_pixels": [
-          34.55019876261571,
-          14.774109643083307
+      "phases": {
+        "windup": [
+          0,
+          19
         ],
-        "max_adjacent_centroid_jump_pixels": 9.44243820956287
+        "release": [
+          19,
+          23
+        ],
+        "contact": [
+          23,
+          26
+        ],
+        "follow_through": [
+          26,
+          43
+        ],
+        "turn_to_guard": [
+          43,
+          64
+        ]
       },
-      "v27": {
-        "head_warm_region_centroid_total_travel_xy_pixels": [
-          3.60739781306296,
-          2.8052828350356265
-        ],
-        "max_adjacent_centroid_jump_pixels": 1.4064011877851408
-      }
+      "contact_reach": 0.72,
+      "frames": 64
     }
+  ],
+  "previous_production": {
+    "date": "2026-11-22",
+    "revision": 32,
+    "canvas": [
+      512,
+      384
+    ],
+    "foot_anchor": [
+      256,
+      347
+    ],
+    "idle_offset": [
+      96,
+      0
+    ],
+    "preview": "greatsword-stance-attacks-v32.gif",
+    "clips": [
+      {
+        "stance": "high",
+        "key": "high",
+        "step": 1,
+        "job": "6d9ab985-04bf-4b7c-a7d7-e399118c2c78",
+        "seed": 202611150222,
+        "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high.mkv",
+        "idle_frame": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/high/frames/idle_000.png",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16,
+          19,
+          19,
+          19,
+          20,
+          20,
+          21,
+          21,
+          22,
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "fps": 40.0,
+        "timing_spans": [
+          [
+            0,
+            0,
+            25
+          ],
+          [
+            1,
+            1,
+            25
+          ],
+          [
+            2,
+            2,
+            25
+          ],
+          [
+            3,
+            3,
+            25
+          ],
+          [
+            4,
+            4,
+            25
+          ],
+          [
+            5,
+            5,
+            25
+          ],
+          [
+            6,
+            6,
+            25
+          ],
+          [
+            7,
+            7,
+            25
+          ],
+          [
+            8,
+            8,
+            25
+          ],
+          [
+            9,
+            9,
+            25
+          ],
+          [
+            10,
+            10,
+            25
+          ],
+          [
+            11,
+            11,
+            25
+          ],
+          [
+            12,
+            12,
+            25
+          ],
+          [
+            13,
+            13,
+            25
+          ],
+          [
+            14,
+            14,
+            25
+          ],
+          [
+            15,
+            15,
+            25
+          ],
+          [
+            16,
+            16,
+            25
+          ],
+          [
+            17,
+            17,
+            25
+          ],
+          [
+            18,
+            18,
+            25
+          ],
+          [
+            19,
+            19,
+            25
+          ],
+          [
+            20,
+            20,
+            25
+          ],
+          [
+            21,
+            21,
+            25
+          ],
+          [
+            22,
+            22,
+            25
+          ],
+          [
+            23,
+            23,
+            25
+          ],
+          [
+            24,
+            24,
+            25
+          ],
+          [
+            25,
+            25,
+            25
+          ],
+          [
+            26,
+            26,
+            25
+          ],
+          [
+            27,
+            27,
+            25
+          ],
+          [
+            28,
+            28,
+            25
+          ],
+          [
+            29,
+            29,
+            25
+          ],
+          [
+            30,
+            30,
+            25
+          ],
+          [
+            31,
+            31,
+            25
+          ],
+          [
+            32,
+            32,
+            25
+          ],
+          [
+            33,
+            33,
+            25
+          ],
+          [
+            34,
+            34,
+            25
+          ],
+          [
+            35,
+            35,
+            25
+          ],
+          [
+            36,
+            36,
+            25
+          ],
+          [
+            37,
+            37,
+            25
+          ],
+          [
+            38,
+            38,
+            25
+          ],
+          [
+            39,
+            39,
+            25
+          ],
+          [
+            40,
+            40,
+            25
+          ],
+          [
+            41,
+            41,
+            25
+          ],
+          [
+            42,
+            42,
+            25
+          ],
+          [
+            43,
+            43,
+            25
+          ],
+          [
+            44,
+            44,
+            25
+          ],
+          [
+            45,
+            45,
+            25
+          ],
+          [
+            46,
+            46,
+            25
+          ],
+          [
+            47,
+            47,
+            25
+          ],
+          [
+            48,
+            48,
+            25
+          ],
+          [
+            49,
+            49,
+            25
+          ],
+          [
+            50,
+            50,
+            25
+          ],
+          [
+            51,
+            51,
+            25
+          ],
+          [
+            52,
+            52,
+            25
+          ],
+          [
+            53,
+            53,
+            25
+          ],
+          [
+            54,
+            54,
+            25
+          ],
+          [
+            55,
+            55,
+            25
+          ],
+          [
+            56,
+            56,
+            25
+          ],
+          [
+            57,
+            57,
+            25
+          ],
+          [
+            58,
+            58,
+            25
+          ],
+          [
+            59,
+            59,
+            25
+          ],
+          [
+            60,
+            60,
+            25
+          ],
+          [
+            61,
+            61,
+            25
+          ],
+          [
+            62,
+            62,
+            25
+          ],
+          [
+            63,
+            63,
+            25
+          ]
+        ],
+        "duration_ms": 1600,
+        "source_parts": [
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "job": "6d9ab985-04bf-4b7c-a7d7-e399118c2c78",
+            "seed": 202611150222,
+            "playback": "forward",
+            "indices": [
+              0,
+              2,
+              4,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              16,
+              17,
+              17,
+              20,
+              24,
+              28,
+              30,
+              32,
+              34,
+              36,
+              39,
+              43,
+              48,
+              55
+            ]
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "job": "0acc1c78-26d1-470a-90b0-18b78a269242",
+            "seed": 202611150104,
+            "indices": [
+              4,
+              6,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              34
+            ],
+            "playback": "forward"
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "job": "6e38a302-5f5a-45f2-b88a-4d8297c30816",
+            "seed": 202611150213,
+            "playback": "forward",
+            "indices": [
+              8,
+              10,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ]
+          }
+        ],
+        "strike_source_range": [
+          12,
+          15
+        ],
+        "holds": {
+          "windup_frame": 10,
+          "windup_hold_frames": 2,
+          "release_frame": 12,
+          "impact_frame": 15,
+          "impact_hold_frames": 1,
+          "recovery_frame": 16
+        },
+        "ability_id": "greatsword_attack_high",
+        "downstroke_keys": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/downstroke-keys",
+        "downstroke_range": [
+          1,
+          62
+        ],
+        "selection_note": "The lead foot receives weight on frame 14 and the blade contacts on frame 15. The rear foot follows during the descent. One steel drawing holds the floor while the knees and torso compress.",
+        "rejected_source_frames": {},
+        "source_video_sha256": "c6646e3ff088574367d6c461dc553a5c95c93472d50c3244bdb69482097cb13e",
+        "source_review": "Fast descent lands on the visible floor at frame 15. Planted support compresses once around the contact, then the whole silhouette recovers.",
+        "runtime_fps": 40.0,
+        "idle_endpoint_frames": [
+          63
+        ],
+        "phases": {
+          "windup": [
+            0,
+            12
+          ],
+          "release": [
+            12,
+            15
+          ],
+          "contact": [
+            15,
+            16
+          ],
+          "body_catch": [
+            16,
+            24
+          ],
+          "elbow_fold": [
+            24,
+            35
+          ],
+          "rise": [
+            35,
+            64
+          ]
+        },
+        "source_pose_map": [
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 0
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 2
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 4
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 5
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 7
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 9
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 11
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 13
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 15
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 16
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 17
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 17
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 20
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 24
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 28
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 30
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 32
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 34
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 36
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 39
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 43
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 48
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-body-v22.mov",
+            "frame": 55
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 4
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 6
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 9
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 11
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 13
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 15
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 17
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 19
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 21
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 23
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 25
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-catch-v17.mov",
+            "frame": 34
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 8
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 10
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 12
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 13
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 14
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 15
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 16
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 17
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 18
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 19
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 20
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 21
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 22
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 23
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 24
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 25
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 26
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 27
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 28
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 29
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 30
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 31
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 32
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 33
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 34
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 35
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 36
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 37
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/high-rise-v21.mov",
+            "frame": 38
+          }
+        ],
+        "root_motion": {
+          "forward_pixels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48,
+            48
+          ],
+          "pixel_size": 0.004137931,
+          "metres": 0.198620688,
+          "method": "Advance as the sword accelerates from frame 12 to frame 13. The body has finished travelling before the first displayed sample of the lead foot plant on frame 14. Frame 15 is the first sword contact.",
+          "source_forward_pixels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "brake_frame": 13,
+          "track_name": "下劈前移",
+          "clip_name": "下劈进身与触地站定"
+        },
+        "pose_track": {
+          "pivot": [
+            256,
+            274
+          ],
+          "ankle": 329,
+          "contact": [
+            391,
+            346
+          ],
+          "columns": [
+            "frame",
+            "dx",
+            "dy",
+            "degrees",
+            "floor_pin",
+            "level_blade"
+          ],
+          "keys": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              -2,
+              4,
+              -1.8,
+              0,
+              0
+            ],
+            [
+              10,
+              -4,
+              7,
+              -3.2,
+              0,
+              0
+            ],
+            [
+              11,
+              -4,
+              7,
+              -3.2,
+              0,
+              0
+            ],
+            [
+              12,
+              -2,
+              5,
+              -1.6,
+              0,
+              0
+            ],
+            [
+              13,
+              3,
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              14,
+              5,
+              3,
+              2.5,
+              0,
+              0
+            ],
+            [
+              15,
+              4,
+              4,
+              0,
+              1,
+              0
+            ],
+            [
+              18,
+              5,
+              7,
+              -3.1,
+              1,
+              0
+            ],
+            [
+              21,
+              4,
+              9,
+              -4.4,
+              1,
+              0
+            ],
+            [
+              23,
+              4,
+              9,
+              -4.6,
+              1,
+              0
+            ],
+            [
+              25,
+              4,
+              7,
+              -3.4,
+              0.8,
+              0
+            ],
+            [
+              28,
+              3,
+              5,
+              -2.0,
+              0.15,
+              0
+            ],
+            [
+              31,
+              2,
+              4,
+              -1.5,
+              0,
+              0
+            ],
+            [
+              36,
+              1,
+              3,
+              -1.5,
+              0,
+              0
+            ],
+            [
+              44,
+              0,
+              2,
+              -1.1,
+              0,
+              0
+            ],
+            [
+              52,
+              -1,
+              1,
+              -0.6,
+              0,
+              0
+            ],
+            [
+              62,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              63,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "contact_reach": 0.74
+      },
+      {
+        "stance": "mid",
+        "key": "mid",
+        "step": 1,
+        "job": "f1f20b0d-5ca2-464e-8e37-f5f8d83ad697",
+        "seed": 202611150214,
+        "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid.mkv",
+        "idle_frame": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/mid/frames/idle_000.png",
+        "indices": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          29,
+          30,
+          31,
+          32,
+          33,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "fps": 46.3768115942029,
+        "timing_spans": [
+          [
+            0,
+            0,
+            22
+          ],
+          [
+            1,
+            1,
+            21
+          ],
+          [
+            2,
+            2,
+            22
+          ],
+          [
+            3,
+            3,
+            21
+          ],
+          [
+            4,
+            4,
+            22
+          ],
+          [
+            5,
+            5,
+            21
+          ],
+          [
+            6,
+            6,
+            22
+          ],
+          [
+            7,
+            7,
+            21
+          ],
+          [
+            8,
+            8,
+            22
+          ],
+          [
+            9,
+            9,
+            22
+          ],
+          [
+            10,
+            10,
+            21
+          ],
+          [
+            11,
+            11,
+            22
+          ],
+          [
+            12,
+            12,
+            21
+          ],
+          [
+            13,
+            13,
+            22
+          ],
+          [
+            14,
+            14,
+            21
+          ],
+          [
+            15,
+            15,
+            22
+          ],
+          [
+            16,
+            16,
+            22
+          ],
+          [
+            17,
+            17,
+            21
+          ],
+          [
+            18,
+            18,
+            22
+          ],
+          [
+            19,
+            19,
+            21
+          ],
+          [
+            20,
+            20,
+            22
+          ],
+          [
+            21,
+            21,
+            21
+          ],
+          [
+            22,
+            22,
+            22
+          ],
+          [
+            23,
+            23,
+            22
+          ],
+          [
+            24,
+            24,
+            21
+          ],
+          [
+            25,
+            25,
+            22
+          ],
+          [
+            26,
+            26,
+            21
+          ],
+          [
+            27,
+            27,
+            22
+          ],
+          [
+            28,
+            28,
+            21
+          ],
+          [
+            29,
+            29,
+            22
+          ],
+          [
+            30,
+            30,
+            21
+          ],
+          [
+            31,
+            31,
+            22
+          ],
+          [
+            32,
+            32,
+            22
+          ],
+          [
+            33,
+            33,
+            21
+          ],
+          [
+            34,
+            34,
+            22
+          ],
+          [
+            35,
+            35,
+            21
+          ],
+          [
+            36,
+            36,
+            22
+          ],
+          [
+            37,
+            37,
+            21
+          ],
+          [
+            38,
+            38,
+            22
+          ],
+          [
+            39,
+            39,
+            21
+          ],
+          [
+            40,
+            40,
+            22
+          ],
+          [
+            41,
+            41,
+            22
+          ],
+          [
+            42,
+            42,
+            21
+          ],
+          [
+            43,
+            43,
+            22
+          ],
+          [
+            44,
+            44,
+            21
+          ],
+          [
+            45,
+            45,
+            22
+          ],
+          [
+            46,
+            46,
+            21
+          ],
+          [
+            47,
+            47,
+            22
+          ],
+          [
+            48,
+            48,
+            22
+          ],
+          [
+            49,
+            49,
+            21
+          ],
+          [
+            50,
+            50,
+            22
+          ],
+          [
+            51,
+            51,
+            21
+          ],
+          [
+            52,
+            52,
+            22
+          ],
+          [
+            53,
+            53,
+            21
+          ],
+          [
+            54,
+            54,
+            22
+          ],
+          [
+            55,
+            55,
+            22
+          ],
+          [
+            56,
+            56,
+            21
+          ],
+          [
+            57,
+            57,
+            22
+          ],
+          [
+            58,
+            58,
+            21
+          ],
+          [
+            59,
+            59,
+            22
+          ],
+          [
+            60,
+            60,
+            21
+          ],
+          [
+            61,
+            61,
+            22
+          ],
+          [
+            62,
+            62,
+            21
+          ],
+          [
+            63,
+            63,
+            22
+          ]
+        ],
+        "duration_ms": 1380,
+        "source_parts": [
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "job": "50751f66-49dd-40b8-9a61-6fefbdb9072f",
+            "seed": 202611150109,
+            "playback": "forward",
+            "indices": [
+              0,
+              7,
+              12,
+              14,
+              16,
+              20,
+              22,
+              25,
+              27,
+              29,
+              33,
+              36,
+              38,
+              38
+            ]
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "job": "9ea3fa88-cc62-47ff-8a5c-1fe629b65931",
+            "seed": 202611150110,
+            "playback": "forward",
+            "indices": [
+              4,
+              6,
+              9,
+              13,
+              14,
+              14,
+              18,
+              21,
+              24,
+              28,
+              28
+            ]
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "job": "f1f20b0d-5ca2-464e-8e37-f5f8d83ad697",
+            "seed": 202611150214,
+            "playback": "forward",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              26,
+              28,
+              31,
+              34,
+              38
+            ]
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+            "job": "ab810f3b-4cca-4977-80ad-a87d45667a90",
+            "seed": 202611120103,
+            "playback": "forward",
+            "indices": [
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              34,
+              38
+            ]
+          }
+        ],
+        "strike_source_range": [
+          10,
+          19
+        ],
+        "holds": {
+          "windup_frame": 8,
+          "windup_hold_frames": 2,
+          "release_frame": 10,
+          "impact_frame": 19,
+          "impact_hold_frames": 2,
+          "recovery_frame": 21
+        },
+        "ability_id": "greatsword_attack",
+        "selection_note": "10 startup frames, 9 release frames, 2 contact frames and 43 frames to finish the arc and settle back to the shoulder.",
+        "rejected_source_frames": {},
+        "source_video_sha256": "e06d4e666a381ab0b49196b348122f06a23e4666809920c2b8751032818e4695",
+        "source_review": "10 startup frames, 9 release frames, 2 contact frames and 43 frames to finish the arc and settle back to the shoulder.",
+        "runtime_fps": 46.3768115942029,
+        "idle_endpoint_frames": [
+          63
+        ],
+        "phases": {
+          "windup": [
+            0,
+            10
+          ],
+          "release": [
+            10,
+            19
+          ],
+          "contact": [
+            19,
+            21
+          ],
+          "blade_carry": [
+            21,
+            31
+          ],
+          "body_catch_and_fold": [
+            31,
+            42
+          ],
+          "front_lift": [
+            42,
+            55
+          ],
+          "shoulder_settle": [
+            55,
+            64
+          ]
+        },
+        "source_pose_map": [
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 0
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 7
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 12
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 14
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 16
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 20
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 22
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 25
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 27
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 29
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 33
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 36
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 38
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-load-v17.mov",
+            "frame": 38
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "frame": 4
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "frame": 6
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "frame": 9
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "frame": 13
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "frame": 14
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "frame": 14
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "frame": 18
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "frame": 21
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "frame": 24
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "frame": 28
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-cut-v17.mov",
+            "frame": 28
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 1
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 2
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 3
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 4
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 5
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 6
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 7
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 8
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 9
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 10
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 11
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 12
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 13
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 14
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 15
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 16
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 17
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 18
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 19
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 20
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 21
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 22
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 23
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 24
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 26
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 28
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 31
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 34
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-inertia-v21.mov",
+            "frame": 38
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+            "frame": 23
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+            "frame": 24
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+            "frame": 25
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+            "frame": 26
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+            "frame": 27
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+            "frame": 28
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+            "frame": 29
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+            "frame": 30
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+            "frame": 34
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+            "frame": 38
+          }
+        ],
+        "pose_track": {
+          "pivot": [
+            256,
+            269
+          ],
+          "ankle": 330,
+          "columns": [
+            "frame",
+            "dx",
+            "dy",
+            "degrees"
+          ],
+          "keys": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              -1,
+              2,
+              -1.2
+            ],
+            [
+              8,
+              -4,
+              4,
+              -2.3
+            ],
+            [
+              9,
+              -4,
+              4,
+              -2.3
+            ],
+            [
+              13,
+              1,
+              2,
+              0.3
+            ],
+            [
+              17,
+              4,
+              1,
+              1.0
+            ],
+            [
+              19,
+              5,
+              2,
+              0
+            ],
+            [
+              20,
+              5,
+              2,
+              0
+            ],
+            [
+              25,
+              8,
+              5,
+              2.0
+            ],
+            [
+              30,
+              7,
+              6,
+              3.1
+            ],
+            [
+              36,
+              3,
+              5,
+              1.8
+            ],
+            [
+              43,
+              -1,
+              3,
+              -1.2
+            ],
+            [
+              50,
+              -2,
+              2,
+              -1.6
+            ],
+            [
+              57,
+              -1,
+              1,
+              -0.7
+            ],
+            [
+              63,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "contact_reach": 0.91
+      },
+      {
+        "stance": "low",
+        "key": "low",
+        "step": 1,
+        "job": "d3f68362-80b5-4873-bb13-7ef9ee4a91d5",
+        "seed": 202611111031,
+        "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low.mkv",
+        "idle_frame": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/low/frames/idle_000.png",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          28,
+          29,
+          30,
+          32,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          46,
+          47,
+          48,
+          48,
+          49,
+          50,
+          51,
+          51,
+          52,
+          53,
+          53,
+          54,
+          55,
+          55,
+          56,
+          58,
+          59,
+          60,
+          62,
+          63
+        ],
+        "fps": 50.5130228887135,
+        "timing_spans": [
+          [
+            0,
+            0,
+            20
+          ],
+          [
+            1,
+            1,
+            20
+          ],
+          [
+            2,
+            2,
+            19
+          ],
+          [
+            3,
+            3,
+            20
+          ],
+          [
+            4,
+            4,
+            20
+          ],
+          [
+            5,
+            5,
+            20
+          ],
+          [
+            6,
+            6,
+            20
+          ],
+          [
+            7,
+            7,
+            19
+          ],
+          [
+            8,
+            8,
+            20
+          ],
+          [
+            9,
+            9,
+            20
+          ],
+          [
+            10,
+            10,
+            20
+          ],
+          [
+            11,
+            11,
+            20
+          ],
+          [
+            12,
+            12,
+            19
+          ],
+          [
+            13,
+            13,
+            20
+          ],
+          [
+            14,
+            14,
+            20
+          ],
+          [
+            15,
+            15,
+            20
+          ],
+          [
+            16,
+            16,
+            20
+          ],
+          [
+            17,
+            17,
+            19
+          ],
+          [
+            18,
+            18,
+            20
+          ],
+          [
+            19,
+            19,
+            20
+          ],
+          [
+            20,
+            20,
+            20
+          ],
+          [
+            21,
+            21,
+            20
+          ],
+          [
+            22,
+            22,
+            19
+          ],
+          [
+            23,
+            23,
+            20
+          ],
+          [
+            24,
+            24,
+            20
+          ],
+          [
+            25,
+            25,
+            20
+          ],
+          [
+            26,
+            26,
+            20
+          ],
+          [
+            27,
+            27,
+            19
+          ],
+          [
+            28,
+            28,
+            20
+          ],
+          [
+            29,
+            29,
+            20
+          ],
+          [
+            30,
+            30,
+            20
+          ],
+          [
+            31,
+            31,
+            20
+          ],
+          [
+            32,
+            32,
+            19
+          ],
+          [
+            33,
+            33,
+            20
+          ],
+          [
+            34,
+            34,
+            20
+          ],
+          [
+            35,
+            35,
+            20
+          ],
+          [
+            36,
+            36,
+            19
+          ],
+          [
+            37,
+            37,
+            20
+          ],
+          [
+            38,
+            38,
+            20
+          ],
+          [
+            39,
+            39,
+            20
+          ],
+          [
+            40,
+            40,
+            20
+          ],
+          [
+            41,
+            41,
+            19
+          ],
+          [
+            42,
+            42,
+            20
+          ],
+          [
+            43,
+            43,
+            20
+          ],
+          [
+            44,
+            44,
+            20
+          ],
+          [
+            45,
+            45,
+            20
+          ],
+          [
+            46,
+            46,
+            19
+          ],
+          [
+            47,
+            47,
+            20
+          ],
+          [
+            48,
+            48,
+            20
+          ],
+          [
+            49,
+            49,
+            20
+          ],
+          [
+            50,
+            50,
+            20
+          ],
+          [
+            51,
+            51,
+            19
+          ],
+          [
+            52,
+            52,
+            20
+          ],
+          [
+            53,
+            53,
+            20
+          ],
+          [
+            54,
+            54,
+            20
+          ],
+          [
+            55,
+            55,
+            20
+          ],
+          [
+            56,
+            56,
+            19
+          ],
+          [
+            57,
+            57,
+            20
+          ],
+          [
+            58,
+            58,
+            20
+          ],
+          [
+            59,
+            59,
+            20
+          ],
+          [
+            60,
+            60,
+            20
+          ],
+          [
+            61,
+            61,
+            19
+          ],
+          [
+            62,
+            62,
+            20
+          ],
+          [
+            63,
+            63,
+            20
+          ]
+        ],
+        "duration_ms": 1267,
+        "source_parts": [
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "job": "d3f68362-80b5-4873-bb13-7ef9ee4a91d5",
+            "seed": 202611111031,
+            "indices": [
+              0,
+              1,
+              5,
+              6,
+              7,
+              7,
+              8,
+              9,
+              9,
+              11,
+              12,
+              13,
+              15,
+              17,
+              22,
+              30,
+              38,
+              38,
+              38
+            ],
+            "playback": "forward"
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
+            "job": "eb9dde34-0e60-492e-8f61-627f729c9d17",
+            "seed": 202611111003,
+            "indices": [
+              26,
+              27,
+              29,
+              30,
+              31,
+              31,
+              31
+            ],
+            "playback": "forward"
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "job": "ec1a9d0f-ad7a-4ebe-9019-1de0bf619666",
+            "seed": 202611111032,
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              4,
+              5,
+              5,
+              6,
+              7,
+              7,
+              8,
+              9,
+              9,
+              10,
+              11,
+              11,
+              12,
+              12,
+              13,
+              14,
+              14,
+              15,
+              16,
+              16,
+              17,
+              17,
+              18,
+              19,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              34,
+              38,
+              38
+            ],
+            "playback": "forward"
+          }
+        ],
+        "strike_source_range": [
+          19,
+          23
+        ],
+        "holds": {
+          "windup_frame": 16,
+          "windup_hold_frames": 3,
+          "release_frame": 19,
+          "impact_frame": 23,
+          "impact_hold_frames": 3,
+          "recovery_frame": 26
+        },
+        "ability_id": "greatsword_attack_low",
+        "selection_note": "The projecting blade levels before extension, stays level in early retraction, then returns to the original crossed silhouette.",
+        "rejected_source_frames": {},
+        "source_video_sha256": "36253d86ca9d4b99004fbb40d3d22051b938923f2fb24be257bf5082031388c7",
+        "source_review": "The projecting blade levels before extension, stays level in early retraction, then returns to the original crossed silhouette.",
+        "runtime_fps": 50.5130228887135,
+        "source_pose_map": [
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 0
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 1
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 5
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 6
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 7
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 7
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 8
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 9
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 9
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 11
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 12
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 13
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 15
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 17
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 22
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 30
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 38
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 38
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-load-v10.mov",
+            "frame": 38
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
+            "frame": 26
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
+            "frame": 27
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
+            "frame": 29
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
+            "frame": 30
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
+            "frame": 31
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
+            "frame": 31
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
+            "frame": 31
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 1
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 2
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 3
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 4
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 4
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 5
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 5
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 6
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 7
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 7
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 8
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 9
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 9
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 10
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 11
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 11
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 12
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 12
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 13
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 14
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 14
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 15
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 16
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 16
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 17
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 17
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 18
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 19
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 19
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 20
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 21
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 22
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 23
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 24
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 25
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 34
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 38
+          },
+          {
+            "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-return-v10.mov",
+            "frame": 38
+          }
+        ],
+        "idle_endpoint_frames": [
+          62,
+          63
+        ],
+        "pose_track": {
+          "pivot": [
+            263,
+            265
+          ],
+          "ankle": 328,
+          "columns": [
+            "frame",
+            "dx",
+            "dy",
+            "degrees",
+            "floor_pin",
+            "level_blade"
+          ],
+          "keys": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              -1,
+              1,
+              -1,
+              0,
+              0
+            ],
+            [
+              11,
+              -2,
+              3,
+              -1.5,
+              0,
+              0.25
+            ],
+            [
+              16,
+              -3,
+              3,
+              0,
+              0,
+              0.7
+            ],
+            [
+              18,
+              -3,
+              3,
+              0,
+              0,
+              0.7
+            ],
+            [
+              20,
+              2,
+              2,
+              0,
+              0,
+              0.9
+            ],
+            [
+              23,
+              4,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              25,
+              4,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              33,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              39,
+              -1,
+              2,
+              0,
+              0,
+              0.8
+            ],
+            [
+              45,
+              -2,
+              2,
+              0.8,
+              0,
+              0.3
+            ],
+            [
+              52,
+              -1,
+              1,
+              0.5,
+              0,
+              0
+            ],
+            [
+              61,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              63,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "phases": {
+          "windup": [
+            0,
+            19
+          ],
+          "release": [
+            19,
+            23
+          ],
+          "contact": [
+            23,
+            26
+          ],
+          "withdraw": [
+            26,
+            43
+          ],
+          "turn_to_guard": [
+            43,
+            64
+          ]
+        },
+        "contact_reach": 1.24
+      }
+    ],
+    "chroma_dominance": 64,
+    "chroma_note": "Base green dominance >64 preserves tinted steel. Aseprite applies explicit one-pixel exterior spill/debris removal and documented local repairs; high-cut external source effects remain locally removed. Per-clip counts are in pixel-corrections.json. No global recoloring or quantization.",
+    "pipeline": {
+      "assembly": "ffv1 RGB lossless, decoded frames checked against original source parts",
+      "source_resolution": [
+        1024,
+        768
+      ],
+      "source_rate": 24,
+      "output_resize": "512x384 nearest-neighbour source poses, recorded local steel repairs, chroma matte and authored foot-anchored pose transforms.",
+      "runtime_timing": "64 uniform SpriteFrames entries per clip. Runtime FPS is 64/full duration; editable Aseprite/APNG use cumulative millisecond boundary rounding.",
+      "combo": "Each equipped stance currently uses entry -> one complete attack Timeline -> finished. Generic input-window/consume branching remains available and tested with an in-memory combo graph.",
+      "matte_corrections": "Aseprite applies the exact erase/restore coordinates; package verifies full expected RGBA, all unchanged retained RGB, atlas, APNG and continuation endpoints.",
+      "pose_authoring": "scripts/tools/art/stance_pose.lua; nearest RGBA sampling from the repaired source, with zero offsets at idle endpoints."
+    },
+    "generation_input_files": {
+      "low-load-v10-workflow.json": {
+        "low-reference-input-v10.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/input.png",
+        "low-loaded-input-v10.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/loaded-v10.png"
+      },
+      "low-thrust-v10-workflow.json": {
+        "low-reference-input-v10.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/input.png"
+      },
+      "low-return-v10-workflow.json": {
+        "low-impact-input-v10.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/impact-v10.png",
+        "low-reference-input-v10.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/input.png"
+      },
+      "mid-load-v17-workflow.json": {
+        "mid-input.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-input-v17.png",
+        "mid-loaded.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-loaded-v17.png"
+      },
+      "mid-cut-v17-workflow.json": {
+        "mid-loaded.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-loaded-v17.png",
+        "mid-contact.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-contact-v17.png"
+      },
+      "mid-full-v17-workflow.json": {
+        "mid-input.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-input-v17.png"
+      },
+      "high-body-v22-workflow.json": {
+        "high-input.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/high-input-v17.png",
+        "overshoot-v17.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/overshoot-v17.png"
+      },
+      "mid-inertia-v21-workflow.json": {
+        "mid-contact.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/mid-contact-v17.png",
+        "raised-v12.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/raised-v12.png"
+      },
+      "mid-tail-v12-workflow.json": {
+        "mid-impact-input-v12.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/impact-v12.png",
+        "mid-stable-input-v12.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/input.png"
+      },
+      "high-catch-v17-workflow.json": {
+        "overshoot.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/overshoot-v17.png",
+        "fold.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/fold-v17.png"
+      },
+      "high-rise-v21-workflow.json": {
+        "fold.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/fold-v17.png",
+        "high-input.png": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/high-input-v17.png"
+      }
+    },
+    "pixel_corrections": "assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/pixel-corrections.json",
+    "derived_inputs": [
+      {
+        "image": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/loaded-v10.png",
+        "source_video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
+        "source_frame": 9,
+        "resize": "1024x768 -> 512x384 nearest -> 1024x768 nearest in Aseprite"
+      },
+      {
+        "image": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/low/sources/impact-v10.png",
+        "source_video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/low-thrust-v10.mov",
+        "source_frame": 31,
+        "resize": "1024x768 -> 512x384 nearest -> 1024x768 nearest in Aseprite"
+      },
+      {
+        "image": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/mid/sources/raised-v12.png",
+        "source_video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-tail-v12.mov",
+        "source_frame": 22,
+        "resize": "1024x768 -> 512x384 nearest -> 1024x768 nearest in Aseprite"
+      }
+    ],
+    "keyposes": "assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/keyposes.json",
+    "reference_design": {
+      "high": "R02 high-guard still at 00:19.694 for the starting silhouette; the previously reviewed Monster Hunter greatsword footage informs the single low catch. The first floor contact is selected from the original character footage.",
+      "mid": "Keep the approved shoulder-back start and forward horizontal silhouette. Shorten the start and continue the blade through contact into a single deceleration and return.",
+      "low": "Compare the angled silhouette with R01 P40 at 01:00.912. Keep the existing lower crossed guard and straight withdrawal before returning to it.",
+      "transitions": "Original character and weapon in six individually timed directions. R05 supplied the return-to-guard theme. Further Bilibili candidates have their observation status listed in the reference document."
+    },
+    "weapon_attack_effects": "Character and sword sprites show the attacks. Stance-switch particles are a separate effect.",
+    "art_revision": 32,
+    "authoring_mode": "aseprite",
+    "authoring_steps": [
+      "Use the approved character and weapon. High uses body-driven cut, coherent planted recovery and slow rise; middle uses a forward horizontal cut with continuous recovery; low uses the approved thrust.",
+      "Select forward source poses from source_parts and retain exact canonical idle endpoints; each attack has 64 frames.",
+      "Apply recorded Aseprite matte and steel edits, preserving the source body, grip and foreground occlusion. Do not splice upper/lower bodies or recenter each pose.",
+      "The high physics advance ends one drawing before plant so the first rendered sample of frame 14 already has a stationary footprint. Source-image offsets are independent from the runtime curve. Recovery stays at the contact position.",
+      "Verify source RGBA plus pixel corrections, independent Aseprite exports, atlas/APNG, Godot import and both-facing player playback.",
+      "v28: reuse the corrected video poses in Aseprite, key the planted weight and select the visible floor contact. Pose indices address the original assembled source; timings address output slots.",
+      "v29: anchor the two boot soles, guide the head through a continuous pose path, and redraw visible facial, costume and boot details from the approved guard cels. Preserve sword contact and existing idle endpoints.",
+      "v31: author each high-guard leg from the idle trouser and boot paint, with its own hip, knee and ankle. Rotate the cuffs with the shins and retain the heel and toe pixels through loading, touchdown and recovery.",
+      "v32: paint a lead and trailing boot with built-in ImageGen using the approved high guard and the contact pose. Sample both at native scale in Aseprite, roll the shoes with the ankles during the step, and distribute knee compression through landing."
+    ],
+    "high_boot_art": {
+      "tool": "built-in ImageGen",
+      "prompt": "Use case: precise-object-edit. Game production artwork for the existing amber fox swordswoman. Image 1 is the edit target, a right-facing overhead attack contact pose. Image 2 is the approved idle costume reference. Redraw JUST her two small ankle boots as a reusable transparent pixel-art footwear cel sheet. Deliver exactly two standalone individual boots side by side, entirely separated by generous transparent space, bottoms sharing a horizontal baseline, no human or separate legs or tail or sword or ground. Left half: one far/rear boot, a low three-quarter view turned slightly outward toward us, with its short toe pointing diagonally toward screen right. Right half: one near/leading boot, seen more from the side, toe clearly extending toward screen right, low block heel at screen left, planted flat shoe, a natural ankle-to-instep curve. Each gold cuff has a clear opening centered above the anatomical ankle, boot leather below it. Character is lightly built, boots are compact, soft chestnut ankle boots with a single small folded honey-gold cuff and a thin ochre sole as in the supplied pixel sprite. Cuff to floor about 22 native pixels tall, front shoe about 21-23 pixels wide, far shoe about 16-18 pixels wide. Draw with large deliberately square pixel clusters on a coarse grid, flat opaque fills, 2 browns plus a warm lit facet and restrained golden trim, use the same crust of yellow at the top as the reference. Round/slightly tapered toes, shallow slim sole, distinguish heel, arch and forefoot in silhouette. No laces, buckles, armor, high heels or new decorations. Simple warm game pixel art, no black contour around the footwear, no shading gradients, no letters, labels or guides. Both boots entirely inside the canvas, centered in their respective halves; true transparent background. The two boot sprites will be sampled directly for the existing game animation at native scale.",
+      "references": [
+        "high/frames/attack_015.png (v31)",
+        "greatsword_stance_idle/high/frames/idle_000.png"
+      ],
+      "original": "high/sources/downstroke-boots-imagegen.png",
+      "native": "high/sources/downstroke-boots-native.png"
+    },
+    "keypose_source_videos": [
+      {
+        "video": "assets/videos/characters/amber_fox_style_v2/greatsword_stance_attack/mid-full-v17.mov",
+        "workflow": "mid-full-v17-workflow.json",
+        "job": "f16d69ed-ef66-489b-a28b-c4fd61ae4f39",
+        "seed": 202611150102,
+        "use": "Key extraction only; rejected for direct playback because of blade trail or looping return."
+      }
+    ],
+    "stability_revision": {
+      "revision": 29,
+      "baseline_revision": 28,
+      "method": "Authored head paths, individual soles and projected blade guides. Two approved facial expressions, scarf trim, pouch and boots use the same idle model throughout."
+    },
+    "authoring_sources": [
+      "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/blade-master-v24.aseprite",
+      "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/whole-body-recovery-v27.aseprite",
+      "scripts/tools/art/high_downstroke.py",
+      "scripts/tools/art/downstroke_legs.py",
+      "scripts/tools/art/sample_downstroke_boots.lua",
+      "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/downstroke-boots-imagegen.png",
+      "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/downstroke-boots-native.png"
+    ],
+    "character_stability": "assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/character-stability.json"
   },
-  "authoring_sources": [
-    "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/blade-master-v24.aseprite",
-    "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/high/sources/whole-body-recovery-v27.aseprite"
-  ]
+  "art_sources": "assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/fullbody-art-v35.json"
 }

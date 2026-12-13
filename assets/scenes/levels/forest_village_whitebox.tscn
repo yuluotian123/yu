@@ -27,6 +27,12 @@
 [ext_resource type="Script" uid="uid://b4n2camra5xqy" path="res://scripts/gamelogic/camera/SceneCameraComponent3D.cs" id="26_by7xx"]
 [ext_resource type="Script" uid="uid://evtyltjm4nk" path="res://scripts/gamelogic/camera/CameraOcclusionComponent3D.cs" id="27_my3dv"]
 
+[ext_resource type="Script" path="res://scripts/gamelogic/weapons/CombatTargetComponent3D.cs" id="combat_target_script"]
+[ext_resource type="PackedScene" path="res://assets/scenes/levels/training_dummy.tscn" id="training_dummy"]
+
+[sub_resource type="Resource" id="combat_target"]
+script = ExtResource("combat_target_script")
+
 [sub_resource type="Resource" id="Resource_0myiy"]
 script = ExtResource("3_lt2k5")
 
@@ -116,7 +122,7 @@ FadeSeconds = 0.25
 RestoreDelay = 0.25
 
 [node name="ForestVillageWhitebox" type="Node3D" unique_id=49417793]
-editor_description = "F1总览 / F2平面 / F3步行 / L标注 / R回入口。10户独立白模。按设计假设组织家庭兼业、公共水井、短巷和生产通路。"
+editor_description = "F1总览 / F2平面 / F3步行 / L标注 / R回入口。6户独立白模。按设计假设组织家庭兼业、公共水井、短巷和生产通路。"
 script = ExtResource("1_pdgux")
 Components = Array[ExtResource("2_i6vs5")]([SubResource("Resource_0myiy")])
 
@@ -134,7 +140,7 @@ directional_shadow_max_distance = 180.0
 
 [node name="Player" parent="." unique_id=587364041 instance=ExtResource("5_ariwg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.56, 0.55, 22.62)
-Components = Array[ExtResource("2_i6vs5")]([SubResource("character_data_player"), SubResource("sub_player_input"), SubResource("sub_character_graph"), SubResource("sub_ability_system"), SubResource("sub_movement_component"), SubResource("sub_animation"), SubResource("sub_equipment"), SubResource("sub_inventory"), SubResource("sub_persistence"), SubResource("world_interaction")])
+Components = Array[ExtResource("2_i6vs5")]([SubResource("character_data_player"), SubResource("sub_player_input"), SubResource("sub_character_graph"), SubResource("sub_ability_system"), SubResource("sub_movement_component"), SubResource("sub_animation"), SubResource("sub_equipment"), SubResource("combat_target"), SubResource("sub_inventory"), SubResource("sub_persistence"), SubResource("world_interaction")])
 
 [node name="Spawn" type="Marker3D" parent="." unique_id=1763397813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.56, 0.55, 22.62)
@@ -185,7 +191,7 @@ theme_override_colors/font_color = Color(0.13, 0.18, 0.18, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 0.9)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 17
-text = "连续森林 · 10 户林隙住宅 · 穿林小径"
+text = "连续森林 · 6 户林隙住宅 · 穿林小径"
 
 [node name="ModeLabel" type="Label" parent="HUD" unique_id=299483815]
 offset_left = 30.0
@@ -210,3 +216,6 @@ theme_override_colors/font_outline_color = Color(1, 1, 1, 0.9)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 16
 text = "F1 总览    F2 平面    F3 步行    L 标注    R 回入口    |    WASD 移动 · 空格跳跃"
+
+[node name="TrainingDummy" parent="." instance=ExtResource("training_dummy")]
+position = Vector3(3.1, 0, 22.62)

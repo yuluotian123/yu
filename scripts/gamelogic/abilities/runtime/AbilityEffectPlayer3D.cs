@@ -4,12 +4,42 @@ using Godot;
 
 namespace GameLogic
 {
-    public sealed class AbilityEffectPlayer3D : IDisposable
+    public sealed partial class AbilityEffectPlayer3D : Node3D
     {
-        private readonly GameObject3D _owner;
         private readonly Dictionary<string, ParticleScene> _scenes = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, WeaponSlashEffect3D> _slashes = new(StringComparer.Ordinal);
 
-        public AbilityEffectPlayer3D(GameObject3D owner) => _owner = owner;
+        public WeaponSlashEffect3D GetSlashEffect(string key) => _slashes.GetValueOrDefault(key);
+
+        public bool IsSlashPlaying(string key) => GetSlashEffect(key)?.IsVisibleInTree() == true;
+
+        public void PlaySlash(string key, WeaponSlashProfile profile, object ownerKey)
+        {
+            if (string.IsNullOrWhiteSpace(key) || profile?.IsValid != true || GetParent() is not GameObject3D actor ||
+                actor.GetComponent<CharacterAnimationComponent3D>()?.Sprite == null ||
+                actor.GetComponent<CharacterMovementComponent3D>() == null ||
+                actor.GetComponent<WeaponEquipmentComponent3D>()?.CurrentWeapon?.AnimationProfile == null) return;
+            if (_slashes.Remove(key, out var previous)) previous.Dispose();
+            var slash = new WeaponSlashEffect3D { Name = "AbilityEffect_slash_" + key };
+            _slashes.Add(key, slash);
+            slash.Finished += () =>
+            {
+                _slashes.Remove(key);
+                slash.Dispose();
+            };
+            AddChild(slash);
+            slash.Play(actor, profile, ownerKey);
+        }
+
+        public void SyncSlash(string key, object ownerKey, float clipSeconds)
+        {
+            if (_slashes.TryGetValue(key, out var slash) && slash.OwnerKey == ownerKey) slash.Sync(clipSeconds);
+        }
+
+        public void StopSlash(string key, object ownerKey, bool immediate)
+        {
+            if (_slashes.TryGetValue(key, out var slash) && slash.OwnerKey == ownerKey) slash.Stop(immediate);
+        }
 
         public bool IsScenePlaying(string key) => _scenes.TryGetValue(key, out var scene) && scene.Root.Visible;
 
@@ -21,7 +51,7 @@ namespace GameLogic
                 scene?.Dispose();
                 scene = new ParticleScene(packedScene.Instantiate<Node3D>(), packedScene.ResourcePath);
                 scene.Root.Name = "AbilityEffect_" + key;
-                _owner.AddChild(scene.Root);
+                GetParent().AddChild(scene.Root);
                 _scenes[key] = scene;
             }
             scene.OwnerKey = ownerKey;
@@ -42,12 +72,17 @@ namespace GameLogic
         public void Clear()
         {
             foreach (ParticleScene scene in _scenes.Values) scene.Stop();
+            foreach (var slash in _slashes.Values) slash.Dispose();
+            _slashes.Clear();
         }
 
-        public void Dispose()
+        public new void Dispose()
         {
+            Clear();
             foreach (ParticleScene scene in _scenes.Values) scene.Dispose();
             _scenes.Clear();
+            GetParent()?.RemoveChild(this);
+            QueueFree();
         }
 
         private sealed class ParticleScene : IDisposable

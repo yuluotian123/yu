@@ -120,23 +120,36 @@ local current_path = root .. "/assets/resources/sprites/amber_fox_style_v2/great
 local current = json.decode(read(current_path))
 assert(current.previews, "无法解析待机清单：" .. current_path)
 local idle_preview = {file=current.previews.idle, frames=72, fps=24, source_duration_seconds=3, runtime_replaced=true}
+idle_preview.revision = current.revision
+idle_preview.runtime_file = current.previews.runtime
 assert(app.fs.isFile(output .. "/" .. idle_preview.file), "当前三段待机预览缺失")
 if not manifest.previews then manifest.previews = {} end
 manifest.previews.idle = idle_preview
 local attacks = json.decode(read(root .. "/assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/manifest.json"))
-local attack_preview = {}
-if manifest.previews.stance_attacks then
-  for key, value in pairs(manifest.previews.stance_attacks) do attack_preview[key] = value end
-end
+local attack_preview = {art_revision=attacks.art_revision or attacks.revision}
 attack_preview.file = attacks.preview
 attack_preview.revision = attacks.revision
+attack_preview.footwork = string.format("greatsword-footwork-v%d.gif", attack_preview.art_revision)
 attack_preview.combo_seconds = nil
 attack_preview.runtime_file = attacks.preview:gsub("attacks%-v", "attacks-runtime-v"):gsub("combos%-v", "combos-runtime-v")
+if attacks.character_stability then
+  local identity_revision=attacks.stability_revision.revision
+  attack_preview.comparison_file = string.format("greatsword-character-stability-v%d.gif", identity_revision)
+  attack_preview.detail_file = string.format("greatsword-character-details-v%d.png", identity_revision)
+  assert(app.fs.isFile(output .. "/" .. attack_preview.comparison_file), "缺少人物同帧对照")
+  assert(app.fs.isFile(output .. "/" .. attack_preview.detail_file), "缺少人物细节图")
+end
 attack_preview.clips = {}
 local attack_notes = {}
-local stance_labels = {high="上段下劈",mid="中段横砍",low="下段前刺"}
+local stance_labels = {high="上段举剑下砸",mid="中段转身横扫",low="下段低架上挑"}
 for _, clip in ipairs(attacks.clips) do
-  attack_preview.clips[clip.key or clip.stance] = {frames=clip.frames,duration_seconds=clip.duration,variable_frame_times=true}
+  local info = {frames=clip.frames,fps=clip.runtime_fps,duration_seconds=clip.duration,contact_frame=clip.holds.impact_frame}
+  if clip.source_clock then
+    info.exposure_ticks = {}
+    for _, r in ipairs(clip.records) do table.insert(info.exposure_ticks, r.exposure_ticks) end
+    info.contact_seconds = (clip.source_clock.contact - clip.source_clock.first) / clip.source_clock.fps
+  end
+  attack_preview.clips[clip.key or clip.stance] = info
 end
 for _, stance in ipairs({"high","mid","low"}) do
   local duration, count = 0, 0
@@ -150,13 +163,19 @@ end
 attack_preview.runtime_replaced = true
 manifest.previews.stance_attacks = attack_preview
 assert(app.fs.isFile(output .. "/" .. attack_preview.file), "当前三段攻击预览缺失")
+local transitions = json.decode(read(root .. "/assets/resources/sprites/amber_fox_style_v2/greatsword_stance_transition/manifest.json"))
+local switch = {file=transitions.preview, directed_edges=#transitions.clips, frames=transitions.clips[1].frames, fps=transitions.fps, duration_seconds=transitions.clips[1].duration, parry_frames=editable(transitions.parry_frames)}
+switch.runtime_comparison=transitions.runtime_comparison
+assert(app.fs.isFile(output .. "/" .. switch.file), "当前六向过渡预览缺失")
+manifest.previews.transitions = switch
 local rows = {"| 动作 | GIF | 动作相关信息 |", "| --- | --- | --- |"}
 local jumps=json.decode(read(root.."/assets/resources/sprites/amber_fox_style_v2/greatsword_jump/manifest.json"))
 manifest.previews.stance_jumps={file=jumps.preview,runtime_file=jumps.preview:gsub("jumps%-v","jumps-runtime-v"),revision=jumps.revision,runtime_replaced=true}
 assert(app.fs.isFile(output.."/"..manifest.previews.stance_jumps.runtime_file),"当前三段跳跃实机预览缺失")
-rows[#rows+1] = string.format("| 三段待机 | ![上、中、下段待机](media/protagonist/%s) | 各 72 帧 · 24 fps · 3 秒循环<br>已加大肩部起伏与尾摆；保留眨眼，脚底不增加位移 |", idle_preview.file)
-rows[#rows+1] = string.format("| 三架势攻击 | ![上、中、下架势普攻](media/protagonist/%s) | %s<br>点击左键执行完整攻击与收势 |",attack_preview.file,table.concat(attack_notes,"；"))
-rows[#rows+1] = "| 架势过渡 | ![六向架势切换](media/protagonist/greatsword-stance-transitions-62fps.gif) | 上↔中 7 帧 / 0.112 秒，中↔下及上↔下 10 帧 / 0.160 秒；均为 62.4 fps |"
+local idle_runtime = idle_preview.runtime_file and ("[Godot 实机录像](media/protagonist/" .. idle_preview.runtime_file .. ")") or ""
+rows[#rows+1] = string.format("| 三段待机 | ![上、中、下段待机](media/protagonist/%s) | 各 72 帧 · 24 fps · 3 秒循环<br>同一张全身原画表，三个架势分别用视频生成。%s |", idle_preview.file, idle_runtime)
+rows[#rows+1] = string.format("| 三架势攻击 | ![上、中、下架势普攻](media/protagonist/%s) | %s<br>点击左键执行完整攻击与收势 |",attack_preview.file,table.concat(attack_notes,"，"))
+rows[#rows+1] = string.format("| 架势过渡 | ![六向架势切换](media/protagonist/%s) | 六个方向各 %d 帧，%g fps，%.2f 秒。第 %d–%d 帧可弹反（从 0 起算）。 |",switch.file,switch.frames,switch.fps,switch.duration_seconds,switch.parry_frames[1],switch.parry_frames[2]-1)
 for _, name in ipairs(order) do
   if name == "run" and manifest.previews.stance_movement then
     local movement = manifest.previews.stance_movement

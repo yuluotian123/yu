@@ -251,7 +251,7 @@ public partial class SceneCameraComponent3D : Component3D, ICharacterCameraShake
     {
         roll = 0f;
         if (_shake == null) return Vector2.Zero;
-        _shakeElapsed += dt;
+        _shakeElapsed += dt / Mathf.Max(CombatHitStop.FrameTimeScale, 0.0001f);
         if (_shakeElapsed >= _shake.SafeDuration)
         {
             _shake = null;

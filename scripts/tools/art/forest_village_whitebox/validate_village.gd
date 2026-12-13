@@ -58,7 +58,7 @@ func run() -> void:
 
 	var houses: Array[Node] = get_nodes_in_group("village_house")
 	var entrances: Array[Node] = get_nodes_in_group("village_entrance")
-	check(houses.size() == 10, "Exactly 10 village_house nodes (found %d)" % houses.size())
+	check(houses.size() == 6, "Exactly 6 village_house nodes (found %d)" % houses.size())
 	check(village.has_node("Households/Chief"), "Chief household exists")
 	check(get_nodes_in_group("forest_tree").size() >= 180, "Continuous woodland has at least 180 mature trees")
 	check(get_nodes_in_group("village_tree").size() >= 35, "At least 35 mature trees stand between households")
@@ -78,7 +78,7 @@ func run() -> void:
 	check(imported_shrubs and get_nodes_in_group("forest_shrub").size() == 488, "All 488 shrubs instance the forest level's mesh scenes")
 	check(tree_sources.size() == 3, "Three forest oak variants are present")
 	check(shrub_sources.size() == 3, "Three forest shrub variants are present")
-	check(entrances.size() == 10, "Exactly 10 village_entrance markers (found %d)" % entrances.size())
+	check(entrances.size() == 6, "Exactly 6 village_entrance markers (found %d)" % entrances.size())
 	var forest_houses := 0
 	for house in houses:
 		var building := house.get_node_or_null("Building")
@@ -91,7 +91,7 @@ func run() -> void:
 			if (tree as Node3D).global_position.distance_to((house as Node3D).global_position) <= 12.0:
 				neighbours += 1
 		check(neighbours >= 3, "%s clearing is surrounded by mature trees (%d within 12m)" % [house.name,neighbours])
-	check(forest_houses == 10, "All 10 households use the complete V2 building scenes")
+	check(forest_houses == 6, "All 6 households use the complete V2 building scenes")
 	var path_mesh: MeshInstance3D = village.get_node("Paths/Surface")
 	check(path_mesh.get_meta("source_material","") == "res://assets/materials/environment/forest_town/ground.tres" and (path_mesh.get_active_material(0) as ShaderMaterial).shader.resource_path == "res://assets/shaders/town/town_toon.gdshader", "Path joints use the opaque forest weather shader")
 	var paving: Node3D = village.get_node("Paths/Flagstones")

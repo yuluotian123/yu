@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/01_chief.Architecture.res" id="1_c4byc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/01_chief.BayWindow.res" id="2_5317f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/01_chief.WovenRunner.res" id="3_w0ptr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/01_chief.Inglenook.res" id="4_8m3vn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/01_chief.Cupboard.res" id="5_3i22l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/01_chief.SleepingAlcove.res" id="6_j7aos"]
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/01_chief.Worktable.res" id="7_n07rc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/01_chief.MapTable.res" id="8_b8y4h"]
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/01_chief.Rafters.res" id="9_4gogl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/hearth/01_chief.HouseholdDetails.res" id="10_be7o0"]
+[ext_resource type="Shader" path="res://assets/shaders/town/hearth/glass.gdshader" id="11_y06ja"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/forest_glade/noise.res" id="12_4u8u2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b5hbv"]
+render_priority = 98
+shader = ExtResource("11_y06ja")
+shader_parameter/noise_map = ExtResource("12_4u8u2")
+shader_parameter/back_wall = -2.5
+shader_parameter/day = 1.0
+shader_parameter/dusk = 0.0
+shader_parameter/hero = Vector3(0, 0.5, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ai68x"]
+size = Vector2(2, 2)
+
+[node name="Model" type="MeshInstance3D" unique_id=1495194402]
+mesh = ExtResource("1_c4byc")
+
+[node name="BayWindow" type="MeshInstance3D" parent="." unique_id=297314255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
+mesh = ExtResource("2_5317f")
+
+[node name="WovenRunner" type="MeshInstance3D" parent="." unique_id=770457396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.48)
+mesh = ExtResource("3_w0ptr")
+
+[node name="Inglenook" type="MeshInstance3D" parent="." unique_id=1183289485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0, -2.01)
+mesh = ExtResource("4_8m3vn")
+
+[node name="Cupboard" type="MeshInstance3D" parent="." unique_id=392477476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -2.15)
+mesh = ExtResource("5_3i22l")
+
+[node name="SleepingAlcove" type="MeshInstance3D" parent="." unique_id=1832790520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38, 0, 0.25)
+mesh = ExtResource("6_j7aos")
+
+[node name="Worktable" type="MeshInstance3D" parent="." unique_id=1030375341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.18, 0, 0.3)
+mesh = ExtResource("7_n07rc")
+
+[node name="MapTable" type="MeshInstance3D" parent="." unique_id=1527578465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0, -0.76)
+mesh = ExtResource("8_b8y4h")
+
+[node name="Rafters" type="MeshInstance3D" parent="." unique_id=913039978]
+mesh = ExtResource("9_4gogl")
+
+[node name="HouseholdDetails" type="MeshInstance3D" parent="." unique_id=223385917]
+mesh = ExtResource("10_be7o0")
+
+[node name="WindowLight" type="MeshInstance3D" parent="." unique_id=1589263001]
+material_override = SubResource("ShaderMaterial_b5hbv")
+cast_shadow = 0
+extra_cull_margin = 32.0
+mesh = SubResource("QuadMesh_ai68x")

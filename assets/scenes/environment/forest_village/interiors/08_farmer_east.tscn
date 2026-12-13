@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvmkk1dj44u87"]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/08_farmer_east.mesh.res" id="1_itvgv"]
+[ext_resource type="PackedScene" path="res://assets/scenes/environment/forest_village/interiors/hearth/08_farmer_east.tscn" id="1_itvgv"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yhib3"]
 size = Vector3(6.4, 0.3, 5.4)
@@ -67,8 +67,7 @@ metadata/household = "FarmerEast"
 metadata/theme = "备餐桌、粮袋和蔬菜篮"
 metadata/cutaway_interior = true
 
-[node name="Model" type="MeshInstance3D" parent="." unique_id=626731050]
-mesh = ExtResource("1_itvgv")
+[node name="Model" parent="." unique_id=626731050 instance=ExtResource("1_itvgv")]
 
 [node name="Collision" type="StaticBody3D" parent="." unique_id=1451481106]
 collision_mask = 0

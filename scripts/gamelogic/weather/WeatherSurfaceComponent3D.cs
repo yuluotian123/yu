@@ -86,6 +86,7 @@ public partial class WeatherSurfaceComponent3D : Component3D
             if (path != "res://assets/shaders/town/town_toon.gdshader"
                 && path != "res://assets/shaders/town/leaf_article.gdshader"
                 && path != "res://assets/shaders/town/grass_tuft.gdshader"
+                && path != "res://assets/shaders/town/forest_glade/village.gdshader"
                 && path != "res://assets/shaders/town/plant_painterly.gdshader") return null;
             var copy = (ShaderMaterial)shader.Duplicate();
             _copies[source] = copy;

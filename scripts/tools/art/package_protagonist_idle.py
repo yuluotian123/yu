@@ -6,6 +6,12 @@ import struct
 import zlib
 from pathlib import Path
 
+if __name__ == '__main__':
+    import sys
+    from build_sword_forms import route_packager
+    if route_packager("idle", sys.argv[1:]):
+        raise SystemExit(0)
+
 import numpy as np
 from PIL import Image
 
@@ -53,8 +59,8 @@ def package():
     sources = json.loads((META / 'sources.json').read_text(encoding='utf-8'))
     transforms = json.loads((META / 'transforms.json').read_text(encoding='utf-8'))
     clips, checks = [], {}
-    lines = ['[gd_resource type="SpriteFrames" format=3]', '']
-    animations = []
+    lines = ['[gd_resource type="SpriteFrames" format=3 uid="uid://bcha6dykl8ttc"]', '']
+    animations, textures = [], []
     for pose in POSES:
         path = TEX / pose
         frames = [Image.open(path / 'frames' / f'idle_{n:03d}.png').convert('RGBA') for n in range(72)]
@@ -110,24 +116,26 @@ def package():
         write_json(META / f'{pose}-frames.json', records)
         name = 'idle_' + pose
         texture = (path / 'idle-atlas.png').relative_to(ROOT).as_posix()
-        lines.append(f'[ext_resource type="Texture2D" path="res://{texture}" id="{name}"]')
+        import_file = path / 'idle-atlas.png.import'
+        uid = next((line for line in import_file.read_text('utf8').splitlines() if line.startswith('uid=')), '')
+        textures.append((name,f'[ext_resource type="Texture2D" {uid} path="res://{texture}" id="{name}"]'))
         clips.append({'key': pose, 'animation': name, 'frames': 72, 'fps': 24, 'loop': True,
                       'duration_seconds': 3, 'prefix': 'idle', 'texture_directory': path.relative_to(ROOT).as_posix()})
-    for clip in clips:
+    lines.extend(line for _,line in sorted(textures))
+    for clip in sorted(clips,key=lambda item:item['animation']):
         name = clip['animation']
         for n in range(72):
             lines += ['', f'[sub_resource type="AtlasTexture" id="{name}_{n}"]', f'atlas = ExtResource("{name}")',
                       f'region = Rect2({n%8*320}, {n//8*384}, 320, 384)', 'filter_clip = true']
-        entries = ',\n'.join('{"duration": 1.0, "texture": SubResource("%s_%d")}' % (name, n) for n in range(72))
-        animations.append('{"frames": [\n' + entries + '], "loop": true, "name": &"' + name + '", "speed": 24.0}')
-    lines += ['', '[resource]', 'animations = [' + ',\n'.join(animations) + ']', '']
+        entries = ', '.join('{\n"duration": 1.0,\n"texture": SubResource("%s_%d")\n}' % (name, n) for n in range(72))
+        animations.append('{\n"frames": [' + entries + '],\n"loop": 1,\n"name": &"' + name + '",\n"speed": 24.0\n}')
+    lines += ['', '[resource]', 'animations = [' + ', '.join(animations) + ']', '']
     (META / 'sprite_frames.tres').write_text('\n'.join(lines), encoding='utf-8')
     write_json(META / 'clips.json', clips)
     write_json(ROOT / '.godot/art-validation/greatsword_stance_idle/media-validation.json', checks)
     write_json(META / 'manifest.json', {
-        'date': '2026-11-08', 'status': '三段待机已接入武器架势切换',
-        'attacks': '本次三段攻击被否定并删除，待重新设计',
-        'method': '沿用选定的 ComfyUI 视频整理稿，在 Aseprite 中加大呼吸与尾摆',
+        'date': '2026-11-22', 'status': '三段待机已接入武器架势切换',
+        'method': '沿用既有呼吸、尾摆和眨眼节奏，在 Aseprite 中用同一张中段头部原画对齐三种待机和换势',
         'canvas': cfg['canvas'], 'foot_anchor': cfg['foot_anchor'], 'fps': 24, 'frames_per_pose': 72,
         'duration_seconds': 3, 'loop': True, 'clips': clips, 'runtime_replaced': True,
         'previews': {'idle': 'greatsword-stance-idle-current.gif', 'static': 'greatsword-stances.png'},

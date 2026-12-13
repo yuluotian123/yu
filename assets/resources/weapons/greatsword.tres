@@ -44,6 +44,8 @@ StanceTransitions = Dictionary[String, String]({
 "mid>low": "stance_mid_to_low"
 })
 StanceEffectGraph = ExtResource("stance_effect_graph")
+StanceSwitchInterval = 0.5
+StanceParryFrames = Vector2i(5, 12)
 Icon = ExtResource("4_icon")
 Portrait = ExtResource("5_portrait")
 Description = "宽厚的剑刃带来沉稳的挥砍。适合把握时机、正面迎击。"

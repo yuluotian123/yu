@@ -58,6 +58,7 @@ func run() -> void:
 		var asset: String = entry.name
 		var doc := GLTFDocument.new()
 		var state := GLTFState.new()
+		state.handle_binary_image_mode = GLTFState.HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED
 		assert(doc.append_from_file(MODELS+asset+".glb",state) == OK)
 		var source := doc.generate_scene(state)
 		var meshes := source.find_children("*","MeshInstance3D",true,false)

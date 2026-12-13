@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://bg58pvlrurhtc"]
 
+[ext_resource type="Script" path="res://scripts/gamelogic/rendering/HearthInteriorComponent3D.cs" id="hearth_script"]
 [ext_resource type="Script" path="res://scripts/gamelogic/gameobject/GameObject3D.cs" id="1_dovdd"]
 [ext_resource type="Resource" path="res://assets/resources/world/levels/forest_house_07_gatherer.tres" id="2_fdhcy"]
 [ext_resource type="Script" path="res://scripts/gamelogic/world/components/WorldLevelContextComponent3D.cs" id="3_x08cl"]
 [ext_resource type="Script" path="res://scripts/gamelogic/ai/runtime/AiWorldComponent3D.cs" id="4_smnjp"]
 [ext_resource type="NavigationMesh" path="res://assets/resources/world/navigation/forest_village_interiors/07_gatherer.tres" id="5_ce0g7"]
 [ext_resource type="Script" path="res://scripts/gamelogic/world/components/WorldSpawnPointComponent3D.cs" id="6_5t5f2"]
-[ext_resource type="Resource" path="res://assets/resources/camera/hd2d_free_3d.tres" id="7_pm75r"]
+[ext_resource type="Resource" path="res://assets/resources/camera/hearth.tres" id="7_pm75r"]
 [ext_resource type="Script" path="res://scripts/gamelogic/camera/SceneCameraComponent3D.cs" id="8_epuyp"]
 [ext_resource type="Resource" path="res://assets/resources/world/levels/forest_town_level.tres" id="9_qv06b"]
 [ext_resource type="Script" path="res://scripts/gamelogic/world/components/WorldTransitionComponent3D.cs" id="10_mc7my"]
@@ -19,6 +20,10 @@
 [ext_resource type="Script" path="res://scripts/gamelogic/npc/gm/NpcGmComponent3D.cs" id="17_5t7ai"]
 [ext_resource type="Script" path="res://scripts/gamelogic/world/components/WorldGmComponent3D.cs" id="18_4amjk"]
 [ext_resource type="PackedScene" path="res://assets/scenes/environment/forest_village/interiors/07_gatherer.tscn" id="19_1mdx6"]
+
+[sub_resource type="Resource" id="hearth"]
+script = ExtResource("hearth_script")
+PanLimits = Vector2(1.08, 0.93)
 
 [sub_resource type="Resource" id="Resource_5bdrf"]
 script = ExtResource("3_x08cl")
@@ -36,8 +41,8 @@ script = ExtResource("8_epuyp")
 FramingOriginPath = NodePath("../CameraFramingTarget")
 Profile = ExtResource("7_pm75r")
 UseComponentFraming = true
-CameraOffset = Vector3(0, 5.2, 7.2)
-CameraRotationDegrees = Vector3(-36, 0, 0)
+CameraOffset = Vector3(0, 2.149, 4.78)
+CameraRotationDegrees = Vector3(-21.0, 0, 0)
 
 [sub_resource type="Resource" id="Resource_o2tba"]
 script = ExtResource("10_mc7my")
@@ -72,12 +77,12 @@ script = ExtResource("18_4amjk")
 
 [sub_resource type="Environment" id="Environment_jy5mw"]
 background_mode = 1
-background_color = Color(0.13, 0.17, 0.17, 1)
+background_color = Color(0.054, 0.034, 0.065, 1)
 background_intensity = 1800.0
 ambient_light_source = 2
 ambient_light_color = Color(0.66, 0.73, 0.73, 1)
 ambient_light_energy = 0.75
-tonemap_mode = 2
+tonemap_mode = 0
 
 [sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_hrtie"]
 exposure_aperture = 8.0
@@ -109,12 +114,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 [node name="CameraRig" type="Node3D" parent="." unique_id=905840870]
 process_priority = 100
 script = ExtResource("1_dovdd")
-Components = [SubResource("Resource_l0wea")]
+Components = [SubResource("Resource_l0wea"), SubResource("hearth")]
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=898574617]
-transform = Transform3D(1, 0, 0, 0, 0.809017, 0.58778524, 0, -0.58778524, 0.809017, 0, 5.72, 7.2)
+transform = Transform3D(1, 0, 0, 0, 0.9335804, 0.3583679, 0, -0.3583679, 0.9335804, 0, 2.669, 4.78)
 current = true
-fov = 47.0
+fov = 39.8
 near = 0.03
 far = 40.0
 
@@ -148,8 +153,10 @@ metadata/theme = "猎采架、晾晒物与采集篮"
 metadata/cutaway_interior = true
 
 [node name="ExitSign" type="Label3D" parent="." unique_id=1098811837]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.12, 2.28)
-pixel_size = 0.003
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.58, 2.28)
+render_priority = 116
+outline_render_priority = 115
+pixel_size = 0.00265
 billboard = 1
 text = "出门"
 
@@ -161,7 +168,7 @@ camera_attributes = SubResource("CameraAttributesPhysical_hrtie")
 
 [node name="WindowDaylight" type="DirectionalLight3D" parent="EnvironmentRig" unique_id=1614974701]
 transform = Transform3D(0.88294756, 0.36994863, -0.2890356, 0, 0.6156615, 0.7880107, 0.46947157, -0.6957722, 0.5435968, 0, 0, 0)
-light_intensity_lux = 11000.0
+light_intensity_lux = 4100.0
 light_color = Color(0.83, 0.91, 1, 1)
 shadow_enabled = true
 directional_shadow_max_distance = 18.0

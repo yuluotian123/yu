@@ -8,6 +8,7 @@ public partial class WeatherGmComponent3D : Component3D
 {
     public override int Priority => ComponentPriority.VFX;
     [Export] public NodePath EnvironmentRigPath { get; set; } = new("../EnvironmentRig");
+    [Export] public bool InstantPreview { get; set; }
     private WeatherComponent3D _weather;
     private WeatherSurfaceComponent3D _surfaces;
     private Control _page;
@@ -34,7 +35,7 @@ public partial class WeatherGmComponent3D : Component3D
         _rainOpacity = Owner.GetNode<SpinBox>("%RainOpacity");
         _kind.Clear();
         foreach (string name in new[] { "晴天", "阴天", "雨天", "雪天" }) _kind.AddItem(name);
-        Bind(_kind, OptionButton.SignalName.ItemSelected, Callable.From<long>(index => { _weather?.SetWeather((int)index); Refresh(); }));
+        Bind(_kind, OptionButton.SignalName.ItemSelected, Callable.From<long>(index => { _weather?.SetWeather((int)index, InstantPreview); Refresh(); }));
         Bind(_automatic, BaseButton.SignalName.Toggled, Callable.From<bool>(enabled => { _weather?.SetAutomatic(enabled); Refresh(); }));
         Bind(_intensity, Godot.Range.SignalName.ValueChanged, Callable.From<double>(value =>
         {

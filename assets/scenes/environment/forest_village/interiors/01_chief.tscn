@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vjydnoe5sre0"]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/01_chief.mesh.res" id="1_oohvp"]
+[ext_resource type="PackedScene" path="res://assets/scenes/environment/forest_village/interiors/hearth/01_chief.tscn" id="1_oohvp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rbtsm"]
 size = Vector3(6.4, 0.3, 5.2)
@@ -73,8 +73,7 @@ metadata/household = "Chief"
 metadata/theme = "议事长桌、账册和家庭起居"
 metadata/cutaway_interior = true
 
-[node name="Model" type="MeshInstance3D" parent="." unique_id=1727063293]
-mesh = ExtResource("1_oohvp")
+[node name="Model" parent="." unique_id=1727063293 instance=ExtResource("1_oohvp")]
 
 [node name="Collision" type="StaticBody3D" parent="." unique_id=1849584237]
 collision_mask = 0

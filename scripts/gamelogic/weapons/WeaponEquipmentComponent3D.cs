@@ -27,6 +27,8 @@ namespace GameLogic
         private int _pendingSlot = -1;
         private const string TransitionRequest = "weapon:stance-transition";
         private string _transitionAnimation = string.Empty;
+        private double _nextStanceDelay;
+        private bool _parryUsed;
         private FlowGraphRuntime _stanceEffectRuntime;
 
         public IReadOnlyList<WeaponDefinition> Slots => _slots;
@@ -42,6 +44,17 @@ namespace GameLogic
         public string TransitionTarget { get; private set; } = string.Empty;
         [GraphValue("IsTransitioning", Access = GraphValueAccess.ReadOnly)]
         public bool IsTransitioning => !string.IsNullOrEmpty(TransitionTarget);
+        public bool IsParryWindowOpen => IsTransitioning && !_parryUsed &&
+            _profileSprite.Animation == _transitionAnimation && _profileSprite.IsPlaying() &&
+            _profileSprite.Frame >= CurrentWeapon.StanceParryFrames.X &&
+            _profileSprite.Frame < CurrentWeapon.StanceParryFrames.Y;
+
+        public bool TryParry()
+        {
+            if (!IsParryWindowOpen) return false;
+            _parryUsed = true;
+            return true;
+        }
         public event Action<string> StanceSwitchStarted;
         public event Action<string> StanceChanged;
         public event Action<WeaponDefinition> WeaponChanged;
@@ -59,6 +72,7 @@ namespace GameLogic
             _playbackFrames.Clear();
             CurrentStance = PendingStance = string.Empty;
             TransitionTarget = _transitionAnimation = string.Empty;
+            _nextStanceDelay = 0;
             for (int i = 0; i < WeaponSlotCount; i++) _slots.Add(null);
             _currentSlot = _pendingSlot = -1;
             if (_abilities == null || _animation?.Sprite == null)
@@ -98,6 +112,7 @@ namespace GameLogic
 
         public override void OnPhysicsUpdate(double delta)
         {
+            _nextStanceDelay = Math.Max(0, _nextStanceDelay - delta);
             _stanceEffectRuntime?.Update(delta);
             if (_stanceEffectRuntime?.IsCompleted == true) StopStanceEffect();
             FlushPendingSwitch();
@@ -141,7 +156,7 @@ namespace GameLogic
             AbilityRuntime runtime = attack == null ? null : _abilities.GetRuntime(attack.AbilityId);
             if (!IsTransitioning && runtime?.IsRunning == true)
                 return string.IsNullOrEmpty(PendingStance) && _pendingSlot < 0 && runtime.TryBufferInput("primary_attack");
-            return !IsTransitioning && attack != null && _abilities.TryActivateAbility(
+            return CanRequestPrimaryAttack && attack != null && _abilities.TryActivateAbility(
                 attack.AbilityId, "EquippedWeapon") == AbilityActivationResult.Activated;
         }
 
@@ -171,7 +186,7 @@ namespace GameLogic
                 PendingStance = string.Empty;
                 return true;
             }
-            if (IsAbilityRunning() || _movement?.IsOnFloor == false || _movement?.IsJumpPreparing == true)
+            if (_nextStanceDelay > 0.000001 || IsAbilityRunning() || _movement?.IsOnFloor == false || _movement?.IsJumpPreparing == true)
             {
                 PendingStance = stance;
                 return true;
@@ -216,6 +231,9 @@ namespace GameLogic
             }
             TransitionTarget = stance;
             _transitionAnimation = clip;
+            _parryUsed = false;
+            _nextStanceDelay = CurrentWeapon.StanceSwitchInterval;
+            CurrentWeapon.AnimationProfile.PrepareTransitionEntry(_profileSprite, clip, CurrentWeapon.StanceIdleAnimations[CurrentStance]);
             _movement?.SetControlLock(TransitionRequest, true, true, 50);
             _animation.RequestAnimation(TransitionRequest, clip, 50);
             _animation.AnimationInstance?.RefreshPlayback();
@@ -348,6 +366,7 @@ namespace GameLogic
                 _abilities.CancelAbility(runtime.AbilityId, "Load");
             CancelTransition();
             _pendingSlot = -1;
+            _nextStanceDelay = 0;
             PendingStance = string.Empty;
             if (state?["slots"] is JsonArray savedSlots)
             {
@@ -402,7 +421,8 @@ namespace GameLogic
         {
             if (IsBusy) return;
             if (_pendingSlot >= 0) ApplySlot(_pendingSlot);
-            if (!string.IsNullOrEmpty(PendingStance) && _movement?.IsOnFloor != false && _movement?.IsJumpPreparing != true)
+            if (_nextStanceDelay <= 0.000001 && !string.IsNullOrEmpty(PendingStance) &&
+                _movement?.IsOnFloor != false && _movement?.IsJumpPreparing != true)
                 StartStanceTransition(PendingStance);
         }
 

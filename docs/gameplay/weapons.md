@@ -8,9 +8,9 @@
 | --- | --- | --- |
 | 上段 | `greatsword_attack_high` | [上段重劈](../../assets/resources/weapons/greatsword_attack_high_timeline.tres) |
 | 中段 | `greatsword_attack` | [中段横扫](../../assets/resources/weapons/greatsword_attack_timeline.tres) |
-| 下段 | `greatsword_attack_low` | [下段前刺](../../assets/resources/weapons/greatsword_attack_low_timeline.tres) |
+| 下段 | `greatsword_attack_low` | [下段上挑](../../assets/resources/weapons/greatsword_attack_low_timeline.tres) |
 
-左键启动一次完整普攻；攻击中连点或按住不续招，完整收势后再次点击才启动新攻击。每个架势的技能图只有输入、Timeline 和结束三个节点；通用连招窗口及条件节点继续保留。上段向前重劈、中段横扫、下段低位前刺。动作、蓄满和落点停留的实际时间统一记录在[制作配置](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/production.json)和技能 Timeline 中。当前伤害与命中判定尚未接入。
+左键启动一次完整普攻；攻击中连点或按住不续招，完整收势后再次点击才启动新攻击。每个架势的技能图只有输入、Timeline 和结束三个节点；通用连招窗口及条件节点继续保留。上段由后肩斜斩、中段由平架反扫、下段从身后上挑。动作、蓄满和落点停留的实际时间统一记录在[制作配置](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/production.json)和技能 Timeline 中。当前伤害与命中判定尚未接入。
 
 v12 重做中段，减少腰胯反向扭转，横切后先在身前提剑、再屈肘回架；上、下段沿用 v11。继续使用提速后的节奏：蓄势 377–426 毫秒、挥出 80–96 毫秒、落点短停 48–54 毫秒、连续收势 406–484 毫秒。蓄满停留由 130–140 毫秒缩短至 65–70 毫秒，减少停住等待。上段压身重劈后承重提剑，中段通过腰肩带动刃口横切后贴身回架，下段低位平刺后沿原路回收；101 张姿势帧采用独立定时。冷却与动作锁同步覆盖全程。
 

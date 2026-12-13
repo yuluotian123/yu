@@ -242,7 +242,7 @@ public partial class FlowTimelineNodeData
 
     private sealed class TimelineRuntimeData
     {
-        public float Elapsed;
+        public double Elapsed;
         public bool Completed;
         public HashSet<int> FiredMarkers { get; } = new();
         public HashSet<string> ActiveClips { get; } = new();

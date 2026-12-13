@@ -20,6 +20,9 @@ namespace GameLogic
         [Export] public Godot.Collections.Dictionary<string, string> StanceMoveStartAnimations { get; set; } = new();
         // Directed edges, for example "high>mid". Empty keeps legacy weapons instant.
         [Export] public Godot.Collections.Dictionary<string, string> StanceTransitions { get; set; } = new();
+        [Export(PropertyHint.Range, "0,2,0.01")] public float StanceSwitchInterval { get; set; }
+        // Start inclusive, end exclusive, on the actual transition sprite.
+        [Export] public Vector2I StanceParryFrames { get; set; }
         [Export] public AbilityFlowGraphAsset StanceEffectGraph { get; set; }
         [Export] public Texture2D Icon { get; set; }
         [Export] public Texture2D Portrait { get; set; }
@@ -61,11 +64,14 @@ namespace GameLogic
             foreach (var start in StanceMoveStartAnimations)
                 if (!StanceMoveAnimations.ContainsKey(start.Key) || AnimationProfile?.IsOneShot(start.Value) != true)
                     return false;
+            if (StanceParryFrames.X < 0 || StanceParryFrames.Y < StanceParryFrames.X) return false;
             if (StanceTransitions.Count > 0)
                 foreach (string from in StanceIdleAnimations.Keys)
                     foreach (string to in StanceIdleAnimations.Keys)
                         if (from != to && (!StanceTransitions.TryGetValue(from + ">" + to, out string clip) ||
-                            AnimationProfile?.IsOneShot(clip) != true))
+                            AnimationProfile?.IsOneShot(clip) != true ||
+                            (StanceParryFrames.Y > 0 && (AnimationProfile.TransitionFrames == null ||
+                             AnimationProfile.TransitionFrames.GetFrameCount(clip) < StanceParryFrames.Y))))
                             return false;
             return true;
         }

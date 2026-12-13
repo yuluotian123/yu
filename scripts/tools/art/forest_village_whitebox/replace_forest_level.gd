@@ -57,7 +57,7 @@ func run() -> void:
 		if not reachable: failed_doors += 1
 		print("NAVIGATION_DOOR: ",household.name," reachable=",reachable," target=",door," closest=",NavigationServer3D.map_get_closest_point(map,door)," path_end=",path[-1] if not path.is_empty() else Vector3.INF)
 	assert(failed_doors == 0,"Some household doors are unreachable")
-	print("FOREST_REPLACEMENT: all 10 doors reachable; navigation polygons=",nav.get_polygon_count())
+	print("FOREST_REPLACEMENT: all 6 doors reachable; navigation polygons=",nav.get_polygon_count())
 	var host_door: Vector3 = village.get_node("Households/Host/DoorApproach").global_position
 	NavigationServer3D.free_rid(region)
 	NavigationServer3D.free_rid(map)
@@ -66,7 +66,7 @@ func run() -> void:
 	village.name = "Village"
 	level.add_child(village)
 	village.owner = level
-	level.editor_description = "正式森林关卡：十户林间聚落，村长家、公共井、穿林小径与溪桥。沿用世界身份、角色、天气与跨关卡入口。"
+	level.editor_description = "正式森林关卡：六户林间聚落，村长家、公共井、穿林小径与溪桥。沿用世界身份、角色、天气与跨关卡入口。"
 	component(level,"WorldLevelContextComponent3D").set("RequireNavigation",true)
 	component(level.get_node("EnvironmentRig"),"WeatherSurfaceComponent3D").set("SurfaceRootPath",NodePath("../Village"))
 	var lighting: Resource = component(level.get_node("EnvironmentRig"),"DayNightEnvironmentComponent3D").get("Profile")

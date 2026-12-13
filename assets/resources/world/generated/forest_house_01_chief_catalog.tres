@@ -1,12 +1,12 @@
-[gd_resource type="Resource" script_class="WorldLevelCatalog" format=3]
+[gd_resource type="Resource" script_class="WorldLevelCatalog" format=3 uid="uid://n6hu3ddnv2nh"]
 
-[ext_resource type="Script" path="res://scripts/gamelogic/world/definitions/WorldLevelCatalog.cs" id="1_a78on"]
+[ext_resource type="Script" uid="uid://dbd1xblidldp0" path="res://scripts/gamelogic/world/definitions/WorldLevelCatalog.cs" id="1_a78on"]
 
 [resource]
 resource_name = "村长家 · 室内 · 世界目录"
 script = ExtResource("1_a78on")
 LevelId = "forest_house_chief"
-SourceSignature = "EFDAF6760BC1FA95FE2D42D473D3D757BBF88607BF1E35B2056B7522916BB2A9/population-v3/forest_house_chief/forest_house_location_chief/portal-export-v1"
+SourceSignature = "2149EEC80A0F546BEC14E17BED1AAE760CD46A904352BD51ECAC393934F46F68/population-v3/forest_house_chief/forest_house_location_chief/portal-export-v1"
 Entrances = Dictionary[String, Vector3]({
 "default": Vector3(0, 0.52, 1.35),
 "from_town": Vector3(0, 0.52, 1.35)

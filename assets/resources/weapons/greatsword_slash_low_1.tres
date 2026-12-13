@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponSlashProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/gamelogic/weapons/WeaponSlashProfile.cs" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+Animation = &"attack_low_1"
+Style = 2
+StartTimeSeconds = 0.425
+EndTimeSeconds = 0.457
+FadeEndTimeSeconds = 0.685
+StartAngleDegrees = 1.13
+EndAngleDegrees = 1.13
+CenterOffsetPx = Vector2(130, -86)
+RadiusPx = 146
+ThicknessPx = 23
+Intensity = 1.0
+PixelQuantSteps = 56
+CanvasSizePx = Vector2i(768, 384)
+PivotPx = Vector2i(384, 347)
+SonicRingRadiusPx = 34
+SonicRingCount = 2
+ImpactFlashEnabled = true
+ImpactFlashPointPx = Vector2(674, 265)
+ImpactFlashDurationSeconds = 0.145

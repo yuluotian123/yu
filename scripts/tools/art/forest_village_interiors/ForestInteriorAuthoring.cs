@@ -10,7 +10,7 @@ public partial class ForestInteriorAuthoring : RefCounted
     public void CompileWorld()
     {
         var world=ResourceLoader.Load<WorldDefinition>(WorldDefinition.CommonPath);
-        string[] names={"01_chief","03_smith","04_carpenter","05_herbalist","06_forester","07_gatherer","08_farmer_east","09_farmer_west","10_smallholder"};
+        string[] names={"01_chief","03_smith","07_gatherer","08_farmer_east","09_farmer_west"};
         foreach(string name in names)
         {
             var level=ResourceLoader.Load<WorldLevelDefinition>($"res://assets/resources/world/levels/forest_house_{name}.tres");

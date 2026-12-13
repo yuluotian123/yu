@@ -1,8 +1,6 @@
 {
-  "date": "2026-11-08",
-  "status": "三段待机已接入武器架势切换",
-  "attacks": "2026-11-08 的旧三段攻击被否定并删除；2026-11-10 已重新生成并接入，见 ../greatsword_stance_attack/manifest.json",
-  "method": "沿用选定的 ComfyUI 视频整理稿，在 Aseprite 中加大呼吸与尾摆",
+  "revision": 2,
+  "art_revision": "idle-overhaul-v2-24fps",
   "canvas": [
     320,
     384
@@ -11,49 +9,53 @@
     160,
     347
   ],
-  "fps": 24,
-  "frames_per_pose": 72,
-  "duration_seconds": 3,
+  "fps": 24.0,
   "loop": true,
   "clips": [
     {
       "key": "high",
       "animation": "idle_high",
-      "frames": 72,
-      "fps": 24,
+      "frames": 38,
+      "fps": 24.0,
       "loop": true,
-      "duration_seconds": 3,
+      "duration_seconds": 1.5833333333333333,
       "prefix": "idle",
-      "texture_directory": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/high"
+      "texture_directory": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/high",
+      "editable": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/high/sources/idle.aseprite",
+      "source_apng": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/high/sources/idle.apng"
     },
     {
       "key": "mid",
       "animation": "idle_mid",
-      "frames": 72,
-      "fps": 24,
+      "frames": 38,
+      "fps": 24.0,
       "loop": true,
-      "duration_seconds": 3,
+      "duration_seconds": 1.5833333333333333,
       "prefix": "idle",
-      "texture_directory": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/mid"
+      "texture_directory": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/mid",
+      "editable": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/mid/sources/idle.aseprite",
+      "source_apng": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/mid/sources/idle.apng",
+      "art_revision": "unified-v2"
     },
     {
       "key": "low",
       "animation": "idle_low",
-      "frames": 72,
-      "fps": 24,
+      "frames": 38,
+      "fps": 24.0,
       "loop": true,
-      "duration_seconds": 3,
+      "duration_seconds": 1.5833333333333333,
       "prefix": "idle",
-      "texture_directory": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/low"
+      "texture_directory": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/low",
+      "editable": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/low/sources/idle.aseprite",
+      "source_apng": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/low/sources/idle.apng",
+      "art_revision": "unified-v2"
     }
   ],
-  "runtime_replaced": true,
-  "previews": {
-    "idle": "greatsword-stance-idle-current.gif",
-    "static": "greatsword-stances.png"
+  "reference_only": {
+    "animation": "idle_neutral",
+    "frames": 38,
+    "fps": 24.0,
+    "texture_directory": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/neutral"
   },
-  "sources": "sources.json",
-  "motion": "motion.json",
-  "note": "PNG/APNG 为像素基准；GIF 仅供观看。自动核验没有独立全轮廓标注。",
   "verification_script": "scripts/tools/art/validate_protagonist_idle.gd"
 }

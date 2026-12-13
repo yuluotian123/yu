@@ -12,12 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://d13kyqn5sihg5" path="res://assets/scenes/environment/forest_village/houses/02_host.tscn" id="9_rhpxo"]
 [ext_resource type="ArrayMesh" uid="uid://bqn2csmfc4uij" path="res://assets/models/environment/forest_village/structures/fence_bay_a.mesh.res" id="10_23678"]
 [ext_resource type="PackedScene" uid="uid://co6can3jofg7y" path="res://assets/scenes/environment/forest_village/houses/03_smith.tscn" id="10_ob38r"]
-[ext_resource type="PackedScene" uid="uid://i6dbl3n7aa25" path="res://assets/scenes/environment/forest_village/houses/04_carpenter.tscn" id="11_23678"]
 [ext_resource type="ArrayMesh" uid="uid://b4whflwx6tk3e" path="res://assets/models/environment/forest_village/structures/fence_bay_b.mesh.res" id="11_dfagw"]
 [ext_resource type="PackedScene" path="res://assets/scenes/environment/forest_vegetation/hornbeam_tall.tscn" id="12_6a6c4"]
-[ext_resource type="PackedScene" uid="uid://hohmo0ushit0" path="res://assets/scenes/environment/forest_village/houses/05_herbalist.tscn" id="12_dfagw"]
 [ext_resource type="PackedScene" path="res://assets/scenes/environment/forest_vegetation/oak_broad.tscn" id="13_7qi3o"]
-[ext_resource type="PackedScene" uid="uid://c1mbbo3s2vs0v" path="res://assets/scenes/environment/forest_village/houses/06_forester.tscn" id="13_m04os"]
 [ext_resource type="PackedScene" uid="uid://bnrrbmxxn5ivy" path="res://assets/scenes/environment/forest_village/houses/07_gatherer.tscn" id="14_dcwny"]
 [ext_resource type="PackedScene" path="res://assets/scenes/environment/forest_vegetation/oak_sweeping.tscn" id="14_tc8bn"]
 [ext_resource type="PackedScene" uid="uid://dwpdqkggifyyq" path="res://assets/scenes/environment/forest_village/houses/08_farmer_east.tscn" id="15_pnpyg"]
@@ -27,7 +24,6 @@
 [ext_resource type="Texture2D" uid="uid://bc6uiuyenm4bf" path="res://assets/textures/environment/forest_village/character_style/bark_normal.res" id="16_iblv3"]
 [ext_resource type="PackedScene" uid="uid://bjyuqm30wkvp1" path="res://assets/scenes/environment/forest_village/houses/09_farmer_west.tscn" id="16_ue208"]
 [ext_resource type="PackedScene" path="res://assets/scenes/environment/forest_vegetation/woodland_low.tscn" id="17_3dv85"]
-[ext_resource type="PackedScene" uid="uid://i1l68dq6wr6h" path="res://assets/scenes/environment/forest_village/houses/10_smallholder.tscn" id="17_iblv3"]
 [ext_resource type="MultiMesh" uid="uid://d4dxjdropd2e8" path="res://assets/models/environment/forest_village/ground_flora/patch_grass_-10_-9.multimesh.res" id="21_6oxu7"]
 [ext_resource type="PackedScene" uid="uid://dxibw700xljc1" path="res://assets/scenes/environment/forest_village/structures/creek_bridge.tscn" id="21_m04os"]
 [ext_resource type="MultiMesh" uid="uid://bhe8uuyqc2tb" path="res://assets/models/environment/forest_village/ground_flora/patch_grass_-10_-8.multimesh.res" id="22_jmq3c"]
@@ -1202,34 +1198,10 @@ _data = {
 }
 point_count = 5
 
-[sub_resource type="Curve3D" id="Curve3D_xhgxm"]
-bake_interval = 0.35
-_data = {
-"points": PackedVector3Array(-0.21060002, 0, -0.54756, 0.21060002, 0, 0.54756, -16.77, 0, -12.401999, -0.2910909, 0, -0.9198468, 0.2910909, 0, 0.9198468, -15.6, 0, -9.36, -0.14040013, 0, -0.5616, 0.14040013, 0, 0.5616, -14.82, 0, -6.24),
-"tilts": PackedFloat32Array(0, 0, 0)
-}
-point_count = 3
-
-[sub_resource type="Curve3D" id="Curve3D_6wjd7"]
-bake_interval = 0.35
-_data = {
-"points": PackedVector3Array(0, 0, -0.37908, 0, 0, 0.37908, 9.36, 0, -10.686, 0, 0, -0.37908, 0, 0, 0.37908, 9.36, 0, -8.58),
-"tilts": PackedFloat32Array(0, 0)
-}
-point_count = 2
-
 [sub_resource type="Curve3D" id="Curve3D_jfq1l"]
 bake_interval = 0.35
 _data = {
 "points": PackedVector3Array(0, 0, -0.53352004, 0, 0, 0.53352004, -9.36, 0, -2.184, 0, 0, -0.53352004, 0, 0, 0.53352004, -9.36, 0, 0.78),
-"tilts": PackedFloat32Array(0, 0)
-}
-point_count = 2
-
-[sub_resource type="Curve3D" id="Curve3D_bqqk4"]
-bake_interval = 0.35
-_data = {
-"points": PackedVector3Array(-0.12635994, 0, 0, 0.12635994, 0, 0, -15.288, 0, -3.9, -0.12635994, 0, 0, 0.12635994, 0, 0, -14.586, 0, -3.9),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
@@ -1246,14 +1218,6 @@ point_count = 2
 bake_interval = 0.35
 _data = {
 "points": PackedVector3Array(0.39311984, 0, 0, -0.39311984, 0, 0, 13.103999, 0, 7.8, 0.24333496, 0, 0.60833764, -0.24333496, 0, -0.60833764, 10.92, 0, 7.8, 0, 0, 0.98280007, 0, 0, -0.98280007, 10.92, 0, 2.34),
-"tilts": PackedFloat32Array(0, 0, 0)
-}
-point_count = 3
-
-[sub_resource type="Curve3D" id="Curve3D_2lhxa"]
-bake_interval = 0.35
-_data = {
-"points": PackedVector3Array(0.25271988, 0, 0, -0.25271988, 0, 0, 13.103999, 0, -4.68, 0.082604036, 0, -0.4130204, -0.082604036, 0, 0.4130204, 11.7, 0, -4.68, 0, 0, -1.2636, 0, 0, 1.2636, 11.7, 0, 2.34),
 "tilts": PackedFloat32Array(0, 0, 0)
 }
 point_count = 3
@@ -1354,30 +1318,6 @@ _data = {
 }
 point_count = 3
 
-[sub_resource type="Curve3D" id="Curve3D_vxog0"]
-bake_interval = 0.25
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -14.32, 0, -3.9000003, 0, 0, 0, 0, 0, 0, -14.32, 0, -0.56253934, 0, 0, 0, 0, 0, 0, -19.9436, 0, -0.56253934),
-"tilts": PackedFloat32Array(0, 0, 0)
-}
-point_count = 3
-
-[sub_resource type="Curve3D" id="Curve3D_xfl5t"]
-bake_interval = 0.35
-_data = {
-"points": PackedVector3Array(0.12461381, 0, 0.23977782, -0.12461381, 0, -0.23977782, 9.36, 0, -9.74, 0.12461381, 0, 0.23977782, -0.12461381, 0, -0.23977782, 8.667701, 0, -11.072099),
-"tilts": PackedFloat32Array(0, 0)
-}
-point_count = 2
-
-[sub_resource type="Curve3D" id="Curve3D_kd48f"]
-bake_interval = 0.35
-_data = {
-"points": PackedVector3Array(0.21004315, 0, 0.119537435, -0.21004315, 0, -0.119537435, -16.469315, 0, -11.559323, 0.21004315, 0, 0.119537435, -0.21004315, 0, -0.119537435, -17.63622, 0, -12.22342),
-"tilts": PackedFloat32Array(0, 0)
-}
-point_count = 2
-
 [sub_resource type="Curve3D" id="Curve3D_kvk5f"]
 bake_interval = 0.35
 _data = {
@@ -1398,14 +1338,6 @@ point_count = 3
 bake_interval = 0.25
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, -4.1800003, 0, 19.5, 0, 0, 0, 0, 0, 0, -4.1800003, 0, 22.74148, 0, 0, 0, 0, 0, 0, -9.7599, 0, 22.74148),
-"tilts": PackedFloat32Array(0, 0, 0)
-}
-point_count = 3
-
-[sub_resource type="Curve3D" id="Curve3D_iwhkh"]
-bake_interval = 0.25
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 12.179999, 0, -4.68, 0, 0, 0, 0, 0, 0, 12.179999, 0, -1.6293159, 0, 0, 0, 0, 0, 0, 15.662974, 0, -1.6293159),
 "tilts": PackedFloat32Array(0, 0, 0)
 }
 point_count = 3
@@ -4045,7 +3977,7 @@ _surfaces = [{
 }]
 
 [node name="ForestVillageWhitebox" type="Node3D" unique_id=1580126404]
-editor_description = "森林内部聚落白模：连续乔木林中的十户林隙住宅，以穿林小径连接公共井、议事处和家庭生产小院。"
+editor_description = "森林内部聚落白模：连续乔木林中的六户林隙住宅，以穿林小径连接公共井、议事处和家庭生产小院。"
 metadata/forest_tree_count = 274
 metadata/river_course_revision = 1
 
@@ -4085,39 +4017,6 @@ text = "03 工具修补户"
 font_size = 42
 outline_size = 4
 
-[node name="Note_3" type="Label3D" parent="Annotations" unique_id=1520762414]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.72, 6.9873, -3.9)
-pixel_size = 0.04
-billboard = 1
-no_depth_test = true
-modulate = Color(0.16, 0.2, 0.2, 1)
-outline_modulate = Color(0.97, 0.97, 0.93, 1)
-text = "04 木工户"
-font_size = 42
-outline_size = 4
-
-[node name="Note_4" type="Label3D" parent="Annotations" unique_id=1070299594]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.36, 5.3017, -14.04)
-pixel_size = 0.04
-billboard = 1
-no_depth_test = true
-modulate = Color(0.16, 0.2, 0.2, 1)
-outline_modulate = Color(0.97, 0.97, 0.93, 1)
-text = "05 草药照护户"
-font_size = 42
-outline_size = 4
-
-[node name="Note_5" type="Label3D" parent="Annotations" unique_id=1178025550]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.94, 6.3812246, -15.6)
-pixel_size = 0.04
-billboard = 1
-no_depth_test = true
-modulate = Color(0.16, 0.2, 0.2, 1)
-outline_modulate = Color(0.97, 0.97, 0.93, 1)
-text = "06 伐木户"
-font_size = 42
-outline_size = 4
-
 [node name="Note_6" type="Label3D" parent="Annotations" unique_id=1866456081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.36, 5.9163, -5.46)
 pixel_size = 0.04
@@ -4148,17 +4047,6 @@ no_depth_test = true
 modulate = Color(0.16, 0.2, 0.2, 1)
 outline_modulate = Color(0.97, 0.97, 0.93, 1)
 text = "09 西田农户"
-font_size = 42
-outline_size = 4
-
-[node name="Note_9" type="Label3D" parent="Annotations" unique_id=1707031040]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.38, 5.474975, -4.68)
-pixel_size = 0.04
-billboard = 1
-no_depth_test = true
-modulate = Color(0.16, 0.2, 0.2, 1)
-outline_modulate = Color(0.97, 0.97, 0.93, 1)
-text = "10 小畜养户"
 font_size = 42
 outline_size = 4
 
@@ -4277,16 +4165,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.18, 0.08, 28.86)
 material_override = SubResource("StandardMaterial3D_cpvwt")
 mesh = SubResource("BoxMesh_hdsrr")
 
-[node name="Note_23" type="Label3D" parent="Annotations" unique_id=1049944384]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.18, 0.6, 30.42)
-pixel_size = 0.04
-billboard = 1
-no_depth_test = true
-modulate = Color(0.16, 0.2, 0.2, 1)
-outline_modulate = Color(0.97, 0.97, 0.93, 1)
-text = "10 米"
-outline_size = 4
-
 [node name="Terrain" type="Node3D" parent="." unique_id=2129839117]
 
 [node name="VillageGround" type="MeshInstance3D" parent="Terrain" unique_id=668118512]
@@ -4351,26 +4229,14 @@ curve = SubResource("Curve3D_vdc3a")
 [node name="NorthLane" type="Path3D" parent="Paths" unique_id=1717364010]
 curve = SubResource("Curve3D_s76xu")
 
-[node name="ForesterLane" type="Path3D" parent="Paths" unique_id=400945723]
-curve = SubResource("Curve3D_xhgxm")
-
-[node name="HerbalistDoor" type="Path3D" parent="Paths" unique_id=1663930906]
-curve = SubResource("Curve3D_6wjd7")
-
 [node name="GathererDoor" type="Path3D" parent="Paths" unique_id=1190586112]
 curve = SubResource("Curve3D_jfq1l")
-
-[node name="CarpenterDoor" type="Path3D" parent="Paths" unique_id=630909651]
-curve = SubResource("Curve3D_bqqk4")
 
 [node name="HostDoor" type="Path3D" parent="Paths" unique_id=590931005]
 curve = SubResource("Curve3D_36laq")
 
 [node name="SmithDoor" type="Path3D" parent="Paths" unique_id=791356796]
 curve = SubResource("Curve3D_f6uor")
-
-[node name="SmallholderDoor" type="Path3D" parent="Paths" unique_id=1403636087]
-curve = SubResource("Curve3D_2lhxa")
 
 [node name="EastFarmDoor" type="Path3D" parent="Paths" unique_id=210118427]
 curve = SubResource("Curve3D_884ns")
@@ -4410,16 +4276,6 @@ metadata/side_access = Vector3(-4.7599998, 0, 9.36)
 curve = SubResource("Curve3D_k431d")
 metadata/side_access = Vector3(12.179999, 0, 7.8000007)
 
-[node name="CarpenterDoorLink" type="Path3D" parent="Paths" unique_id=1588596719]
-curve = SubResource("Curve3D_vxog0")
-metadata/side_access = Vector3(-14.32, 0, -3.9000003)
-
-[node name="HerbalistDoorLink" type="Path3D" parent="Paths" unique_id=1227815141]
-curve = SubResource("Curve3D_xfl5t")
-
-[node name="ForesterDoorLink" type="Path3D" parent="Paths" unique_id=1331757605]
-curve = SubResource("Curve3D_kd48f")
-
 [node name="GathererDoorLink" type="Path3D" parent="Paths" unique_id=1703217813]
 curve = SubResource("Curve3D_kvk5f")
 
@@ -4430,10 +4286,6 @@ metadata/side_access = Vector3(4.2799997, 0, 15.600001)
 [node name="FarmerWestDoorLink" type="Path3D" parent="Paths" unique_id=957123227]
 curve = SubResource("Curve3D_vw56d")
 metadata/side_access = Vector3(-4.1800003, 0, 19.5)
-
-[node name="SmallholderDoorLink" type="Path3D" parent="Paths" unique_id=950466630]
-curve = SubResource("Curve3D_iwhkh")
-metadata/side_access = Vector3(12.179999, 0, -4.68)
 
 [node name="Surface" type="MeshInstance3D" parent="Paths" unique_id=792997947]
 cast_shadow = 0
@@ -4754,36 +4606,6 @@ metadata/household = "03 工具修补户"
 [node name="DoorApproach" type="Marker3D" parent="Households/Smith" unique_id=130850145 groups=["village_entrance"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83375, 0.5, 3.1630416)
 
-[node name="Carpenter" type="Node3D" parent="Households" unique_id=638592070 groups=["camera_occluder", "village_house"]]
-editor_description = "细长木构工棚住宅／不对称盐箱木瓦顶／三开间工作廊。完整四面外观、独立碰撞与 LOD，室内暂不开放。"
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.72, 0, -3.9)
-metadata/household = "04 木工户"
-
-[node name="Building" parent="Households/Carpenter" unique_id=1266278859 groups=["camera_near_fade"] instance=ExtResource("11_23678")]
-
-[node name="DoorApproach" type="Marker3D" parent="Households/Carpenter" unique_id=983927837 groups=["village_entrance"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2236, 0.5, 3.3374608)
-
-[node name="Herbalist" type="Node3D" parent="Households" unique_id=503002921 groups=["camera_occluder", "village_house"]]
-editor_description = "六边形土坯小屋／高锥形苔绿木瓦顶／低矮附属药房。完整四面外观、独立碰撞与 LOD，室内暂不开放。"
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.36, 0, -14.04)
-metadata/household = "05 草药照护户"
-
-[node name="Building" parent="Households/Herbalist" unique_id=438744849 groups=["camera_near_fade"] instance=ExtResource("12_dfagw")]
-
-[node name="DoorApproach" type="Marker3D" parent="Households/Herbalist" unique_id=1112097780 groups=["village_entrance"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6923, 0.5, 2.9679017)
-
-[node name="Forester" type="Node3D" parent="Households" unique_id=198971167 groups=["camera_occluder", "village_house"]]
-editor_description = "粗原木三角屋／陡峭 A 字木瓦顶／低石台与窄门廊。完整四面外观、独立碰撞与 LOD，室内暂不开放。"
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -17.94, 0, -15.6)
-metadata/household = "06 伐木户"
-
-[node name="Building" parent="Households/Forester" unique_id=1617498967 groups=["camera_near_fade"] instance=ExtResource("13_m04os")]
-
-[node name="DoorApproach" type="Marker3D" parent="Households/Forester" unique_id=2011777117 groups=["village_entrance"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86939996, 0.5, 3.2768464)
-
 [node name="Gatherer" type="Node3D" parent="Households" unique_id=1201968882 groups=["camera_occluder", "village_house"]]
 editor_description = "小型架高木板屋／单坡树皮顶／外置阶梯和晾晒廊。完整四面外观、独立碰撞与 LOD，室内暂不开放。"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.36, 0, -5.46)
@@ -4849,16 +4671,6 @@ shape = SubResource("BoxShape3D_ou54m")
 [node name="Rail1" type="CollisionShape3D" parent="Households/FarmerWest/Fence_2/Collision" unique_id=1611823467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5000001, 0.73, 0)
 shape = SubResource("BoxShape3D_nqcnl")
-
-[node name="Smallholder" type="Node3D" parent="Households" unique_id=1696419638 groups=["camera_occluder", "village_house"]]
-editor_description = "低矮错层双体住宅／草皮覆顶／石砌起居间与木畜棚。完整四面外观、独立碰撞与 LOD，室内暂不开放。"
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.38, 0, -4.68)
-metadata/household = "10 小畜养户"
-
-[node name="Building" parent="Households/Smallholder" unique_id=877377736 groups=["camera_near_fade"] instance=ExtResource("17_iblv3")]
-
-[node name="DoorApproach" type="Marker3D" parent="Households/Smallholder" unique_id=1989108613 groups=["village_entrance"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71702504, 0.5, 3.050684)
 
 [node name="Commons" type="Node3D" parent="." unique_id=472613813]
 

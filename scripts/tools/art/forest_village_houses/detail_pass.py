@@ -131,19 +131,6 @@ def detailed_roof(self,a,b,c,d,label='Roof',shade=None,course=.32,tile=.5):
     n=(b-a).cross(c-a).normalized()
     if n.z<0:n=-n
     slope=((c-a).length+(d-b).length)*.5
-    if label=='Turf':
-        # A continuous soil mat with overlapping, uneven sod plates and low leaves.
-        self.slab([a+n*.015,b+n*.015,d+n*.015,c+n*.015],.10,'Wood','655b40')
-        rows=max(2,math.ceil(slope/.34))
-        for row in range(rows):
-            t0,t1=row/rows,min(1,(row+1.16)/rows)
-            l0,r0=a.lerp(c,t0),b.lerp(d,t0)
-            l1,r1=a.lerp(c,t1),b.lerp(d,t1)
-            cols=max(1,math.ceil((r0-l0).length/.38))
-            for j in range(cols):
-                p=[l0.lerp(r0,j/cols),l0.lerp(r0,(j+1)/cols),l1.lerp(r1,(j+1)/cols),l1.lerp(r1,j/cols)]
-                self.slab([v+n*RNG.uniform(.065,.084) for v in p],.055,'Turf',tone('Turf','788b4c',.04))
-        return
     straw=label=='Thatch'
     timber=label in ('Wood','WoodLight')
     slate=label=='Roof' and shade is not None and shade not in ('6c8050','778650')
@@ -352,7 +339,7 @@ def detailed_wall(m,origin,tangent,normal,length,height,holes=(),label='Plaster'
         masonry_course(m,origin,tangent,normal,length,base,base+height,holes,True)
     else:
         masonry_course(m,origin,tangent,normal,length+.035,max(.02,base-.16),base+.30 if base<.3 else base,holes)
-    if boards and m.name in ('04_carpenter','07_gatherer'):
+    if boards and m.name=='07_gatherer':
         rows=math.ceil(height/.17)
         for row in range(rows):
             za=base+row*height/rows;zb=base+(row+1)*height/rows
@@ -465,13 +452,10 @@ def detail_props(m):
         '01_chief':((-2.58,-.865,.16),(1,0,0),(0,-1,0),1.55),
         '02_host':((-1.32,.95,.16),(0,-1,0),(-1,0,0),1.44),
         '03_smith':((-2.38,1.67,.16),(-1,0,0),(0,1,0),1.50),
-        '04_carpenter':((-2.70,-1.22,.16),(1,0,0),(0,-1,0),1.60),
-        '05_herbalist':((.61,-1.49,.16),(1,0,0),(0,-1,0),1.60),
-        '06_forester':((1.06,1.91,.20),(-1,0,0),(0,1,0),1.05),
         '07_gatherer':((-1.56,1.62,.75),(-1,0,0),(0,1,0),1.48),
         '08_farmer_east':((2.44,2.07,.16),(-1,0,0),(0,1,0),1.50),
         '09_farmer_west':((2.39,-1.57,.16),(1,0,0),(0,-1,0),1.62),
-        '10_smallholder':((-2.05,-1.17,.16),(1,0,0),(0,-1,0),1.54)}
+    }
     origin,tangent,normal,height=ivy_sites[name]
     ivy(m,origin,tangent,normal,height)
     if name=='01_chief':
@@ -495,28 +479,6 @@ def detail_props(m):
         ring(m,(1.49,-.20,.86),(0,-1,0),.12,.018)
         vessel(m,-2.78,.95,.01,.18,.34,'Iron','686c61')
         m.features['right'].append('forged_horn_bellows_and_quench_tub')
-    elif name=='04_carpenter':
-        for j in range(4):
-            m.beam((1.9+j*.14,1.2,.18),(1.73+j*.14,1.50,1.35+j*.09),.11,.045,'WoodLight')
-        m.box((.98,-.48,.79),(.75,.16,.06),'Wood','9c774e')
-        for xx in (.42,1.30):
-            m.beam((xx,-.75,.48),(xx,-.75,.81),.022,.025,'Iron')
-            m.beam((xx,-.75,.81),(xx,-.55,.81),.022,.025,'Iron')
-        for j in range(5):m.box((-.60+j*.19,1.68,1.15),(.025,.045,.44),'Iron')
-        m.features['back'].append('tool_rail_and_leaning_boards')
-    elif name=='05_herbalist':
-        for x,y,r,h in [(-.75,-1.70,.16,.32),(.75,-1.77,.19,.4),(3.0,1.0,.16,.37)]:
-            vessel(m,x,y,.02,r,h);foliage(m,x,y,h,.32,True)
-        for j in range(3):foliage(m,1.60+j*.28,-.79,1.12,.22)
-        vessel(m,.1,1.82,.02,.25,.50,'Wood','8c724e',True)
-        m.features['back'].append('herb_pottery_and_water_cask')
-    elif name=='06_forester':
-        detailed_logs(m,.95,-2.16,3,.42)
-        # Dressed log-end pins and steel pull on the rear shutter.
-        ring(m,(0,1.95,1.05),(0,1,0),.055,.010)
-        for sign in (-1,1):
-            m.beam((sign*.65,-1.94,1.78),(sign*.92,-1.94,1.46),.06,.07,'WoodLight')
-        m.features['back'].append('cut_log_growth_rings_and_hardware')
     elif name=='07_gatherer':
         vessel(m,1.87,1.95,.76,.15,.35,'WoodLight','a78b5b')
         vessel(m,2.17,.90,.76,.16,.4,'WoodLight','998054')
@@ -537,11 +499,6 @@ def detail_props(m):
             for sign in (-1,1):
                 m.beam((x,sign*1.95,2.04),(x,sign*1.56,2.62),.018,.022,'Wood','8f7748')
         m.features['back'].append('storage_casks_and_roof_lashings')
-    elif name=='10_smallholder':
-        vessel(m,-2.1,2.22,.02,.18,.42,'Wood','927450',True)
-        for x,y in [(-2.40,.60),(2.76,1.65)]:
-            vessel(m,x,y,.02,.13,.27);foliage(m,x,y,.25,.24)
-        m.features['back'].append('household_pottery_and_cask')
 
 
 def ivy(m,origin,tangent,normal,height):

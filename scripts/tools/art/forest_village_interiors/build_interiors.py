@@ -1,4 +1,4 @@
-"""Author ten furnished cutaway interiors using the forest house palette/UV tools.
+"""Author six furnished cutaway interiors using the forest house palette/UV tools.
 
 Blender --background --python this_file.py. Geometry is authored offline, not at runtime.
 The GLB is a spaced library; each room's local mesh is saved separately by the importer.
@@ -30,13 +30,10 @@ SPECS=[
     ('01_chief','Chief','村长家',6.2,5.0,'议事长桌、账册和家庭起居','b59765'),
     ('02_host','Host','杂货与待客户',4.4,4.8,'交易柜台、货架与客居床位','9aab91'),
     ('03_smith','Smith','工具修补户',5.4,4.8,'石砌炉台、铁砧与工具工作区','8d9b97'),
-    ('04_carpenter','Carpenter','木工户',6.0,4.8,'木工台、锯架与木料收纳','bd9960'),
-    ('05_herbalist','Herbalist','草药照护户',5.2,4.8,'草药瓶柜、调配台与照护床','879a75'),
-    ('06_forester','Forester','伐木户',5.0,4.8,'原木围护、斧锯架与柴堆','977452'),
     ('07_gatherer','Gatherer','猎采户',5.2,4.8,'猎采架、晾晒物与采集篮','889773'),
     ('08_farmer_east','FarmerEast','东田农户',6.2,5.2,'备餐桌、粮袋和蔬菜篮','bfaa77'),
     ('09_farmer_west','FarmerWest','西田农户',6.4,4.8,'家庭长桌、织架和谷物储备','b79866'),
-    ('10_smallholder','Smallholder','小畜养户',5.6,4.8,'蜂蜜罐、饲料箱与蜂框台','ae975c')]
+]
 
 
 def p(v): return (v[0],-v[2],v[1])
@@ -129,7 +126,7 @@ records=[]
 for index,(name,household,title,w,d,theme,accent) in enumerate(SPECS):
     m=Mesh(name+'_interior')
     hw,hd=w/2,d/2
-    stonefloor=household in ('Smith','Herbalist','Smallholder')
+    stonefloor=household=='Smith'
     # Planked floors (or laid stone slabs), broad plaster/log wall panels and real window recess.
     n=math.ceil(w/(.47 if stonefloor else .23))
     for j in range(n):
@@ -138,7 +135,7 @@ for index,(name,household,title,w,d,theme,accent) in enumerate(SPECS):
             for k in range(6):box(m,(x,-.07,-hd+(k+.5)*d/6),(w/n-.012,.14,d/6-.012),'Stone')
         else:box(m,(x,-.07,0),(w/n-.008,.14,d),'WoodLight','9d7d56' if j%3 else 'ad895d')
     m.collider(p((0,-.15,0)),s((w+.2,.30,d+.2)))
-    wallkind='Wood' if household in ('Forester','Gatherer','Carpenter') else 'Plaster'
+    wallkind='Wood' if household=='Gatherer' else 'Plaster'
     # Back window is a genuine opening, with four surrounding wall segments.
     for sign in (-1,1):box(m,(sign*(hw+.62)/2,1.13,-hd),((w-1.24)/2,2.26,.14),wallkind,solid=True)
     box(m,(0,.43,-hd),(1.24,.86,.14),wallkind,solid=True)
@@ -193,21 +190,6 @@ for index,(name,household,title,w,d,theme,accent) in enumerate(SPECS):
         beam(m,(hw-1.22,.54,-1.23),(hw-1.42,.57,-1.23),.08,.14,'Iron')
         tools(m,hw-1.0,-hd+.16,1.62)
         for j in range(3):box(m,(tx-.25+j*.22,.74,tz),(.15,.055,.28),'Iron')
-    elif household=='Carpenter':
-        tools(m,hw-.85,-hd+.16,1.64)
-        for j in range(3):box(m,(tx,.74+j*.045,tz-.08),(1.08,.04,.20),'WoodLight')
-        for j in range(5):cylinder(m,(hw-.24,.07+j*.11,.85),(hw-.24,.07+j*.11,1.65),.05,'WoodLight')
-    elif household=='Herbalist':
-        for j in range(5):vessel(m,tx-.4+j*.19,tz,.72,.045,.14,['849872','a4a774','b48d66'][j%3])
-        plant(m,tx+.27,tz-.32,.73)
-        for j in range(6):
-            x=.78+j*.18
-            beam(m,(x,1.63,-hd+.22),(x,1.87,-hd+.22),.013,.015,'WoodLight')
-            for k in range(3):cylinder(m,(x,1.43+k*.03,-hd+.24),(x+.035,1.64,-hd+.24),.025,'Plant')
-    elif household=='Forester':
-        tools(m,hw-.86,-hd+.16,1.64)
-        for j in range(10):cylinder(m,(hw-.29,.10+(j%3)*.12,.75+(j//3)*.16),(hw-.29,.10+(j%3)*.12,1.55+(j//3)*.16),.06,'WoodLight')
-        for j in range(7):cylinder(m,(-hw+.08,.25+j*.27,-hd+.10),(hw-.1,.25+j*.27,-hd+.10),.08,'Wood','78583d')
     elif household=='Gatherer':
         for x in (hw-.38,hw-1.48):beam(m,(x,.05,1.4),(x,1.65,1.4),.055)
         beam(m,(hw-.38,1.62,1.4),(hw-1.48,1.62,1.4),.06)
@@ -222,13 +204,6 @@ for index,(name,household,title,w,d,theme,accent) in enumerate(SPECS):
         for y in (.40,1.40):beam(m,(hw-1.05,y,1.20),(hw-.20,y,1.20),.06)
         for j in range(12):beam(m,(hw-.94+j*.057,.40,1.21),(hw-.94+j*.057,1.40,1.21),.009,.012,'Plaster','dac49c')
         box(m,(hw-.62,.73,1.19),(.64,.53,.025),'Plaster',accent)
-    else:
-        for j in range(3):vessel(m,tx-.30+j*.28,tz-.1,.73,.09,.19,'c49f53')
-        for j in range(4):
-            xx=hw-.30-j*.16
-            box(m,(xx,.30,1.35),(.12,.58,.46),'WoodLight','bc9a61')
-            box(m,(xx,.31,1.35),(.13,.40,.31),'Plaster','b99548')
-        crate(m,hw-.48,1.9,.48)
     # Wall lantern and hooks, with a native light added by the scene importer.
     box(m,(-.85,1.66,-hd+.23),(.22,.32,.20),'Iron')
     box(m,(-.85,1.66,-hd+.345),(.14,.22,.018),'Glass','dfb575')
@@ -248,7 +223,7 @@ for index,(name,household,title,w,d,theme,accent) in enumerate(SPECS):
     tris=len(obj.data.loop_triangles)
     assert tris<65000,(name,tris)
     obj.hide_set(False);obj.hide_render=False
-    obj.location=((index%5)*8,(index//5)*8,0)
+    obj.location=((index%3)*8,(index//3)*8,0)
     records.append({'name':name,'household':household,'display_name':title,'theme':theme,
         'width':w,'depth':d,'triangles':tris,'collision':m.collisions,
         'default_spawn':[0,.52,hd-1.15],'exit_position':[0,.85,hd-.10],

@@ -4,6 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://bswnobi3anm3g" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_v4/sprite_frames.tres" id="2_frames"]
 [ext_resource type="SpriteFrames" uid="uid://bcha6dykl8ttc" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_stance_idle/sprite_frames.tres" id="3_stances"]
 [ext_resource type="SpriteFrames" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_stance_transition/sprite_frames.tres" id="4_transitions"]
+[ext_resource type="SpriteFrames" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_stance_transition/breath_entries.tres" id="8_breath"]
 [ext_resource type="SpriteFrames" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_stance_movement/sprite_frames.tres" id="5_movement"]
 [ext_resource type="SpriteFrames" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/sprite_frames.tres" id="6_attacks"]
 
@@ -14,12 +15,33 @@ script = ExtResource("1_script")
 Frames = ExtResource("2_frames")
 AdditionalFrames = ExtResource("3_stances")
 TransitionFrames = ExtResource("4_transitions")
+TransitionBreathEntries = ExtResource("8_breath")
 ActionFrames = ExtResource("5_movement")
 AttackFrames = ExtResource("6_attacks")
 JumpFrames = ExtResource("7_jumps")
 FrameSize = Vector2i(256, 256)
 FootAnchor = Vector2i(128, 219)
 PixelSize = 0.004137931
+AnimationPixelSizes = Dictionary[StringName, float]({
+&"idle_high": 0.0035776,
+&"idle_mid": 0.0035776,
+&"idle_low": 0.0035776,
+&"stance_high_to_mid": 0.0035776,
+&"stance_mid_to_high": 0.0035776,
+&"stance_mid_to_low": 0.0035776,
+&"stance_low_to_mid": 0.0035776,
+&"stance_high_to_low": 0.0035776,
+&"stance_low_to_high": 0.0035776,
+&"attack_high_1": 0.0035776,
+&"attack_high_2": 0.0035776,
+&"attack_high_3": 0.0035776,
+&"attack_mid_1": 0.0035776,
+&"attack_mid_2": 0.0035776,
+&"attack_mid_3": 0.0035776,
+&"attack_low_1": 0.0035776,
+&"attack_low_2": 0.0035776,
+&"attack_low_3": 0.0035776
+})
 AnimationFootAnchors = Dictionary[StringName, Vector2i]({
 &"jump_prepare_high": Vector2i(256, 347),
 &"jumpup_high": Vector2i(256, 347),
@@ -36,9 +58,15 @@ AnimationFootAnchors = Dictionary[StringName, Vector2i]({
 &"inair_low": Vector2i(256, 347),
 &"isfalling_low": Vector2i(256, 347),
 &"land_low": Vector2i(256, 347),
-&"attack_high": Vector2i(256, 347),
-&"attack_mid": Vector2i(256, 347),
-&"attack_low": Vector2i(256, 347),
+&"attack_high_1": Vector2i(256, 347),
+&"attack_high_2": Vector2i(256, 347),
+&"attack_high_3": Vector2i(256, 347),
+&"attack_mid_1": Vector2i(256, 347),
+&"attack_mid_2": Vector2i(256, 347),
+&"attack_mid_3": Vector2i(256, 347),
+&"attack_low_1": Vector2i(256, 347),
+&"attack_low_2": Vector2i(256, 347),
+&"attack_low_3": Vector2i(256, 347),
 &"idle_high": Vector2i(160, 347),
 &"idle_low": Vector2i(160, 347),
 &"idle_mid": Vector2i(160, 347),

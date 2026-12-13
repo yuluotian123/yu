@@ -36,6 +36,7 @@ namespace GameLogic
         private string _activeAnimation = string.Empty;
         private string _activeResolvedAnimation = string.Empty;
         private int _activeRequestPriority;
+        private ulong _sampledPhysicsTick = ulong.MaxValue;
 
         public IGameObject Owner { get; private set; }
         public HfsmGraphAsset LocomotionGraph { get; private set; }
@@ -78,6 +79,9 @@ namespace GameLogic
 
         public void Update(double delta)
         {
+            // The ability component evaluates clips and contacts before animation on each
+            // physics tick. A branch or recovery entered on that tick has already been sampled.
+            if (_sampledPhysicsTick != Engine.GetPhysicsFrames()) PlaybackBackend?.Advance(delta);
             if (LocomotionRuntime == null)
             {
                 ApplyBestAnimationRequest();
@@ -96,7 +100,9 @@ namespace GameLogic
             LocomotionRuntime?.Stop();
             LocomotionRuntime = null;
             LocomotionGraph = null;
+            PlaybackBackend?.Stop();
             PlaybackBackend = null;
+            _sampledPhysicsTick = ulong.MaxValue;
             Owner = null;
             _animationRequests.Clear();
             _animationAliases.Clear();
@@ -151,6 +157,16 @@ namespace GameLogic
                 _animationRequests.Clear();
             else
                 _animationRequests.Remove(key.Trim());
+        }
+
+        public void SyncAnimationTime(string requestKey, float clipSeconds)
+        {
+            requestKey = requestKey?.Trim();
+            if (string.IsNullOrEmpty(requestKey) || !_animationRequests.ContainsKey(requestKey)) return;
+            ApplyBestAnimationRequest();
+            if (_activeRequestKey != requestKey || _activeAnimation != _activeResolvedAnimation) return;
+            _sampledPhysicsTick = Engine.GetPhysicsFrames();
+            PlaybackBackend?.Seek(clipSeconds);
         }
 
         public void RefreshPlayback()

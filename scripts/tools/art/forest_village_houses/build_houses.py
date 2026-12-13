@@ -1,4 +1,4 @@
-"""Author the ten V2 concept houses in Blender; +Y rear, +Z up, door faces -Y.
+"""Author the six V2 concept houses in Blender; +Y rear, +Z up, door faces -Y.
 
 Run definitions, then build(name) per asset, export_all(), save_source().
 Every elevation is authored; no render-time geometry or imported AI mesh required.
@@ -31,10 +31,10 @@ SPECS = {}
 TRIANGLE_BUDGET = 20000
 SOURCE_TRIANGLE_BUDGET = 70000
 
-# The project's grayscale atlas keeps slate, straw and turf colours independent.
+# The project's grayscale atlas keeps slate and straw colours independent.
 CELLS = {'Plaster': (0, 0), 'Wood': (1, 0), 'WoodLight': (2, 0),
          'Roof': (3, 0), 'Stone': (0, 1), 'Glass': (2, 3),
-         'Plant': (0, 2), 'Thatch': (2, 1), 'Turf': (0, 3), 'Iron': (2, 2)}
+         'Plant': (0, 2), 'Thatch': (2, 1), 'Iron': (2, 2)}
 PALETTE = {
     'Plaster': ['e5d2aa', 'efdfbb', 'd7c59f', 'ebd9b4'],
     'Wood': ['674732', '75513a', '805b3f', '5d4333'],
@@ -44,7 +44,6 @@ PALETTE = {
     'Glass': ['29434a', '35535a', '3b5c60'],
     'Plant': ['4e754b', '6b8d4f', '86a557', 'a9b568'],
     'Thatch': ['b69a55', 'c5a963', 'd3b774', 'b99c5a'],
-    'Turf': ['607841', '7d9147', '8d9f51', '688643'],
     'Iron': ['3b4041', '4f514b', '5b594e']}
 MATS = {}
 atlas = bpy.data.images.load(str(ROOT/'assets/textures/environment/forest_village/houses/painterly_house_atlas_v3.png'), check_existing=True)
@@ -584,133 +583,6 @@ def build_smith(m):
     m.approach=(-.95,-2.75,.5)
 
 
-def build_carpenter(m):
-    hs=standard_holes(1.9,2.8,door_x=.18)
-    hs['front']=[(.18,.85,.76,1.38,'door')]
-    room(m,(-1.95,.2),1.9,2.8,1.85,'Wood',holes=hs,boards=True)
-    # Rear enclosed store wall completes the open working bays.
-    wall(m,(.8,1.6,0),(-1,0,0),(0,1,0),3.65,1.85,[(0,1.15,.65,.55,'window')],'Wood',boards=True,side='back')
-    m.box((.8,.1,.09),(3.7,2.9,.18),'Wood')
-    m.collider((.8,.1,.09),(3.7,2.9,.18))
-    posts(m,[-.96,.27,1.5,2.73],-1.55,2.08)
-    # Saltbox long front slope and shorter steep rear slope.
-    m.roof_panel((-3.2,-1.92,2.03),(3.05,-1.92,2.03),(-3.2,.85,3.16),(3.05,.85,3.16),'WoodLight','a47e50',course=.40,tile=.62)
-    m.roof_panel((-3.2,1.95,2.11),(3.05,1.95,2.11),(-3.2,.85,3.16),(3.05,.85,3.16),'WoodLight','a47e50',course=.4,tile=.62)
-    for xx in (-3.13,2.98):
-        m.beam((xx,-1.92,2.01),(xx,.85,3.16),.13,.14,'Wood')
-        m.beam((xx,1.95,2.09),(xx,.85,3.16),.13,.14,'Wood')
-        m.poly([(xx,-1.3,2.0),(xx,1.6,2.0),(xx,.85,3.13)],'Wood')
-    m.beam((-3.2,.85,3.17),(3.05,.85,3.17),.15,.16,'Wood')
-    facade_box(m,(0,1.6,0),(-1,0,0),(0,1,0),-.0,-.03,2.177,(5.65,.15,.334),'Wood')
-    facade_box(m,(-1.95,-1.2,0),(1,0,0),(0,-1,0),0,-.03,2.12,(1.9,.15,.22),'Wood')
-    for xx in (-2.9,-1.0):
-        m.poly([(xx,-1.2,2.01),(xx,.85,2.01),(xx,.85,3.06),(xx,-1.2,2.226)],'Wood')
-        m.poly([(xx,.85,2.01),(xx,1.6,2.01),(xx,1.6,2.344),(xx,.85,3.06)],'Wood')
-    for j in range(5):
-        m.box((1.97,1.18,.18+j*.12),(1.1,.55,.09),'WoodLight')
-    logs(m,-.48,.60,6,1.35)
-    m.box((.85,-.45,.70),(1.4,.55,.10),'WoodLight')
-    for dx in (-.5,.5):
-        for yy in (-.61,-.29): m.beam((.85+dx,yy,.17),(.85+dx,yy,.67),.08,.09,'Wood')
-    m.collider((.85,-.45,.45),(1.4,.55,.9))
-    chimney(m,-2.35,1.0,2.95,.55,.34)
-    steps(m,-1.77,-2.15,.98,.16,2)
-    m.door=(-1.77,-1.2,.16)
-    m.approach=(-1.77,-2.7,.5)
-
-
-def build_herbalist(m):
-    radius=1.7
-    points=[Vector((math.cos(math.radians(-120+j*60))*radius,math.sin(math.radians(-120+j*60))*radius,0)) for j in range(6)]
-    for j in range(6):
-        a,b=points[j],points[(j+1)%6]
-        tangent=(b-a).normalized()
-        normal=tangent.cross(Vector((0,0,1)))
-        origin=(a+b)/2
-        side='front' if normal.y<-.5 else ('back' if normal.y>.5 else ('right' if normal.x>0 else 'left'))
-        hs=[(0,.85,.76,1.38,'door')] if j==0 else [(0,1.1,.55,.64,'window')]
-        wall(m,origin,tangent,normal,(b-a).length,1.8,hs,'Plaster','e4ddbc',side=side,timber=False)
-    # Hexagonal solid collision (no generic box that would block the side route).
-    m.collisions.append({'shape':'convex','points':[[p.x,z,-p.y] for z in (.02,1.96) for p in points]})
-    eaves=[Vector((p.x*1.24,p.y*1.24,2.04)) for p in points]
-    for j in range(6):
-        apex=(0,0,3.88)
-        m.roof_panel(eaves[j],eaves[(j+1)%6],apex,apex,'Roof','6c8050',course=.38,tile=.55)
-        m.beam(eaves[j],eaves[(j+1)%6],.10,.12,'Wood')
-    chimney(m,0,.0,3.77,.35,.25)
-    # Low household preparation lean-to, closed at the rear and outer side.
-    room(m,(2.1,.35),1.4,2.1,1.35,'Plaster','dcd4b3',holes={'front':[(0,.86,.72,.95,'window')],'right':[(0,.85,.55,.60,'window')],'back':[(0,.85,.6,.5,'window')]},timber=True)
-    mono_roof(m,(2.1,.35),1.9,2.6,1.64,1.95,'Roof','778650')
-    close_mono(m,(2.1,.35),1.4,2.1,1.51,(2.1,.35),2.6,1.64,1.95,'Plaster','dcd4b3')
-    planter(m,2.1,-1.04,.28,.9)
-    for j in range(3):
-        m.beam((1.65+j*.30,-.77,1.15),(1.65+j*.30,-.77,1.53),.025,.03,'Wood')
-        m.box((1.65+j*.30,-.77,1.23),(.11,.12,.19),'Plant')
-    steps(m,0,-2.22,.98,.16,2)
-    m.door=(0,-1.472,.16)
-    m.approach=(0,-2.8,.5)
-
-
-def build_forester(m):
-    width,depth,eave,rise=3.9,3.6,.28,3.48
-    # Entire triangular front and rear built from structural logs; doorway is cut out.
-    for side,yy in [('front',-depth/2),('back',depth/2)]:
-        # A continuous infill behind the logs seals the taper at both roof edges.
-        # Cut the doorway and windows through this infill as well as the log courses.
-        holes=[(-.39,.39,.23,1.61),(-.175,.175,2.07,2.41)] if side=='front' else [(-.36,.36,.795,1.445),(-.175,.175,2.07,2.41)]
-        cuts=sorted(set([.16,eave+rise]+[v for h in holes for v in h[2:]]))
-        backing_y=yy+(.045 if side=='front' else -.045)
-        half_at=lambda z:(width+.32)/2*max(0,1-(z-eave)/rise)
-        for low,high in zip(cuts,cuts[1:]):
-            mid=(low+high)/2
-            active=next((h for h in holes if h[2]<mid<h[3]),None)
-            if active:
-                spans=[(-half_at(low),active[0],-half_at(high),active[0]),(active[1],half_at(low),active[1],half_at(high))]
-            else:
-                spans=[(-half_at(low),half_at(low),-half_at(high),half_at(high))]
-            for lo0,lo1,hi0,hi1 in spans:
-                poly=[(lo0,backing_y,low),(lo1,backing_y,low),(hi1,backing_y,high),(hi0,backing_y,high)]
-                m.poly(poly if side=='front' else list(reversed(poly)),'Wood','785937')
-        for j in range(20):
-            z=.22+j*.19
-            half=width/2*max(.0,1-(z-eave)/rise)-.10
-            if half<.08: continue
-            ranges=[(-half,half)]
-            if side=='front' and z<1.66:
-                ranges=[(-half,-.43),(.43,half)]
-            if side=='back' and .8<z<1.45:
-                ranges=[(-half,-.40),(.40,half)]
-            if 2.03<z<2.45:
-                ranges=[(-half,-.23),(.23,half)]
-            for a,b in ranges:
-                if b-a>.08: m.tube((a,yy,z),(b,yy,z),.105,'Wood','98734a',sides=7)
-        normal=(0,-1,0) if side=='front' else (0,1,0)
-        tangent=(1,0,0) if side=='front' else (-1,0,0)
-        if side=='front': opening(m,(0,yy,0),tangent,normal,0,.92,.78,1.38,door=True,side=side)
-        else: opening(m,(0,yy,0),tangent,normal,0,1.12,.72,.65,side=side)
-        opening(m,(0,yy,0),tangent,normal,0,2.24,.35,.34,shutters=False,side=side)
-    gable_roof(m,(0,0),width+.32,depth+.7,eave,rise,'Roof','786044',cap=False)
-    m.box((0,0,.10),(3.75,3.6,.20),'Stone')
-    # A triangular prism follows the low roof edge instead of a full-width tall box.
-    m.collisions.append({'shape':'convex','points':[[x,z,-y] for y in (-1.8,1.8) for x,z in [(-2.05,.05),(2.05,.05),(0,3.8)]]})
-    # Both long roof elevations have complete eaves, log-end details and a low store hatch.
-    for sign,side in [(-1,'left'),(1,'right')]:
-        m.box((sign*1.58,.55,.40),(.10,.62,.38),'Wood')
-        m.features[side].append('eave_storage_hatch')
-        for yy in (-1.5,1.5): m.beam((sign*1.93,yy,.22),(sign*1.73,yy,.61),.1,.11,'WoodLight')
-        pane=[]
-        for xx,yy in [(.86,-.36),(1.30,-.36),(1.30,.32),(.86,.32)]:
-            zz=eave+rise*(1-xx/((width+.32)/2))+.065
-            pane.append((sign*xx,yy,zz))
-        m.poly(pane,'Glass')
-        for j in range(4): m.beam(pane[j],pane[(j+1)%4],.065,.07,'WoodLight')
-        m.features[side].append('framed_roof_window')
-    steps(m,0,-2.6,1.15,.23,2)
-    chimney(m,.65,.72,3.05,.90,.34)
-    m.door=(0,-1.8,.23)
-    m.approach=(0,-3.0,.5)
-
-
 def build_gatherer(m):
     hs=standard_holes(3.6,2.7,door_x=-.7,base=.75)
     hs['front']=[(-.7,1.44,.75,1.38,'door'),(.65,1.8,.62,.64,'window')]
@@ -813,50 +685,11 @@ def build_farmer_west(m):
     m.approach=(1.1,-2.65,.5)
 
 
-def turf_roof(m,center,width,depth,eave,rise):
-    x,y=center
-    gable_roof(m,center,width,depth,eave,rise,'Turf')
-    # Exposed earth layer and log rafters under irregular green roof blocks.
-    for sign in (-1,1):
-        for j in range(7):
-            yy=y-depth/2+(j+.5)*depth/7
-            m.tube((x+sign*(width/2-.32),yy,eave-.15),(x+sign*(width/2+.08),yy,eave-.15),.075,'WoodLight',sides=7)
-        m.box((x+sign*width/2,y,eave-.07),(.14,depth,.14),'Wood','756543')
-    for j in range(28):
-        xx=x+RNG.uniform(-width*.45,width*.45)
-        yy=y+RNG.uniform(-depth*.46,depth*.46)
-        zz=eave+rise*(1-abs(xx-x)/(width/2))+.035
-        m.box((xx,yy,zz),(RNG.uniform(.14,.3),RNG.uniform(.18,.34),.05),'Turf')
-    for j in range(20):
-        xx=x+RNG.uniform(-width*.44,width*.44)
-        yy=y+RNG.uniform(-depth*.44,depth*.44)
-        zz=eave+rise*(1-abs(xx-x)/(width/2))+.07
-        for dx,dy in [(.07,0),(-.045,.06),(-.04,-.055)]:
-            m.poly([(xx-.025,yy,zz),(xx+.025,yy,zz),(xx+dx,yy+dy,zz+RNG.uniform(.07,.15))],'Turf')
-
-
-def build_smallholder(m):
-    hs=standard_holes(3.1,3.1,door_x=-.45)
-    hs['front']=[(-.45,.85,.78,1.38,'door'),(.75,1.15,.55,.6,'window')]
-    room(m,(-.65,.4),3.1,3.1,1.8,'Stone',holes=hs,timber=False)
-    stone_patches(m,(-.65,.4),3.1,3.1,1.8,hs)
-    turf_roof(m,(-.65,.4),3.75,3.75,2.07,.47)
-    hs2={'front':[(0,1.02,.58,.6,'window')],'back':[(0,.8,.74,1.28,'door')],'right':[(0,1.0,.55,.58,'window')], 'left':[]}
-    room(m,(1.72,.80),1.65,2.3,1.4,'Wood','726b4c',holes=hs2,boards=True)
-    turf_roof(m,(1.72,.80),2.15,2.85,1.70,.33)
-    chimney(m,-1.5,.85,2.45,.8,.47)
-    logs(m,-2.1,-1.55,3,.5)
-    steps(m,-1.1,-1.95,1.0,.16,2)
-    # Pen and bees remain level production props, not part of the building collision footprint.
-    m.door=(-1.1,-1.15,.16)
-    m.approach=(-1.1,-2.45,.5)
-
-
-BUILDERS={'01_chief':build_chief,'02_host':build_host,'03_smith':build_smith,'04_carpenter':build_carpenter,'05_herbalist':build_herbalist,'06_forester':build_forester,'07_gatherer':build_gatherer,'08_farmer_east':build_farmer_east,'09_farmer_west':build_farmer_west,'10_smallholder':build_smallholder}
+BUILDERS={'01_chief':build_chief,'02_host':build_host,'03_smith':build_smith,'07_gatherer':build_gatherer,'08_farmer_east':build_farmer_east,'09_farmer_west':build_farmer_west}
 
 
 def build(name):
-    RNG.seed(20261026+list(BUILDERS).index(name)*733)
+    RNG.seed(20261026+(int(name[:2])-1)*733)
     m=Mesh(name)
     BUILDERS[name](m)
     detail_props(m)
@@ -889,11 +722,18 @@ def _export_all():
         if 'export_all_vertex_colors' in props: kwargs['export_all_vertex_colors']=False
         bpy.ops.export_scene.gltf(**kwargs)
         obj.select_set(False)
-    concepts=json.loads((ROOT/'assets/resources/art/forest_village/houses_v2_generation.json').read_text(encoding='utf-8'))
-    for spec,concept in zip([SPECS[k] for k in BUILDERS],concepts['households']):
-        spec['household']=concept['scene_node']
-        spec['concept']=concept['file']
-        spec['design']=concept['design']
+    # Match concepts by filename so gaps in the original household IDs are safe.
+    manifest=ROOT/'assets/resources/art/forest_village/houses_v2_generation.json'
+    concepts={}
+    if manifest.exists():
+        data=json.loads(manifest.read_text(encoding='utf-8'))
+        concepts={Path(c['file']).stem:c for c in data['households']}
+    for name in BUILDERS:
+        spec=SPECS[name]
+        concept=concepts.get(name,{})
+        spec['household']=concept.get('scene_node',''.join(part.title() for part in name.split('_')[1:]))
+        spec['concept']=concept.get('file','assets/textures/concepts/forest_village/houses_v2/'+name+'.png')
+        spec['design']=concept.get('design','')
     META.write_text(json.dumps({'budget_triangles':TRIANGLE_BUDGET,'detail_revision':3,'coordinate_system':'Blender Z-up, -Y front; GLB exports Godot +Y-up, +Z front','assets':[SPECS[k] for k in BUILDERS]},ensure_ascii=False,indent=2),encoding='utf-8')
     print('EXPORTED',len(ASSETS),'individual GLBs',sum(s['triangles'] for s in SPECS.values()),'total triangles')
 

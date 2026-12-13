@@ -45,6 +45,8 @@ namespace GameLogic
                 Speed,
                 FromEnd,
                 RestartIfPlaying);
+            if (RestartIfPlaying && timeline?.Phase is FlowTimelinePhase.Start or FlowTimelinePhase.Update)
+                animationComponent.SyncAnimationTime(requestKey, timeline.ClipTime);
         }
 
 #if TOOLS

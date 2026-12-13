@@ -118,6 +118,9 @@ namespace GameLogic
             AnimationInstance?.ClearAnimationRequest(key);
         }
 
+        public void SyncAnimationTime(string requestKey, float clipSeconds) =>
+            AnimationInstance?.SyncAnimationTime(requestKey, clipSeconds);
+
         public void SetAnimationAlias(string animation, string replacement, bool refreshPlayback = true) =>
             AnimationInstance?.SetAnimationAlias(animation, replacement, refreshPlayback);
 

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>琥珀狐 · 三视图对照</title>
+<style>
+:root { --ink:#3f2827; --rust:#a84c25; --paper:#fdf6ed; --rule:#e4d4bf; --muted:#806659; --hot:#ffbc5e; }
+*{box-sizing:border-box}
+body{background:#f5ecde;color:var(--ink);font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif;margin:0}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;padding:0;background:none}
+button:focus-visible,a:focus-visible,.stage:focus-within{outline:3px solid var(--rust);outline-offset:3px}
+button:hover,a:hover{color:var(--rust)}
+main{margin:0 auto;max-width:1710px;padding:0 clamp(18px,3.5vw,68px) 18px}
+header,nav,.sides,.actions,.thumb{display:flex;align-items:center}
+header{min-height:86px;gap:16px;border-bottom:1px solid var(--rule)}
+.mark{height:44px;width:44px;flex:none}
+h1{font:700 clamp(24px,2.7vw,35px)/1.3 "Songti SC",SimSun,serif;margin:0;letter-spacing:.08em}
+small,.eyebrow{font:600 11px/1.5 Consolas,monospace;letter-spacing:.15em;color:var(--rust)}
+header small{flex:1}
+header a{text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+nav{gap:clamp(14px,2.1vw,40px);flex-wrap:wrap;padding:21px 0 16px}
+nav button{padding:0 1px 5px;border-bottom:2px solid transparent;color:var(--muted);font-weight:600;font-size:14px}
+nav button[aria-pressed=true]{color:var(--rust);border-color:var(--rust)}
+section{display:grid;grid-template-columns:minmax(0,1fr) clamp(225px,20vw,287px);gap:clamp(22px,3vw,54px);align-items:start}
+.board{width:100%;max-width:calc((100svh - 248px) * var(--ratio));min-width:min(100%,410px);justify-self:center}
+.stage{position:relative;overflow:hidden;background:var(--paper);aspect-ratio:var(--ratio);border:1px solid #e5d4c2;border-radius:12px;isolation:isolate;box-shadow:0 9px 24px #6c32160a;user-select:none}
+.layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.layer img{position:absolute;width:var(--wide);height:auto;top:var(--top);left:var(--left);display:block;max-width:none}
+#source{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#handle{position:absolute;left:var(--split);inset-block:0;width:1px;background:#85432d9c;box-shadow:1px 0 #fff6;pointer-events:none}
+#handle:after{content:"‹  ›";position:absolute;top:88%;left:0;transform:translate(-50%,-50%);font:700 20px/34px Georgia,serif;text-align:center;color:var(--ink);white-space:pre;width:38px;height:38px;border-radius:50%;border:2px solid var(--paper);background:var(--hot);box-shadow:0 3px 10px #7943202e}
+#slider{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.sides{justify-content:space-between;margin:0 1px 9px;color:var(--muted);font-size:13px}
+.sides b{color:var(--rust)}
+.actions{justify-content:center;gap:6px;margin-top:13px}
+.actions button{font-size:13px;border:1px solid var(--rule);border-radius:18px;padding:5px 17px}
+.actions [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+aside{padding-top:2px}
+h2{font-size:18px;font-weight:600;line-height:1.4;margin:4px 0 13px}
+.choices{display:grid;gap:7px}
+.choices button{position:relative;border:1px solid var(--rule);border-radius:9px;padding:11px 15px;text-align:left;font-size:14px;font-weight:600}
+.choices button:before{content:"";display:inline-block;vertical-align:middle;width:9px;height:9px;margin:0 12px 2px 0;border:1px solid #b8967c;border-radius:50%}
+.choices [aria-pressed=true]{background:var(--paper);border-color:#c4612e;color:var(--rust)}
+.choices [aria-pressed=true]:before{border-color:var(--rust);background:var(--rust);box-shadow:inset 0 0 0 2px var(--paper)}
+p{font-size:13px;color:var(--muted);line-height:1.85;margin:15px 0 18px}
+.links{border-top:1px solid var(--rule);padding-top:15px;display:grid;gap:10px;font-size:13px}
+.links a{text-decoration:none}
+.thumb{font-size:14px;font-weight:600;gap:13px}
+.thumb img{width:72px;aspect-ratio:1;object-fit:cover;border-radius:9px;background:var(--paper)}
+#error{position:absolute;left:5%;right:5%;top:30%;text-align:center;padding:12px;background:var(--paper)}
+@media(max-width:870px){
+ header{min-height:68px;gap:10px} header small{font-size:10px} header a{margin-left:auto;font-size:12px}
+ .mark{width:34px;height:34px} h1{font-size:22px} nav{gap:12px 19px;padding:14px 0 8px}nav button{font-size:13px}
+ section{grid-template-columns:1fr;gap:21px}.board{max-width:min(100%,calc((100svh - 222px) * var(--ratio)))}
+ .choices{grid-template-columns:repeat(2,minmax(0,1fr))}.choices button{padding:10px;font-size:13px}
+ .choices button:before{margin-right:7px}aside{padding-top:15px;border-top:1px solid var(--rule)}
+ .actions button{padding:6px 14px} .links{grid-template-columns:1fr 1fr} .thumb{grid-column:1/-1}
+ .eyebrow{display:none} h2{font-size:16px;margin-top:0} .sides{font-size:12px}
+}
+@media(max-width:520px){header small{display:none} .actions button{padding:5px 11px} .choices button{font-size:12px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 48 48" class="mark" aria-hidden="true"><path fill="#673629" d="M4 3 20 14h8L44 3l-3 21 4 6-21 15L3 30l4-6Z"/><path fill="#ffbc5e" d="m7 10 12 9 5-2 5 2 12-9-2 14 4 5-19 14L5 29l4-5Z"/><path fill="#fdf6ed" d="m6 28 12 2 6 8 6-8 12-2-18 15Z"/><path fill="#673629" d="m13 24 7 3-1 2-6-3zm22 0-7 3 1 2 6-3zM20 37h8l-4 4z"/></svg>
+<h1>琥珀狐</h1><small>AMBER FOX &nbsp; / &nbsp; 02</small>
+<a href="AmberFox-v2.blend" download>Blender 工程 ↓</a>
+</header>
+<nav aria-label="对照范围" id="crops">
+<button data-crop="full">三视图</button><button data-crop="face" aria-pressed="true">正脸</button><button data-crop="eyes">眼睛</button><button data-crop="side">侧脸</button><button data-crop="back">后脑</button><button data-crop="cloth">服装</button><button data-crop="tail">尾巴</button>
+</nav>
+<section>
+<div class="board" id="board" style="--ratio:1.36;--split:50%;--wide:420%;--top:0%;--left:-42%">
+<div class="sides"><span>左　<b>设定原稿</b></span><span><b id="modeTitle">新版 · 设定姿势</b>　右</span></div>
+<div class="stage" id="stage">
+<div class="layer"><img id="render" src="AmberFox-turnaround.png" alt="Blender 三视图渲染"></div>
+<div class="layer" id="source"><img id="ref" src="../AmberFox-concept.png" alt="原始三视图"></div>
+<div id="handle"></div>
+<input id="slider" type="range" min="0" max="100" step="0.2" value="50" aria-label="原稿占画面的比例">
+<div id="error" hidden>图片未能加载，请保留工程目录中的预览图和原稿。</div>
+</div>
+<div class="actions" id="jumps">
+<button data-value="100">只看原稿</button><button data-value="50" aria-pressed="true">左右对照</button><button data-value="0">只看渲染</button>
+</div>
+</div>
+<aside>
+<div class="eyebrow">BLENDER &nbsp; / &nbsp; EEVEE</div>
+<h2>选择右侧画面</h2>
+<div class="choices" id="choices">
+<button data-mode="turnaround" aria-pressed="true">新版 · 设定姿势</button>
+<button data-mode="fixed">新版 · 固定站姿</button>
+<button data-mode="pixel">新版 · 像素预览</button>
+<button data-mode="before">上一版 · 同尺寸</button>
+</div>
+<p id="info" aria-live="polite"></p>
+<p>左右拖动画面查看差异。选中分隔线后也可以用方向键微调，用 Home 和 End 切换整张图。</p>
+<div class="links">
+<a class="thumb" href="AmberFox-portrait.png"><img src="AmberFox-portrait.png" alt="">斜侧特写 ↗</a>
+<a href="AmberFox-face-match.png">正脸并排对照 ↗</a>
+<a id="download" href="AmberFox-turnaround.png">打开当前渲染 ↗</a>
+<a href="../AmberFox-concept.png">打开设定原稿 ↗</a>
+</div>
+</aside>
+</section>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+const regions={
+ full:[0,0,1536,1024],face:[149,0,368,268],eyes:[254,123,158,109],
+ side:[581,0,352,265],back:[1024,0,360,265],cloth:[110,217,440,396],tail:[986,367,428,473]
+}
+const captions={
+ turnaround:'同一套角色网格。按照设定图调整了侧面腰包的挂点，以及背面的腰包、系带、尾姿和双脚间距。',
+ fixed:'主场景中的角色保持同一站姿，依次旋转 0°、90° 和 180°。腰包和尾巴随身体转动，可以检查模型在各个方向的实际样子。',
+ pixel:'设定姿势经过 Blender 的像素化合成节点，每格为 2 × 2 像素。脸和发色来自角色本身的网格与材质。',
+ before:'上一版模型按原稿的画幅和比例重新渲染。可切换至新版，比较眼尾、刘海、披肩、袖口和狐尾。'
+}
+function press(id,active){
+ byId(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===active)))
+}
+function frame(key){
+ const [x,y,w,h]=regions[key],s=byId('board').style
+ s.setProperty('--ratio',w/h)
+ s.setProperty('--wide',153600/w+'%')
+ s.setProperty('--left',-100*x/w+'%')
+ s.setProperty('--top',-100*y/h+'%')
+ press('crops',document.querySelector('[data-crop="'+key+'"]'))
+}
+function split(value){
+ const p=Number(value)
+ const slider=byId('slider')
+ slider.value=p
+ slider.setAttribute('aria-valuetext','左侧原稿占 '+p+'%')
+ byId('board').style.setProperty('--split',p+'%')
+ byId('handle').hidden=p===100||p===0
+ press('jumps',document.querySelector('[data-value="'+p+'"]'))
+}
+function switchMode(key){
+ const button=document.querySelector('[data-mode="'+key+'"]')
+ const url='AmberFox-'+key+'.png'
+ byId('render').src=url
+ byId('render').style.imageRendering=key==='pixel'?'pixelated':'auto'
+ byId('info').textContent=captions[key]
+ byId('modeTitle').textContent=button.textContent
+ byId('download').href=url
+ press('choices',button)
+ if(Number(byId('slider').value)===100)split(50)
+}
+byId('slider').addEventListener('input',e=>split(e.target.value))
+for(const [name,action] of [['crop',frame],['mode',switchMode],['value',split]]){
+ document.querySelectorAll('[data-'+name+']').forEach(b=>b.addEventListener('click',()=>action(b.dataset[name])))
+}
+function check(){
+ byId('error').hidden=![byId('ref'),byId('render')].some(im=>im.complete&&!im.naturalWidth)
+}
+for(const im of document.querySelectorAll('.layer img')){im.onload=check;im.onerror=check}
+frame('face')
+switchMode('turnaround')
+split(50)
+check()
+</script>
+</body>
+</html>

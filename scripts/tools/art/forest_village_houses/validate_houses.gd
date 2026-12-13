@@ -88,7 +88,7 @@ func run() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	setup()
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/resources/art/forest_village/houses_models_v2.json"))
-	var overview := Image.create_empty(2000,600,false,Image.FORMAT_RGBA8)
+	var overview := Image.create_empty(1200,600,false,Image.FORMAT_RGBA8)
 	for index: int in manifest.assets.size():
 		var asset: Dictionary = manifest.assets[index]
 		var house: Node3D = load(HOUSE_ROOT+asset.name+".tscn").instantiate()
@@ -138,7 +138,7 @@ func run() -> void:
 		var original := Image.load_from_file(OUT+asset.name+"_three_quarter.png")
 		original.convert(Image.FORMAT_RGBA8)
 		original.resize(400,300,Image.INTERPOLATE_LANCZOS)
-		overview.blit_rect(original,Rect2i(0,0,400,300),Vector2i((index%5)*400,(index/5)*300))
+		overview.blit_rect(original,Rect2i(0,0,400,300),Vector2i((index%3)*400,(index/3)*300))
 		var entrance_passed := await probe_entrance(house,asset)
 		results.append({"asset":asset.name,"triangles":triangles,"four_views":true,"entrance_walk":entrance_passed,"normal_and_roughness_maps":true})
 		house.queue_free()
@@ -149,7 +149,7 @@ func run() -> void:
 	await check_level()
 	var output := FileAccess.open(OUT+"houses_runtime_validation.json",FileAccess.WRITE)
 	output.store_string(JSON.stringify({"assets":results,"all_passed":failures == 0,"failures":failures},"\t"))
-	print("FOREST_HOUSES_VALIDATED: ten meshes, forty elevations, native rendering and material weather states; failures=",failures)
+	print("FOREST_HOUSES_VALIDATED: six meshes, 24 elevations, native rendering and material weather states; failures=",failures)
 	quit(0 if failures == 0 else 1)
 
 func ancestor_in_group(node: Node, group: String) -> Node:
@@ -207,7 +207,7 @@ func check_level() -> void:
 	var overlaps: Array = []
 	var space := scene.get_world_3d().direct_space_state
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/resources/art/forest_village/houses_models_v2.json"))
-	check(village.get_node("Households").get_child_count() == manifest.assets.size(),"Ten persisted household replacements")
+	check(village.get_node("Households").get_child_count() == manifest.assets.size(),"Six persisted household replacements")
 	for asset: Dictionary in manifest.assets:
 		var building: Node3D = village.get_node("Households/"+asset.household+"/Building")
 		check(building.scene_file_path == HOUSE_ROOT+asset.name+".tscn",asset.household+" uses its corresponding model")
@@ -246,7 +246,7 @@ func check_level() -> void:
 	var original_size := game_camera.size
 	root.size = Vector2i(1440,1080)
 	root.content_scale_size = Vector2i(1440,1080)
-	for household: String in ["Chief","Carpenter","FarmerWest"]:
+	for household: String in ["Chief","Smith","FarmerWest"]:
 		var home: Node3D = village.get_node("Households/"+household)
 		var center := home.global_position+Vector3(0,1.35,0)
 		game_camera.size = 6.2

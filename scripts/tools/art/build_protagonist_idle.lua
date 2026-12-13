@@ -3,6 +3,13 @@
 local here=debug.getinfo(1,'S').source:gsub('^@',''):gsub('\\','/')
 local root=app.params['project'] or assert(here:match('^(.*)/scripts/tools/art/[^/]+$'))
 local tex=root..'/assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/'
+local current=assert(io.open(root..'/assets/resources/sprites/amber_fox_style_v2/greatsword_stance_idle/manifest.json','r'))
+local builder=json.decode(current:read('*a')).builder;current:close()
+if builder=='scripts/tools/art/build_sword_forms.py' then
+ dofile(root..'/scripts/tools/art/sword_forms_aseprite.lua')(root,'idle');return
+end
+local Portrait=dofile(root..'/scripts/tools/art/guard_portrait.lua')
+local portrait=Portrait.new(tex)
 local meta=root..'/assets/resources/sprites/amber_fox_style_v2/greatsword_stance_idle/'
 local doc=root..'/docs/characters/media/protagonist/'
 local file=assert(io.open(meta..'motion.json','r'));local cfg=json.decode(file:read('*a'));file:close()
@@ -65,6 +72,7 @@ for column,pose in ipairs({'high','mid','low'})do
   local rise=round(cfg.upper_extra_lift_px*.5*(1-math.cos(2*math.pi*(n-1)/N)))
   local wave=cfg.poses[pose].extra_tail_amplitude_px*math.cos(2*math.pi*((n-1)-(N/2+cfg.tail_lag_frames))/N)
   local body,tail=full(bodyLayer,n),full(tailLayer,n)
+  body=Portrait.apply(portrait,body,pose,n-1,cfg.poses[pose].portrait_keys)
   local original=Image(W,H,ColorMode.RGB);original:drawImage(tail);original:drawImage(body)
   original:saveAs(baseline..string.format('idle_%03d.png',n-1))
   local a,b=Image(W,H,ColorMode.RGB),Image(W,H,ColorMode.RGB)

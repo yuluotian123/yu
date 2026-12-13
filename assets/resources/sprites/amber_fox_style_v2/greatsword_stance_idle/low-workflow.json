@@ -1,7 +1,7 @@
 {
   "92": {
     "inputs": {
-      "filename_prefix": "video/greatsword_stance_idle_low",
+      "filename_prefix": "yu-idle-v36/low-alternate",
       "format": "mov",
       "video": [
         "105:91",
@@ -16,192 +16,11 @@
   },
   "114": {
     "inputs": {
-      "image": "low-input.png"
+      "image": "yu-v36-low.png"
     },
     "class_type": "LoadImage",
     "_meta": {
       "title": "Load Image"
-    }
-  },
-  "115": {
-    "inputs": {
-      "aspect_ratio": "1:1 (Square)",
-      "megapixels": 0.25,
-      "multiple": 32
-    },
-    "class_type": "ResolutionSelector",
-    "_meta": {
-      "title": "Resolution Selector"
-    }
-  },
-  "300": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "low-half.png"
-    },
-    "_meta": {
-      "title": "当前角色 half 参考"
-    }
-  },
-  "301": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "image": [
-        "300",
-        0
-      ],
-      "frame_idx": 18,
-      "positive": [
-        "105:104",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "vae": [
-        "105:11",
-        0
-      ]
-    },
-    "_meta": {
-      "title": "第 18 帧姿势约束"
-    }
-  },
-  "302": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "low-peak.png"
-    },
-    "_meta": {
-      "title": "当前角色 peak 参考"
-    }
-  },
-  "303": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "image": [
-        "302",
-        0
-      ],
-      "frame_idx": 36,
-      "positive": [
-        "301",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "vae": [
-        "105:11",
-        0
-      ]
-    },
-    "_meta": {
-      "title": "第 36 帧姿势约束"
-    }
-  },
-  "304": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "low-blink.png"
-    },
-    "_meta": {
-      "title": "当前角色 blink 参考"
-    }
-  },
-  "305": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "image": [
-        "304",
-        0
-      ],
-      "frame_idx": 42,
-      "positive": [
-        "303",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "vae": [
-        "105:11",
-        0
-      ]
-    },
-    "_meta": {
-      "title": "第 42 帧姿势约束"
-    }
-  },
-  "306": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "low-reopen.png"
-    },
-    "_meta": {
-      "title": "当前角色 reopen 参考"
-    }
-  },
-  "307": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "image": [
-        "306",
-        0
-      ],
-      "frame_idx": 46,
-      "positive": [
-        "305",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "vae": [
-        "105:11",
-        0
-      ]
-    },
-    "_meta": {
-      "title": "第 46 帧姿势约束"
-    }
-  },
-  "308": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "low-half.png"
-    },
-    "_meta": {
-      "title": "当前角色 half 参考"
-    }
-  },
-  "309": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "image": [
-        "308",
-        0
-      ],
-      "frame_idx": 54,
-      "positive": [
-        "307",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "vae": [
-        "105:11",
-        0
-      ]
-    },
-    "_meta": {
-      "title": "第 54 帧姿势约束"
     }
   },
   "105:11": {
@@ -291,7 +110,7 @@
         0
       ],
       "conditioning": [
-        "312",
+        "105:104",
         0
       ]
     },
@@ -323,7 +142,7 @@
   },
   "105:15": {
     "inputs": {
-      "noise_seed": 2026110813
+      "noise_seed": 202611293613
     },
     "class_type": "RandomNoise",
     "_meta": {
@@ -349,7 +168,7 @@
   },
   "105:104": {
     "inputs": {
-      "prompt": "A seamless 3-second pixel-art battle idle loop of EXACTLY the fox-eared girl and greatsword in the supplied image. Remain in this precise stance with the same facing direction and the same hand positions. One gentle, clearly visible inhale and exhale: shoulders, cape, torso and arms rise together by about one to two native 256px pixels and smoothly settle. Preserve chest shape and clothing volume; no local breast expansion or bouncing. Keep feet planted in their exact original positions. The sword is heavy and rigid: allow only the tiny whole-weapon motion following its gripping hand, with constant length, width, shape and straight central axis. Never change the grip or the pose. Keep the small closed-mouth smile. Make one short natural blink at the closed-eye guide around frame 42, immediately reopen at frame 46; eyes are open at all other times. Subtle delayed follow-through in short ponytail ends, short cape edge and the single hanging tail, at most two native pixels. Return smoothly to the exact first pose, matching movement at the seam. No step, lunge, attack, stance switch, rotation, large sway or dramatic pose.\nThe reference is a native 256x256 game sprite enlarged exactly 2x. Preserve its identity and original block-pixel aesthetic: large connected color clusters, hard pixel edges, no fine strands, new highlights, smooth gradients, heavy outlines, blur, texture crawling or noisy shading. Preserve original eyes, mouth, golden bob and one side ponytail, connected low hair crown and brown-tipped fox ears, short yellow cape, cream tunic, brown straps, pouch, brown legwear and gold-trimmed boots. Only ONE golden tail with the original cream tip, kept hanging down in its reference silhouette; never make a round raised tail, second tail or a long cape. Keep the exact gray-blue greatsword with pale edges and central ridge, straight gold guard, normal brown grip and small gold pommel. Avoid frame-to-frame contour flicker, isolated edge pixels, holes, green spill, breathing edges and changing pixel detail. Stable locked camera, framing, light, scale and canvas position. Entire character, ears, feet, tail and weapon remain inside the image. Pure uniform green RGB(0,255,0) background, no shadow or ground. Silent.\nLOW GUARD: the two hands stay crossed at the screen-left shoulder, front hand near the guard and rear hand near the pommel. The broad blade crosses the front toward screen-right at its original shallow downward angle. Keep the exact front/back stagger of the feet and the one downward tail on the left.\nEYES: keep both eyes clearly OPEN throughout frames 0 through 38 and 46 through 72. The ONLY blink is the single very brief closing at frame 42; do not blink early or hold the eyes shut. Follow the extra OPEN-eye guide images at frames 12,24,60. No expression change, no squinting smile.",
+      "prompt": "Her two big, bright, open amber eyes look intently to the right the entire shot. She watches something with a steady, cheerful gaze; engaged and awake from beginning to end. A tiny upper-eyelid dip on exactly one frame near the end is enough; otherwise both pupils stay fully visible. One very small slow breath, hardly two native pixels; keep the chin level and still. Both soles stay firmly planted. Only the ear tips, short cape and tail tip gently lag that small breath. Animate this exact full-body pixel-art fox swordswoman in a seamless three-second side-scrolling game idle. Locked orthographic camera, fixed framing, entirely flat pure lime-green chroma background. Use the identical provided first and last pose. She is sweet, quietly alert and ready. Her chest and elbows rise a little with one slow inhale and settle on exhale. Her ponytail and short cape follow a fraction late; the single broad cream-tipped tail makes one small gentle swaying arc and settles. Use the exact same cheerful three-quarter face, eye size, tiny mouth, amber bangs, fox ears, silhouette, proportions and colors for the whole clip. Preserve the deliberately large, hard-edged coherent pixel clusters, two flat tones per material and consistent logical pixel spacing. No new hairs, fabric detail, highlights, texture, rimlight or blur. Both normal human brown boots stay planted in the same places: separate low heel, arch and rounded toe visible. Maintain the black-free warm silhouette, both hands around one rigid straight two-handed steel sword, and a constant blade length, shape and grip. No step, turn, attack, effects or camera movement. Keep the lower hips and bent forward knee; keep the blade trailing low to her left, above the ground.Pupils visible throughout. Petite fox traveler, curious, poised for the next input.",
       "clip": [
         "105:13",
         0
@@ -358,52 +177,21 @@
         "105:11",
         0
       ],
-      "width": [
-        "115",
-        0
-      ],
-      "height": [
-        "115",
-        1
-      ],
-      "length": [
-        "105:107",
-        1
-      ],
+      "width": 768,
+      "height": 768,
+      "length": 73,
       "first_frame": [
         "114",
         0
       ],
       "last_frame": [
-        "114",
+        "115",
         0
       ]
     },
     "class_type": "MiniMaxH3ImageToVideo",
     "_meta": {
       "title": "MiniMax H3 Image to Video"
-    }
-  },
-  "105:107": {
-    "inputs": {
-      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
-      "values.a": [
-        "105:111",
-        0
-      ]
-    },
-    "class_type": "ComfyMathExpression",
-    "_meta": {
-      "title": "Math Expression"
-    }
-  },
-  "105:111": {
-    "inputs": {
-      "value": 3
-    },
-    "class_type": "PrimitiveFloat",
-    "_meta": {
-      "title": "Float (duration)"
     }
   },
   "105:121": {
@@ -462,7 +250,7 @@
   },
   "105:124": {
     "inputs": {
-      "value": 28
+      "value": 20
     },
     "class_type": "PrimitiveInt",
     "_meta": {
@@ -471,7 +259,7 @@
   },
   "105:125": {
     "inputs": {
-      "value": 8
+      "value": 28
     },
     "class_type": "PrimitiveInt",
     "_meta": {
@@ -487,79 +275,10 @@
       "title": "Boolean (Enable Lightning LoRA)"
     }
   },
-  "310": {
-    "class_type": "MiniMaxH3AddGuide",
+  "115": {
+    "class_type": "LoadImage",
     "inputs": {
-      "image": [
-        "300",
-        0
-      ],
-      "frame_idx": 12,
-      "positive": [
-        "309",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "vae": [
-        "105:11",
-        0
-      ]
-    },
-    "_meta": {
-      "title": "第12帧保持睁眼"
-    }
-  },
-  "311": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "image": [
-        "300",
-        0
-      ],
-      "frame_idx": 24,
-      "positive": [
-        "310",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "vae": [
-        "105:11",
-        0
-      ]
-    },
-    "_meta": {
-      "title": "第24帧保持睁眼"
-    }
-  },
-  "312": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "image": [
-        "300",
-        0
-      ],
-      "frame_idx": 60,
-      "positive": [
-        "311",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "vae": [
-        "105:11",
-        0
-      ]
-    },
-    "_meta": {
-      "title": "第60帧保持睁眼"
+      "image": "yu-v36-low.png"
     }
   }
 }

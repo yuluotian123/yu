@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cxlo78735nv4m"]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/environment/forest_village/interiors/07_gatherer.mesh.res" id="1_ex3he"]
+[ext_resource type="PackedScene" path="res://assets/scenes/environment/forest_village/interiors/hearth/07_gatherer.tscn" id="1_ex3he"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tk6aj"]
 size = Vector3(5.4, 0.3, 5)
@@ -64,8 +64,7 @@ metadata/household = "Gatherer"
 metadata/theme = "猎采架、晾晒物与采集篮"
 metadata/cutaway_interior = true
 
-[node name="Model" type="MeshInstance3D" parent="." unique_id=1914338366]
-mesh = ExtResource("1_ex3he")
+[node name="Model" parent="." unique_id=1914338366 instance=ExtResource("1_ex3he")]
 
 [node name="Collision" type="StaticBody3D" parent="." unique_id=1942205118]
 collision_mask = 0

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CameraProfile3D" format=3]
+
+[ext_resource type="Script" uid="uid://cbebyceleqmkc" path="res://scripts/gamelogic/camera/CameraProfile3D.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+DeadZone = Vector3(0.105, 0.34, 0.17)
+PixelSnap = true
+FollowSmooth = Vector3(9, 5, 8)
+LookAheadDistance = 0.056
+VerticalVelocityLookDistance = 0.0
+EnableManualLook = false

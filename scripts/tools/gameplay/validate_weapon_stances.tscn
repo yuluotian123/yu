@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/scenes/tests/weapon_stances.tscn" id="1_validation"]
+
+[node name="WeaponStanceValidation" instance=ExtResource("1_validation")]

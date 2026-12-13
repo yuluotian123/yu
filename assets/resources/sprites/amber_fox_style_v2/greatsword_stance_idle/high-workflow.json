@@ -1,7 +1,7 @@
 {
   "92": {
     "inputs": {
-      "filename_prefix": "video/greatsword_stance_idle_high",
+      "filename_prefix": "yu-idle-v36/high-blink",
       "format": "mov",
       "video": [
         "105:91",
@@ -16,7 +16,7 @@
   },
   "114": {
     "inputs": {
-      "image": "high-input.png"
+      "image": "yu-v36-high.png"
     },
     "class_type": "LoadImage",
     "_meta": {
@@ -110,7 +110,7 @@
         0
       ],
       "conditioning": [
-        "309",
+        "105:104",
         0
       ]
     },
@@ -142,7 +142,7 @@
   },
   "105:15": {
     "inputs": {
-      "noise_seed": 2026110841
+      "noise_seed": 202611293621
     },
     "class_type": "RandomNoise",
     "_meta": {
@@ -168,7 +168,7 @@
   },
   "105:104": {
     "inputs": {
-      "prompt": "A seamless THREE-SECOND battle idle loop, not an attack. One visible but gentle breath lifts shoulders, upper torso, cape and BOTH gripping arms together by only one to two native pixels, then settles smoothly. Chest volume stays constant, no breast bounce. Both elbows remain naturally bent and the sword follows the hands as one rigid object. Feet remain still. The single tail has a gentle delayed sway of about THREE native pixels at its tip while the root stays stable. One short natural blink at the closed-eye guide near frame42; reopen immediately at frame46. Eyes open otherwise. Keep the tiny closed mouth. First and last images and motion match seamlessly. No pose switch, step, lunge or swing.\nHIGH STANCE: two-handed bent-elbow guard above and slightly in front of the forehead, blade almost upright and leaning screen-left. Start and finish in this exact overhead guard.\nExactly the same fox-eared girl, face, proportions, short gold cape, cream LONG SLEEVES all the way to the wrists, short travel tunic, brown belt and pouch on the SAME screen-right hip, dark brown legwear, gold-trimmed boots, short gold bob and side ponytail, brown-tipped ears, ONE gold tail with cream tip. Tiny TWO-PIXEL closed smile; never open the mouth, enlarge the mouth, grin or speak. Preserve the original face and coherent coarse pixel blocks. Fixed identity and warm palette throughout. No smooth painting, gradients, fabric texture, new detail, thin stray hair, continuous dark outline, glow or antialiasing. Stable clean edges with no crawling, flicker, halo or green spill.\nExactly ONE rigid gray-blue greatsword with pale blade edges and center ridge, straight gold guard, short brown handle and small gold pommel. CONSTANT blade length, width and silhouette. Both hands grip the same short handle in the SAME order at all times; wrists remain visibly connected to long sleeves. Steel stays gray-blue, never white, yellow or transparent. No weapon bending, morphing, duplication, changing hands, detached fists or gaps at the wrist. No particles, trails, flashes or motion blur.\nNative pixel sprite canvas256x384 enlarged exactly2x to512x768. Keep the same body scale and feet baseline at native y347. Use upper empty space only for the sword. Locked orthographic three-quarter front camera, face toward screen right. No zoom, camera motion, back view, scale change, recentering, crop or cinematic lighting. Full sword, feet, head and tail remain inside the frame. Pure uniform RGB(0,255,0) green background, no floor, shadow or sound.",
+      "prompt": "A seamless 3-second gameplay idle for this cute pixel-art fox swordswoman in her high shoulder guard. Identical first and final pose. Fixed orthographic camera and an unchanging flat lime green screen. She watches an opponent off screen, bright-eyed and awake. One involuntary QUICK BLINK like a camera shutter at the crest of the breath: fully open eyes, half-lidded for one drawing, closed for one drawing, half-open for one drawing and immediately eyes wide OPEN again. She looks ahead for the remaining whole shot. Slow, small breath raises shoulders and hands together, keeping knees, pelvis and boots stable. Her single tied ponytail, short cape and wide cream-tipped fox tail follow the breath just once. Retain the charming very large connected graphic pixel shapes; clean detailed amber face, same blunt bangs and small pink smile at every moment. Fixed sword width, hilt held firmly in both hands with pale steel blade behind her head pointing up-left. Both ordinary brown leather boots stay planted, projecting round toes and small separate heels visible. No walking, turning, yawning, nodding, eye squeezing, smear or extra linework. Keep the whole figure and raised sword comfortably in the frame. Quiet, playful and attentive.",
       "clip": [
         "105:13",
         0
@@ -177,7 +177,7 @@
         "105:11",
         0
       ],
-      "width": 512,
+      "width": 768,
       "height": 768,
       "length": 73,
       "first_frame": [
@@ -185,7 +185,7 @@
         0
       ],
       "last_frame": [
-        "114",
+        "115",
         0
       ]
     },
@@ -250,7 +250,7 @@
   },
   "105:124": {
     "inputs": {
-      "value": 28
+      "value": 20
     },
     "class_type": "PrimitiveInt",
     "_meta": {
@@ -275,144 +275,10 @@
       "title": "Boolean (Enable Lightning LoRA)"
     }
   },
-  "300": {
+  "115": {
     "class_type": "LoadImage",
     "inputs": {
-      "image": "high-half.png"
-    }
-  },
-  "301": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "positive": [
-        "105:104",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "frame_idx": 18,
-      "vae": [
-        "105:11",
-        0
-      ],
-      "image": [
-        "300",
-        0
-      ]
-    }
-  },
-  "302": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "high-peak.png"
-    }
-  },
-  "303": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "positive": [
-        "301",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "frame_idx": 36,
-      "vae": [
-        "105:11",
-        0
-      ],
-      "image": [
-        "302",
-        0
-      ]
-    }
-  },
-  "304": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "high-blink.png"
-    }
-  },
-  "305": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "positive": [
-        "303",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "frame_idx": 42,
-      "vae": [
-        "105:11",
-        0
-      ],
-      "image": [
-        "304",
-        0
-      ]
-    }
-  },
-  "306": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "high-reopen.png"
-    }
-  },
-  "307": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "positive": [
-        "305",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "frame_idx": 46,
-      "vae": [
-        "105:11",
-        0
-      ],
-      "image": [
-        "306",
-        0
-      ]
-    }
-  },
-  "308": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "high-half.png"
-    }
-  },
-  "309": {
-    "class_type": "MiniMaxH3AddGuide",
-    "inputs": {
-      "positive": [
-        "307",
-        0
-      ],
-      "latent": [
-        "105:104",
-        1
-      ],
-      "frame_idx": 54,
-      "vae": [
-        "105:11",
-        0
-      ],
-      "image": [
-        "308",
-        0
-      ]
+      "image": "yu-v36-high.png"
     }
   }
 }

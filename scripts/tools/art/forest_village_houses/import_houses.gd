@@ -40,7 +40,7 @@ func prepare_materials() -> void:
 		var map := ImageTexture.create_from_image(data)
 		PALETTE.new().save_resource(map,path+".res")
 		data_maps[suffix] = map
-	var mapping := {"Plaster":"architecture","Wood":"timber","WoodLight":"timber","Roof":"roof","Stone":"masonry","Glass":"glass","Plant":"architecture","Thatch":"roof","Turf":"roof","Iron":"masonry"}
+	var mapping := {"Plaster":"architecture","Wood":"timber","WoodLight":"timber","Roof":"roof","Stone":"masonry","Glass":"glass","Plant":"architecture","Thatch":"roof","Iron":"masonry"}
 	for kind: String in mapping:
 		var mat: ShaderMaterial = (load(source_root+mapping[kind]+".tres") as ShaderMaterial).duplicate()
 		mat.resource_name = "Forest village houses · "+kind
@@ -48,7 +48,7 @@ func prepare_materials() -> void:
 		mat.set_shader_parameter("painterly_atlas",texture)
 		mat.set_shader_parameter("base_color",Color(1.0,1.0,1.0))
 		mat.set_shader_parameter("color_saturation",1.02)
-		mat.set_shader_parameter("texture_detail",0.18 if kind == "Glass" else (0.80 if kind in ["Wood","WoodLight","Thatch","Turf"] else 0.70))
+		mat.set_shader_parameter("texture_detail",0.18 if kind == "Glass" else (0.80 if kind in ["Wood","WoodLight","Thatch"] else 0.70))
 		mat.set_shader_parameter("painterly_light_wrap",0.55)
 		mat.set_shader_parameter("painterly_shadow_lift",0.40)
 		mat.set_shader_parameter("use_vertex_color",true)
@@ -59,7 +59,7 @@ func prepare_materials() -> void:
 		mat.set_shader_parameter("weather_puddles_enabled",false)
 		mat.set_shader_parameter("uv_scale",Vector2.ONE)
 		mat.set_shader_parameter("uv_offset",Vector2.ZERO)
-		PALETTE.new().apply_surface_response(mat,"stone" if kind == "Stone" else ("plant" if kind in ["Plant","Turf"] else "bark"))
+		PALETTE.new().apply_surface_response(mat,"stone" if kind == "Stone" else ("plant" if kind == "Plant" else "bark"))
 		mat.set_shader_parameter("use_normal_texture",true)
 		mat.set_shader_parameter("normal_texture",data_maps.normal)
 		mat.set_shader_parameter("normal_scale",{"Plaster":0.20,"Stone":0.65,"Glass":0.10,"Iron":0.28}.get(kind,0.48))
@@ -79,11 +79,12 @@ func build() -> void:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path))
 	prepare_materials()
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
-	assert(manifest.assets.size() == 10)
+	assert(manifest.assets.size() == 6)
 	for asset: Dictionary in manifest.assets:
 		var name_: String = asset.name
 		var doc := GLTFDocument.new()
 		var state := GLTFState.new()
+		state.handle_binary_image_mode = GLTFState.HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED
 		assert(doc.append_from_file(MODEL_ROOT+asset.file,state) == OK,"GLB import: "+name_)
 		var imported := doc.generate_scene(state)
 		var meshes := imported.find_children("*","MeshInstance3D",true,false)
@@ -164,18 +165,18 @@ func build() -> void:
 	DirAccess.make_dir_recursive_absolute(report_dir)
 	var report := FileAccess.open(report_dir+"houses_import_validation.json",FileAccess.WRITE)
 	report.store_string(JSON.stringify({"assets":checks,"all_passed":true},"\t"))
-	print("FOREST_HOUSES_IMPORTED: 10 complete exteriors, shared weather materials, native LODs and simple collisions")
+	print("FOREST_HOUSES_IMPORTED: 6 complete exteriors, shared weather materials, native LODs and simple collisions")
 	quit()
 
 func build_gallery(manifest: Dictionary) -> void:
 	var gallery := Node3D.new()
 	gallery.name = "ForestVillageHousesV2"
-	gallery.editor_description = "第二版十户完整外观模型。可在编辑器中绕行查看正面、背面与两侧；所有模型具有简化碰撞和原生 LOD。"
+	gallery.editor_description = "第二版六户完整外观模型。可在编辑器中绕行查看正面、背面与两侧；所有模型具有简化碰撞和原生 LOD。"
 	for index: int in manifest.assets.size():
 		var asset: Dictionary = manifest.assets[index]
 		var prefab: Node3D = load(SCENE_ROOT+asset.name+".tscn").instantiate()
 		prefab.name = asset.household
-		prefab.position = Vector3((index%5-2)*9,0,(index/5)*10)
+		prefab.position = Vector3((index%3-1)*9,0,(index/3)*10)
 		attach(gallery,prefab,gallery)
 		var label := Label3D.new()
 		label.name = "Label%02d" % index

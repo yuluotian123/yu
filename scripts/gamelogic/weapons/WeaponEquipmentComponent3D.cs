@@ -82,6 +82,7 @@ namespace GameLogic
             }
 
             _profileSprite = _animation.Sprite;
+            _animation.AnimationInstance.AnimationStarting += PrepareAttackEntry;
             _profileSprite.AnimationChanged += RefreshVisualGeometry;
             _profileSprite.AnimationFinished += OnTransitionFinished;
             _abilities.AbilityCancelled += OnAbilityCancelled;
@@ -120,6 +121,8 @@ namespace GameLogic
 
         public override void OnDestroy()
         {
+            if (_animation?.AnimationInstance != null)
+                _animation.AnimationInstance.AnimationStarting -= PrepareAttackEntry;
             StopStanceEffect();
             CancelTransition();
             if (GodotObject.IsInstanceValid(_profileSprite))
@@ -447,6 +450,11 @@ namespace GameLogic
             WeaponChanged?.Invoke(CurrentWeapon);
             LoadoutChanged?.Invoke();
             return true;
+        }
+
+        private void PrepareAttackEntry(string clip)
+        {
+            CurrentWeapon?.AnimationProfile?.PrepareAttackEntry(_profileSprite, clip);
         }
 
         private void RefreshVisualGeometry()

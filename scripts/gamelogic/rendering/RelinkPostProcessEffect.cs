@@ -74,7 +74,7 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
         using var effectsOwner = (Godot.Collections.Array)effects;
         foreach (var effect in effects)
         {
-            if (effect is not RelinkPostProcessEffect film || film.Pass != PassKind.FilmAndBloom || film.PixelGridHeight <= 0 || film.IsGlade) continue;
+            if (effect is not RelinkPostProcessEffect film || film.Pass != PassKind.FilmAndBloom || film.PixelGridHeight <= 0) continue;
             var quads = new System.Collections.Generic.List<SpriteQuad>();
             var nodes = world.GetTree().GetNodesInGroup(CharacterSpriteGroup);
             var sceneWorld = world.GetViewport().FindWorld3D();
@@ -88,6 +88,11 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
                 Vector2 scale = new(pose.Basis.X.Length(), pose.Basis.Y.Length());
                 quads.Add(new(pose.Origin, pose.Basis.Y.Normalized(), new Rect2(new Vector2(box.Position.X, box.Position.Y) * scale,
                     new Vector2(box.Size.X, box.Size.Y) * scale)));
+            }
+            if (film.IsGlade)
+            {
+                film._sprites = quads.ToArray();
+                continue;
             }
             var meshes = world.GetTree().GetNodesInGroup(DetailMeshGroup);
             using var meshesOwner = (Godot.Collections.Array)meshes;
@@ -392,6 +397,7 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
             SampleUniform(3, RenderingServer.TextureGetRdTexture(GladeNoise.GetRid())),
             SampleUniform(4, RenderingServer.TextureGetRdTexture(GladeSun.GetRid()))
         };
+        int spriteCount = BindCharacterPlanes(finish, scene, view, true);
         // Map reverse-Z device coordinates directly back into the painter's frame.
         var camera = scene.GetCamTransform();
         camera.Origin = (camera * scene.GetViewEyeOffset(view) - ForestGladeComponent3D.Origin) / ForestGladeComponent3D.Unit;
@@ -402,7 +408,7 @@ public partial class RelinkPostProcessEffect : CompositorEffect, ISerializationL
             m.Z.X, m.Z.Y, m.Z.Z, m.Z.W, m.W.X, m.W.Y, m.W.Z, m.W.W,
             camera.Origin.X, camera.Origin.Y, camera.Origin.Z, GladeFocus,
             size.X, size.Y, GladeTime, GladeNight,
-            GladeCloud, GladeTwilight, GladeSunX, 0
+            GladeCloud, GladeTwilight, GladeSunX, spriteCount
         });
 
         int height = PixelGridHeight;

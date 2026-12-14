@@ -46,7 +46,7 @@ internal sealed class VillageCharacterLighting
     }
 
     // A resident can enter or leave a room while the player stays in it.
-    public void Sync(Node3D owner, AnimatedSprite3D player)
+    public void Sync(Node3D owner, AnimatedSprite3D player, ShaderMaterial roomFinish = null)
     {
         var world = owner.GetWorld3D();
         var nodes = owner.GetTree().GetNodesInGroup(RelinkPostProcessEffect.CharacterSpriteGroup);
@@ -68,8 +68,8 @@ internal sealed class VillageCharacterLighting
             }
         }
         if (!hasPlayer) _floor.SetShaderParameter("frameUV", Vector4.Zero);
-        _floor.SetShaderParameter("resident_count", count);
-        if (count > 0) _floor.SetShaderParameter("residents", _contacts);
+        SetContacts(_floor, count);
+        if (roomFinish != null) SetContacts(roomFinish, count);
         for (int i = _actors.Count - 1; i >= 0; i--)
         {
             var actor = _actors[i];
@@ -77,6 +77,12 @@ internal sealed class VillageCharacterLighting
             actor.Release();
             _actors.RemoveAt(i);
         }
+    }
+
+    private void SetContacts(ShaderMaterial material, int count)
+    {
+        material.SetShaderParameter("resident_count", count);
+        if (count > 0) material.SetShaderParameter("residents", _contacts);
     }
 
     private bool BindFrame(AnimatedSprite3D sprite, bool player)

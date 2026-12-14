@@ -128,8 +128,7 @@
       "date": "2026-11-10",
       "build_exit_code": 0,
       "full_gameplay_suite": "PASS",
-      "full_gameplay_exit_code": 0,
-      "evidence": "../greatsword_stance_attack/visual-review.json"
+      "full_gameplay_exit_code": 0
     }
   }
 }

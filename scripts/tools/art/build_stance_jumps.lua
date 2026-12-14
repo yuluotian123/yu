@@ -40,7 +40,7 @@ local manifest={schema=1,revision=config.revision,date=config.date,authoring_mod
  alpha='Binary green chroma alpha; only recorded two-pixel contour green-spill repairs alter RGB. Independent Aseprite export verifies packaging, not artistic quality.'}
 for s,spec in ipairs(config.clips)do
  local path=tex..spec.stance..'/'
- for _,dir in ipairs({'frames/','sources/','sources/aseprite-export/','review/'})do
+ for _,dir in ipairs({'frames/','sources/','sources/aseprite-export/'})do
   app.fs.makeAllDirectories(path..dir);write(path..dir..'.gdignore','')
  end
  local idle=Image(W,H,ColorMode.RGB)

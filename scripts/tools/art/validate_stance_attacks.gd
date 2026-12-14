@@ -1,6 +1,6 @@
 extends SceneTree
 
-const TRUTH := "res://.godot/animation-overhaul-v2/unified-v2/unified_v2_summary.json"
+const TRUTH := "res://.godot/animation-overhaul-v2/unified-v8/unified_v8_summary.json"
 # Cel count, total milliseconds, last pose shared with the next attack.
 const EXPECTED := {
 	"attack_high_1":[49,1908,28], "attack_high_2":[36,1397,14], "attack_high_3":[48,1903,-1],
@@ -35,6 +35,20 @@ func _validate() -> bool:
 		var padded := Image.create_empty(512, 384, false, Image.FORMAT_RGBA8)
 		padded.blit_rect(guard, Rect2i(Vector2i.ZERO, guard.get_size()), Vector2i(96, 0))
 		guards[stance] = padded.get_data()
+
+	var entries := load(meta + "breath_entries.tres") as SpriteFrames
+	var extras: Dictionary = manifest.breath_entries
+	assert(entries != null and extras.records.size() == 3)
+	assert(FileAccess.get_sha256("res://" + String(extras.source)) == extras.source_sha256)
+	assert(FileAccess.get_sha256("res://" + String(extras.atlas)) == extras.atlas_sha256)
+	var raw_entry := Image.load_from_file("res://" + String(extras.atlas))
+	for rec: Dictionary in extras.records:
+		var part := raw_entry.get_region(Rect2i(int(rec.atlas_region[0]), 0, 512, 384))
+		assert(_rgba_hash(part.get_data()) == rec.rgba_sha256)
+		part.premultiply_alpha()
+		var slot := int(rec.frame) - 1
+		assert(entries.get_frame_texture(rec.clip, slot).get_image().get_data() == part.get_data())
+		assert(is_equal_approx(entries.get_frame_duration(rec.clip, slot), frames.get_frame_duration(rec.clip, slot + 1)))
 
 	var checked := 0
 	var guard_seams := 0
@@ -117,7 +131,7 @@ func _validate() -> bool:
 		strikes[clip.key] = {"impact_frame":clip.impact_frame, "hit_start_ms":clip.hit_start_ms}
 	assert(checked == 299 and guard_seams == 12 and branch_seams == 6)
 	var report := {"ok":true, "checked_frames":checked, "runtime_frames":checked, "frame_size":[512,384],
-		"unified_source_clips":truth.size(), "guard_seams":guard_seams, "branch_seams":branch_seams,
+		"unified_source_clips":truth.size(), "entry_variants":extras.records.size(), "guard_seams":guard_seams, "branch_seams":branch_seams,
 		"source_rgba_exact":true, "import_premultiplied_rgba_exact":true, "guard_and_branch_seams_exact":true,
 		"one_shot":true, "runtime_exposures_exact":true,
 		"durations_ms":durations, "strikes":strikes}

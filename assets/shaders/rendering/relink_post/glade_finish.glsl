@@ -6,11 +6,13 @@ layout(set = 0, binding = 1) uniform sampler2D colorMap;
 layout(set = 0, binding = 2) uniform sampler2D depthMap;
 layout(set = 0, binding = 3) uniform sampler2D patterns;
 layout(set = 0, binding = 4) uniform sampler2D depthSun;
+struct SpritePlane { vec4 bounds; vec4 depth; };
+layout(std430, set = 0, binding = 7) readonly buffer CharacterPlanes { SpritePlane sprites[]; };
 layout(push_constant, std430) uniform Params {
     mat4 toWorld;
     vec4 camera; // position in glade space, focus distance
     vec4 frame; // resolution, seconds, night
-    vec4 weather; // cloud cover, twilight, east-west sun direction
+    vec4 weather; // cloud cover, twilight, east-west sun direction, sprite count
 } pc;
 #define res pc.frame.xy
 #define time pc.frame.z
@@ -47,15 +49,35 @@ float lightAt(vec3 uv, float bias) {
     return step(uv.z-bias, texelFetch(depthSun,uvp,0).r);
 }
 
+// Only the opaque texels of the current pose write this plane's depth.
+bool actor_at(vec2 ndc, float depth) {
+ for(int i=0;i<int(pc.weather.w);i++){
+  SpritePlane plane=sprites[i];
+  if(any(lessThan(ndc,plane.bounds.xy)) || any(greaterThan(ndc,plane.bounds.zw))) continue;
+  float z=dot(plane.depth.xy,ndc)+plane.depth.z;
+  // Faded leaves keep a small positive reverse-Z bias to sort overlapping faces.
+  float tolerance=max(2e-7,abs(z)*.0016)+dot(abs(plane.depth.xy),2./res);
+  if(abs(z-depth)<tolerance) return true;
+ }
+ return false;
+}
+
 void main(){
  ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
  if(any(greaterThanEqual(pixel,ivec2(res)))) return;
  vec2 tc = (vec2(pixel)+.5)/res;
- vec4 hit = pc.toWorld*vec4(tc*2.-1.,texelFetch(depthMap,pixel,0).r,1.);
+ float depth=texelFetch(depthMap,pixel,0).r;
+ bool actor=actor_at(tc*2.-1.,depth);
+ vec4 hit = pc.toWorld*vec4(tc*2.-1.,depth,1.);
  vec3 ray = hit.xyz/max(.000001,hit.w)-eye;
  float dist=length(ray);
  vec3 c=display_color(tc);
- float coc=clamp(abs(1.-focus/dist)-.18,0.,1.7);
+ float coc=actor?0.:clamp(abs(1.-focus/dist)-.18,0.,1.7);
+ // Keep the far bank soft while retaining the smaller breaks in the current.
+ vec3 world=eye+ray;
+ float basin=smoothstep(11.,14.,world.x)*(1.-smoothstep(23.,27.,world.x))
+            *smoothstep(-26.,-22.,world.z)*(1.-smoothstep(3.8,5.3,world.y));
+ coc*=1.-.64*basin;
  vec3 bloom=vec3(0.),blur=vec3(0.);
  for(int i=0;i<16;i++){
   float t=float(i)*2.39996;
@@ -86,11 +108,11 @@ void main(){
  float halo=pow(max(0.,1.-length((tc-vec2(.74,0.))*vec2(1.56,1.08))),2.);
  c+=clear*rayAge*vec3(.95,.67,.22)*halo*.23*(1.-night);
  
- c+=bloom*(.058+.07*night);
+ c+=bloom*(.058+.07*night)*(actor?.26:1.);
  c=clamp((c-.4)*1.106+.392,0.,3.);
  c=c-min(max(c-.82,0.),vec3(1.))*.26;
  vec2 v=(tc-.5)*vec2(.92,1.);
  c*=1.-.41*smoothstep(.105,.54,dot(v,v));
  // The intermediate reference buffer is an 8-bit target.
- imageStore(destination, pixel, vec4(round(clamp(c,0.,1.)*255.)/255.,1.));
+ imageStore(destination, pixel, vec4(round(clamp(c,0.,1.)*255.)/255.,float(actor)));
 }

@@ -51,7 +51,7 @@ internal sealed class VillageForeground
         {
             if (child is not MeshInstance3D mesh) continue;
             string id = mesh.Name;
-            bool thicket = id is "Canopy" or "Woodland" or "DeepWoods";
+            bool thicket = id is "Canopy" or "Woodland" or "DeepWoods" or "Glen";
             if (thicket || id.StartsWith("Oak") || id is "FarmerEast" or "FarmerWest" or "Gatherer"
                 or "Chief" or "Host" or "Smith" or "Well")
                 _meshes.Add(new Obstacle { Mesh = mesh, Thicket = thicket });
@@ -95,7 +95,7 @@ internal sealed class VillageForeground
         foreach (var item in _meshes)
         {
             var mesh = item.Mesh;
-            // These three meshes each contain hundreds of disconnected plants.
+            // These meshes each contain many disconnected plants.
             // Their individual leaves use a narrower spatial fade in the shader.
             float next = -1;
             if (!item.Thicket)

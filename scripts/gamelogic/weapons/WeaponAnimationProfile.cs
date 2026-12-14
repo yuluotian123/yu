@@ -14,6 +14,8 @@ namespace GameLogic
         [Export] public SpriteFrames TransitionBreathEntries { get; set; }
         [Export] public SpriteFrames ActionFrames { get; set; }
         [Export] public SpriteFrames AttackFrames { get; set; }
+        [Export] public Godot.Collections.Dictionary<StringName, StringName> AttackEntryIdles { get; set; } = new();
+        [Export] public SpriteFrames AttackBreathEntries { get; set; }
         [Export] public SpriteFrames JumpFrames { get; set; }
         [Export] public Vector2I FrameSize { get; set; } = new(224, 224);
         [Export] public Vector2I FootAnchor { get; set; } = new(112, 192);
@@ -72,6 +74,27 @@ namespace GameLogic
             }
         }
 
+        // Preserve the outgoing guard drawing, then use the matching tail follow-through.
+        // The instance must also restore the original drawings on starts from locomotion.
+        internal void PrepareAttackEntry(AnimatedSprite3D sprite, string clip)
+        {
+            if (!AttackEntryIdles.TryGetValue(clip, out StringName idle)) return;
+            SpriteFrames playback = sprite.SpriteFrames;
+            bool fromIdle = sprite.Animation == idle;
+            int phase = sprite.Frame;
+            int count = playback.GetFrameCount(idle);
+            bool extended = fromIdle && 4 * phase >= count && 4 * phase < 3 * count;
+            int variants = AttackBreathEntries?.HasAnimation(clip) == true ? AttackBreathEntries.GetFrameCount(clip) : 0;
+            for (int i = 0; i <= variants; i++)
+            {
+                Texture2D texture = i == 0 && fromIdle ? playback.GetFrameTexture(idle, phase) :
+                    i > 0 && extended ? AttackBreathEntries.GetFrameTexture(clip, i - 1) :
+                    AttackFrames.GetFrameTexture(clip, i);
+                if (playback.GetFrameTexture(clip, i) != texture)
+                    playback.SetFrame(clip, i, texture, AttackFrames.GetFrameDuration(clip, i));
+            }
+        }
+
         // Compose per equipment instance; never mutate the shared art resources.
         public SpriteFrames CreatePlaybackFrames()
         {
@@ -102,6 +125,15 @@ namespace GameLogic
             foreach (string name in RequiredAnimations)
                 if (!HasAnimation(name))
                     return false;
+            foreach (var pair in AttackEntryIdles)
+            {
+                if (AttackFrames?.HasAnimation(pair.Key) != true || !IsOneShot(pair.Key) || !IsLoop(pair.Value) ||
+                    PixelSizeFor(pair.Key) != PixelSizeFor(pair.Value) ||
+                    FrameSizeFor(pair.Key) / 2 - FootAnchorFor(pair.Key) != FrameSizeFor(pair.Value) / 2 - FootAnchorFor(pair.Value))
+                    return false;
+                if (AttackBreathEntries?.HasAnimation(pair.Key) == true &&
+                    AttackBreathEntries.GetFrameCount(pair.Key) >= AttackFrames.GetFrameCount(pair.Key)) return false;
+            }
             foreach (var entry in AnimationPixelSizes)
                 if (!HasAnimation(entry.Key) || !float.IsFinite(entry.Value) || entry.Value <= 0f)
                     return false;

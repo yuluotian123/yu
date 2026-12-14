@@ -379,7 +379,6 @@
       ]
     }
   ],
-  "authoring": "guard-reference.aseprite contains the applied transparent layer; raw generated reference and edit prompt retained beside it.",
-  "prompt": "docs/art/prompts/greatsword-high-guard-repair.prompt.txt",
+  "authoring": "guard-reference.aseprite contains the applied transparent layer. The layer and per-frame offsets reproduce the guard repair.",
   "image_generation_tool": "built-in imagegen"
 }

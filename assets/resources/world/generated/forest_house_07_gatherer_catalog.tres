@@ -6,7 +6,7 @@
 resource_name = "猎采户 · 室内 · 世界目录"
 script = ExtResource("1_l8eb3")
 LevelId = "forest_house_gatherer"
-SourceSignature = "A7C94BC3093F93531FE589F16521CABB3759F97774FDC8EFB9B473D9E02E9884/population-v3/forest_house_gatherer/forest_house_location_gatherer/portal-export-v1"
+SourceSignature = "76D6B6A8603AA1F2E27A8F1D389267AA95EF5EA478D4DCD6950868AE45C7E3D2/population-v3/forest_house_gatherer/forest_house_location_gatherer/portal-export-v1"
 Entrances = Dictionary[String, Vector3]({
 "default": Vector3(0, 0.52, 1.25),
 "from_town": Vector3(0, 0.52, 1.25)

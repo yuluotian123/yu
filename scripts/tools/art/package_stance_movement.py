@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[3]
 GROUP = 'amber_fox_style_v2/greatsword_stance_movement'
 TEX = ROOT / 'assets/textures/sprites' / GROUP
 META = ROOT / 'assets/resources/sprites' / GROUP
+REVIEW = ROOT / '.godot/art-validation/greatsword_stance_movement'
 
 
 def write_json(path, value):
@@ -133,7 +134,7 @@ def package(config_path):
             'weapon': {'high':[78,30,210,185], 'mid':[96,115,245,248], 'low':[103,200,285,334]}[stance],
         }
         regions = spec.get('audit_regions', regions)
-        audit_path = META / f'audit/{asset}.json'
+        audit_path = REVIEW / f'audit/{asset}.json'
         relative = lambda file: Path(os.path.relpath(file, audit_path.parent)).as_posix()
         audit = {
             'video': relative(video), 'frames': relative(path / 'frames/move_*.png'),
@@ -147,7 +148,7 @@ def package(config_path):
                                         'validation_note': 'package_stance_movement.py verifies original pixels outside repairs and reconstructs the documented repair layer; reports are temporary .godot outputs.'}
         write_json(audit_path, audit)
     write_json(META / 'manifest.json', manifest)
-    write_json(ROOT / '.godot/art-validation/greatsword_stance_movement/media-validation.json', validation)
+    write_json(REVIEW / 'media-validation.json', validation)
     # 后续封装只需归档资源，无须依赖可清理的 .godot 目录。
     for spec in config['clips']:
         stance = spec['stance']
@@ -155,7 +156,6 @@ def package(config_path):
         spec['source_file'] = spec['video']
         spec['rgb_directory'] = (TEX / asset / 'source-rgb').relative_to(ROOT).as_posix()
         spec['input_file'] = (TEX / asset / 'sources/input.png').relative_to(ROOT).as_posix()
-        spec['workflow_file'] = (META / f'{asset}-workflow.json').relative_to(ROOT).as_posix()
     write_json(META / 'production.json', config)
     print(json.dumps(validation, ensure_ascii=False))
 

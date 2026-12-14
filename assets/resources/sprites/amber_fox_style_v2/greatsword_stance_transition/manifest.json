@@ -1,11 +1,11 @@
 {
-  "version": "stage5.1-v3",
+  "version": "unified-v8",
   "fps": 50.0,
   "parry_frames": [
     5,
     12
   ],
-  "whole_figure_frames_verified": 116,
+  "whole_figure_frames_verified": 120,
   "clips": [
     {
       "name": "stance_high_to_mid",
@@ -22,36 +22,36 @@
           [
             1,
             1,
-            126,
-            213,
-            84,
-            135
+            113,
+            230,
+            101,
+            118
           ],
           [
-            129,
+            116,
             1,
-            124,
-            218,
-            86,
-            130
+            114,
+            246,
+            106,
+            102
           ]
         ],
         [
           [
-            255,
+            232,
             1,
-            126,
-            213,
-            84,
-            135
+            113,
+            230,
+            101,
+            118
           ],
           [
-            383,
+            347,
             1,
-            124,
-            218,
-            86,
-            130
+            114,
+            246,
+            106,
+            102
           ]
         ]
       ],
@@ -59,13 +59,13 @@
         {
           "frame": 0,
           "bounds": [
-            81,
-            142,
-            209,
+            100,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 9874,
-          "sha256": "216c3a49677b005e41b877e03dae83a3442b1163e3da89af1696c619f8f2b394",
+          "opaque_pixels": 9659,
+          "sha256": "0028e67aaa500fe7b2ca01d990561a365f6155b32dff71d1b3d57b4a46c22dc5",
           "atlas_region": [
             0,
             0,
@@ -76,13 +76,13 @@
         {
           "frame": 1,
           "bounds": [
-            84,
-            135,
-            210,
+            101,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 10010,
-          "sha256": "96ded5c351c4ed446e0a3472ab8b58309242342c5735181baada37e18cf40940",
+          "opaque_pixels": 9470,
+          "sha256": "91ec5052da481576adfb53ad9c0d59b287377334fe4ca234b8740ff1073be038",
           "atlas_region": [
             320,
             0,
@@ -93,13 +93,13 @@
         {
           "frame": 2,
           "bounds": [
-            86,
-            130,
-            210,
+            72,
+            143,
+            213,
             348
           ],
-          "opaque_pixels": 10075,
-          "sha256": "8170d7d43903165ca7f8438f59c2eda53d15f01c09603f455424445778259663",
+          "opaque_pixels": 10692,
+          "sha256": "1ad4fe462d1c5ca7df464ff075331fb92ae718d699f3d466ac19f6e311f0482b",
           "atlas_region": [
             640,
             0,
@@ -110,13 +110,13 @@
         {
           "frame": 3,
           "bounds": [
-            89,
-            120,
-            211,
+            79,
+            154,
+            209,
             348
           ],
-          "opaque_pixels": 10098,
-          "sha256": "03c50a9b92c5ba9d0d6ec9177b338f0cdbf9e8ea31e3f75ece53c484f85385f0",
+          "opaque_pixels": 9973,
+          "sha256": "36ae4af0292fabf7a88a0a6ece2d67e5449face1843fca8768b4fc109fda5ca6",
           "atlas_region": [
             960,
             0,
@@ -127,13 +127,13 @@
         {
           "frame": 4,
           "bounds": [
-            93,
-            112,
-            213,
+            80,
+            154,
+            210,
             348
           ],
-          "opaque_pixels": 10026,
-          "sha256": "d037d0033a6daa2763fe4516a679c362ddb2f6e69980f4fbabec292ab5706110",
+          "opaque_pixels": 10061,
+          "sha256": "a2365c77ab30a6218aaab5822ce8f6563bda29d9586da38552d68e371f680022",
           "atlas_region": [
             1280,
             0,
@@ -144,13 +144,13 @@
         {
           "frame": 5,
           "bounds": [
-            94,
-            113,
-            214,
+            88,
+            160,
+            216,
             348
           ],
-          "opaque_pixels": 9812,
-          "sha256": "ef7d117aea7666d92f753d170b9a9e0457f1053eca5ed6d18a4644312b90f3e4",
+          "opaque_pixels": 9655,
+          "sha256": "65c0a1ea8e2078853fa2821fb7cd70a39b5d54b49e2c7af316e5bad4b5a65c5e",
           "atlas_region": [
             1600,
             0,
@@ -161,13 +161,13 @@
         {
           "frame": 6,
           "bounds": [
-            96,
-            119,
+            85,
+            161,
             216,
             348
           ],
-          "opaque_pixels": 9828,
-          "sha256": "9f7643dbf10ce705df10f4853b269133f1290805b86b336d508a9fd140e7c883",
+          "opaque_pixels": 9609,
+          "sha256": "afc44d7c0cf63a416883833a73ffedd0696b23f1ac4778f7f80f04205bfd07cf",
           "atlas_region": [
             1920,
             0,
@@ -178,13 +178,13 @@
         {
           "frame": 7,
           "bounds": [
-            97,
-            124,
+            85,
+            161,
             216,
             348
           ],
-          "opaque_pixels": 9710,
-          "sha256": "cc10e8e41a3803d057a26b7dc93b425ef180fd0f219a7b502ac2ec01134c76e6",
+          "opaque_pixels": 9593,
+          "sha256": "bb750a5b8039959bb90a0a4d3e8a384c580195a170fac3e125cbbb3068bf1460",
           "atlas_region": [
             2240,
             0,
@@ -195,13 +195,13 @@
         {
           "frame": 8,
           "bounds": [
-            98,
-            127,
-            217,
+            77,
+            162,
+            211,
             348
           ],
-          "opaque_pixels": 9677,
-          "sha256": "33c5415b9364418db36bc89bb511c3c984aa1cc1ab7d8a5f6b184fe9934db851",
+          "opaque_pixels": 9551,
+          "sha256": "b1f809517ddb8e2b5bdd3e7224b08a635c19f6eb70269c56331d41516f1dbeb2",
           "atlas_region": [
             0,
             384,
@@ -212,13 +212,13 @@
         {
           "frame": 9,
           "bounds": [
-            98,
-            136,
-            219,
+            77,
+            162,
+            211,
             348
           ],
-          "opaque_pixels": 9487,
-          "sha256": "bef3dd12ccae8946498ff373a1d70c0e03161aea1aad694435ccf1ed21f5ce5f",
+          "opaque_pixels": 9581,
+          "sha256": "4ccbf33db05f2d74ce70294eb33770ea13e6a1c99c27c506c8602b3e4a15eb44",
           "atlas_region": [
             320,
             384,
@@ -229,13 +229,13 @@
         {
           "frame": 10,
           "bounds": [
-            98,
-            139,
-            220,
+            80,
+            161,
+            213,
             348
           ],
-          "opaque_pixels": 9397,
-          "sha256": "3ddb724d3f30946edfd94de970e86cd38164486bba320843580d5d5f83ebe339",
+          "opaque_pixels": 10021,
+          "sha256": "f1afc1eabfefae10048045b8494804c200ce0804c9d0e88c9f52689c3d78f9ce",
           "atlas_region": [
             640,
             384,
@@ -246,13 +246,13 @@
         {
           "frame": 11,
           "bounds": [
-            96,
-            148,
-            221,
+            80,
+            161,
+            213,
             348
           ],
-          "opaque_pixels": 9422,
-          "sha256": "909348619e03c3a24fe76494efcd161b80013bb3939fbf1c4241ab93506782f3",
+          "opaque_pixels": 10030,
+          "sha256": "37a8b4fff7937ec12829924f9b957941e01d28dbd14327a52fd1b6eb6bc2ab09",
           "atlas_region": [
             960,
             384,
@@ -263,13 +263,13 @@
         {
           "frame": 12,
           "bounds": [
-            96,
-            151,
-            221,
+            80,
+            161,
+            214,
             348
           ],
-          "opaque_pixels": 9426,
-          "sha256": "55c02c870f5d60d36b67b1a338d174541aa1ef35ab614be07e28ee3438aabae4",
+          "opaque_pixels": 10044,
+          "sha256": "a9c11915ac799fabb65f8883d77372476bab8c3005ac6de082e1181ed4345d7d",
           "atlas_region": [
             1280,
             384,
@@ -280,13 +280,13 @@
         {
           "frame": 13,
           "bounds": [
-            94,
-            156,
-            222,
+            80,
+            161,
+            214,
             348
           ],
-          "opaque_pixels": 9369,
-          "sha256": "ac8b78f96d9bf015c04e3699f24e580aab804da6f2bb2d5023ee80fe40af96d7",
+          "opaque_pixels": 10014,
+          "sha256": "b9582fed6f57722bfe939b0005d6321c1b565bea333454aa5bc3aa7d7ae57a7b",
           "atlas_region": [
             1600,
             384,
@@ -297,13 +297,13 @@
         {
           "frame": 14,
           "bounds": [
-            92,
-            162,
-            223,
+            80,
+            160,
+            214,
             348
           ],
-          "opaque_pixels": 9331,
-          "sha256": "b8a8d1b217f0653767ecd052bdf7190ed51231da6e0237a1e625dbdda319fc89",
+          "opaque_pixels": 9994,
+          "sha256": "57da864679cec4a4a06dcf8fe2b88c5eb73592427ce9d8decb394b6e63196e49",
           "atlas_region": [
             1920,
             384,
@@ -314,13 +314,13 @@
         {
           "frame": 15,
           "bounds": [
-            92,
-            162,
-            223,
+            80,
+            160,
+            214,
             348
           ],
-          "opaque_pixels": 9404,
-          "sha256": "42a92998ea5a051860e61f27a2a28413ee77be32bc5535780ada9ef655a46711",
+          "opaque_pixels": 10137,
+          "sha256": "f163a691782a0a8199ee29415b58316eaf5999523ddd8e7f59ab00a5f01c4ace",
           "atlas_region": [
             2240,
             384,
@@ -345,36 +345,36 @@
           [
             1,
             385,
-            131,
-            184,
-            93,
-            164
+            133,
+            188,
+            81,
+            160
           ],
           [
-            134,
+            136,
             385,
-            132,
-            182,
-            93,
-            166
+            133,
+            188,
+            81,
+            160
           ]
         ],
         [
           [
-            268,
+            271,
             385,
-            131,
-            184,
-            93,
-            164
+            133,
+            188,
+            81,
+            160
           ],
           [
-            401,
+            406,
             385,
-            132,
-            182,
-            93,
-            166
+            133,
+            188,
+            81,
+            160
           ]
         ]
       ],
@@ -382,13 +382,13 @@
         {
           "frame": 0,
           "bounds": [
-            92,
-            162,
-            223,
+            80,
+            160,
+            214,
             348
           ],
-          "opaque_pixels": 9404,
-          "sha256": "42a92998ea5a051860e61f27a2a28413ee77be32bc5535780ada9ef655a46711",
+          "opaque_pixels": 10137,
+          "sha256": "f163a691782a0a8199ee29415b58316eaf5999523ddd8e7f59ab00a5f01c4ace",
           "atlas_region": [
             0,
             768,
@@ -399,13 +399,13 @@
         {
           "frame": 1,
           "bounds": [
-            93,
-            164,
-            224,
+            81,
+            160,
+            214,
             348
           ],
-          "opaque_pixels": 9313,
-          "sha256": "88055f6f6422761b1a736c689dea2d5b5e78e1213229d6e73dda5e548845132e",
+          "opaque_pixels": 10113,
+          "sha256": "a6948d6f463a54dbe2f1e61c2ace710ca62165c78e018817e326f6442c51c064",
           "atlas_region": [
             320,
             768,
@@ -416,13 +416,13 @@
         {
           "frame": 2,
           "bounds": [
-            93,
-            166,
-            225,
+            81,
+            160,
+            214,
             348
           ],
-          "opaque_pixels": 9258,
-          "sha256": "df6f599555a3e93394ede6a026aabffd4481b5d8c0d8a78b5a234043e3391e1f",
+          "opaque_pixels": 10101,
+          "sha256": "b43aaaf716ad84365cbd59a41e28b52cf752c604ec85aecc8a9d5dd5103808b7",
           "atlas_region": [
             640,
             768,
@@ -433,13 +433,13 @@
         {
           "frame": 3,
           "bounds": [
-            91,
-            170,
-            225,
+            81,
+            160,
+            214,
             348
           ],
-          "opaque_pixels": 9233,
-          "sha256": "bcb9f6a85020d1e52050b7c69a12b282b62104621bb060e0776ee25ffb4a7705",
+          "opaque_pixels": 10102,
+          "sha256": "1ea11fc130b5ba636e5d04d1ff2928573cb6c0d7ca2429bf1eac4e9bd6775cdc",
           "atlas_region": [
             960,
             768,
@@ -450,13 +450,13 @@
         {
           "frame": 4,
           "bounds": [
-            86,
-            173,
-            224,
+            89,
+            166,
+            225,
             348
           ],
-          "opaque_pixels": 9150,
-          "sha256": "05c2d053d8bf82ce5f9e4cfdbcf60de69995e51d4319138c479f5df4801c8913",
+          "opaque_pixels": 9554,
+          "sha256": "02021cdd4e26f09a4f1f39766ce04d2150227bd5473e4677ae7f50eaf98d361b",
           "atlas_region": [
             1280,
             768,
@@ -467,13 +467,13 @@
         {
           "frame": 5,
           "bounds": [
-            86,
-            173,
-            223,
+            80,
+            154,
+            210,
             348
           ],
-          "opaque_pixels": 9117,
-          "sha256": "b126624cfdba287c5a78f5f351ee8eb6ee9b7d200fa37e7b8a6871ef3d0e1157",
+          "opaque_pixels": 10048,
+          "sha256": "9a0bac1be48c2db4d3981968b9f28dd55150c99a3efb3abc2acaea42410cc9a4",
           "atlas_region": [
             1600,
             768,
@@ -484,13 +484,13 @@
         {
           "frame": 6,
           "bounds": [
-            91,
-            170,
-            222,
+            79,
+            154,
+            209,
             348
           ],
-          "opaque_pixels": 9066,
-          "sha256": "0ba23eac86b480e07e2b6782d89fdc30186d71db1d364cb6dcdecaa326104c38",
+          "opaque_pixels": 9960,
+          "sha256": "7c6832d1a769764f5d8717da040a98c738d6f8bb0093d7590ad21f2bc80241c4",
           "atlas_region": [
             1920,
             768,
@@ -501,13 +501,13 @@
         {
           "frame": 7,
           "bounds": [
-            100,
-            152,
-            223,
+            72,
+            143,
+            213,
             348
           ],
-          "opaque_pixels": 9235,
-          "sha256": "04bd39a8af891cc60c401362f0f5ebf95e0bcb12597056e4f3f3bd65f19dd8ea",
+          "opaque_pixels": 10651,
+          "sha256": "470bfc5c038375ddcf655e034d4cfb29ca14194714954708296b355e4f1032f6",
           "atlas_region": [
             2240,
             768,
@@ -519,12 +519,12 @@
           "frame": 8,
           "bounds": [
             101,
-            124,
-            219,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 10006,
-          "sha256": "f4416adb7a0ec5132353ac719fc400b8d4f7e652a47138fdc8efaa98bd2d660a",
+          "opaque_pixels": 9475,
+          "sha256": "44fd8f68abafacb3dbf5ed9caf4cc137ee2536ecedaa8173444816081bc443a7",
           "atlas_region": [
             0,
             1152,
@@ -536,12 +536,12 @@
           "frame": 9,
           "bounds": [
             101,
-            113,
-            219,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 10024,
-          "sha256": "6ef4b8e73cf02d65ac0b9fd4566e32af1a876d595a1196a0002bf80bb46d28e3",
+          "opaque_pixels": 9402,
+          "sha256": "97bfa790bcedcc1369c29c2548422cb417c97ee6cb1173369c745a751878bcd5",
           "atlas_region": [
             320,
             1152,
@@ -553,12 +553,12 @@
           "frame": 10,
           "bounds": [
             101,
-            109,
-            217,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 9974,
-          "sha256": "87916af86d702f9a91e8dcbaca9b09a4c9f3bb300c55e5f63db5de4581e964cb",
+          "opaque_pixels": 9403,
+          "sha256": "57dffb0e5d0da746fd65ca4dc65379325a0379dcac3f9c47e17bb3ef2d3023fc",
           "atlas_region": [
             640,
             1152,
@@ -569,13 +569,13 @@
         {
           "frame": 11,
           "bounds": [
-            100,
-            107,
-            217,
+            101,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 9935,
-          "sha256": "948926a45c5bc4e790fc49129ace8db56b0f754253eb7afe4ce56d6e297ea974",
+          "opaque_pixels": 9425,
+          "sha256": "88cc49c6fceadfb772466ec107538f18ea93743f4826af6c2e8c6f056b8426a4",
           "atlas_region": [
             960,
             1152,
@@ -586,13 +586,13 @@
         {
           "frame": 12,
           "bounds": [
-            95,
-            108,
-            216,
+            101,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 9790,
-          "sha256": "3ef841c22d9660602edd0a08488da5b38a0bd5d4d0881d4e544bbfa81ed6e10b",
+          "opaque_pixels": 9455,
+          "sha256": "182544d0b659bae9d587f4e7ac296c1f6a0a3bede6a9d03d9e0f5be42e6f2a5d",
           "atlas_region": [
             1280,
             1152,
@@ -603,13 +603,13 @@
         {
           "frame": 13,
           "bounds": [
-            91,
-            114,
-            215,
+            101,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 9778,
-          "sha256": "6171a157880559a2f80a3d5c42f61ae6bc00403117fcf051d5eac06d6fc141cc",
+          "opaque_pixels": 9445,
+          "sha256": "9830f8c2fbe452223e67736bca4ae0e787bbe748ef25655ebd412c9269baeb4a",
           "atlas_region": [
             1600,
             1152,
@@ -620,13 +620,13 @@
         {
           "frame": 14,
           "bounds": [
-            85,
-            132,
-            211,
+            101,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 9722,
-          "sha256": "69f0bf7a2683c32d45efb3580c545d0180906b06ca6809a2cf178214fc696728",
+          "opaque_pixels": 9453,
+          "sha256": "7460fcf431fcbfbea0d32631d47c3438e903472206701df38ee2bb7e62487a78",
           "atlas_region": [
             1920,
             1152,
@@ -637,13 +637,13 @@
         {
           "frame": 15,
           "bounds": [
-            81,
-            142,
-            209,
+            100,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 9874,
-          "sha256": "216c3a49677b005e41b877e03dae83a3442b1163e3da89af1696c619f8f2b394",
+          "opaque_pixels": 9659,
+          "sha256": "0028e67aaa500fe7b2ca01d990561a365f6155b32dff71d1b3d57b4a46c22dc5",
           "atlas_region": [
             2240,
             1152,
@@ -669,35 +669,35 @@
             1,
             769,
             132,
-            186,
-            92,
-            162
+            205,
+            86,
+            143
           ],
           [
             135,
             769,
-            137,
-            185,
-            89,
-            163
+            132,
+            204,
+            86,
+            144
           ]
         ],
         [
           [
-            274,
+            269,
             769,
             132,
-            186,
-            92,
-            162
+            205,
+            86,
+            143
           ],
           [
-            408,
+            403,
             769,
-            137,
-            185,
-            89,
-            163
+            132,
+            204,
+            86,
+            144
           ]
         ]
       ],
@@ -705,13 +705,13 @@
         {
           "frame": 0,
           "bounds": [
-            92,
-            162,
-            223,
+            80,
+            160,
+            214,
             348
           ],
-          "opaque_pixels": 9404,
-          "sha256": "42a92998ea5a051860e61f27a2a28413ee77be32bc5535780ada9ef655a46711",
+          "opaque_pixels": 10137,
+          "sha256": "f163a691782a0a8199ee29415b58316eaf5999523ddd8e7f59ab00a5f01c4ace",
           "atlas_region": [
             0,
             0,
@@ -722,13 +722,13 @@
         {
           "frame": 1,
           "bounds": [
-            92,
-            162,
-            224,
+            86,
+            143,
+            218,
             348
           ],
-          "opaque_pixels": 9339,
-          "sha256": "91d37aa1dce7093c67c8de1de4301d8d233ec9c7dba6a5ef1152305ec708e23b",
+          "opaque_pixels": 10215,
+          "sha256": "7d936fcd75e0c8e67ae9ba6afdf34c4ed9e535d019ff700699380427cb3da7e9",
           "atlas_region": [
             320,
             0,
@@ -739,13 +739,13 @@
         {
           "frame": 2,
           "bounds": [
-            89,
-            163,
-            226,
+            86,
+            144,
+            218,
             348
           ],
-          "opaque_pixels": 9262,
-          "sha256": "aa9e9ca71f07bb45152da68609d2ec148c2479d86bf1e4ea0b69512604b593e6",
+          "opaque_pixels": 10193,
+          "sha256": "11cb248c2d54bb96a5b043fa2eb181097633579c974266634c6c0b2cc9089176",
           "atlas_region": [
             640,
             0,
@@ -756,13 +756,13 @@
         {
           "frame": 3,
           "bounds": [
-            89,
-            163,
-            226,
+            80,
+            102,
+            219,
             348
           ],
-          "opaque_pixels": 9230,
-          "sha256": "c17e6df48678c2841dc3e14033cc8278795b73e64a16848f867237f07bc557fb",
+          "opaque_pixels": 10871,
+          "sha256": "d7e772ae3675b977c42555e2330be4dbb082ac8a67bff6b5ada7f9cb6ecfca51",
           "atlas_region": [
             960,
             0,
@@ -773,13 +773,13 @@
         {
           "frame": 4,
           "bounds": [
-            90,
-            162,
-            228,
+            80,
+            101,
+            219,
             348
           ],
-          "opaque_pixels": 9435,
-          "sha256": "d097dab981033d67899a33a0a18bd133b787174a5e4de425e3f7cbcd20a28eed",
+          "opaque_pixels": 10871,
+          "sha256": "80e961b510a4b3a8f2a8e765ba26b018c45696b6d14464fc392c484d7e4bcbaf",
           "atlas_region": [
             1280,
             0,
@@ -790,13 +790,13 @@
         {
           "frame": 5,
           "bounds": [
-            90,
-            163,
-            226,
+            80,
+            101,
+            218,
             348
           ],
-          "opaque_pixels": 8939,
-          "sha256": "059ea817e9d952d1940935ff228908b61aae5c78867925049e0ed09e1a768346",
+          "opaque_pixels": 10893,
+          "sha256": "e493a11358cdbba3132d4da862861023f9d3eca67dc90f300d8d25ea36405db1",
           "atlas_region": [
             1600,
             0,
@@ -807,13 +807,13 @@
         {
           "frame": 6,
           "bounds": [
-            83,
+            63,
             163,
-            226,
+            206,
             348
           ],
-          "opaque_pixels": 9012,
-          "sha256": "e3881737a2d23cebeb29b6614dcc17fc11ede0333ac035bfd2819fb178d13f64",
+          "opaque_pixels": 9726,
+          "sha256": "92a242e631e58ae2536f89cc6db96c377b60bcecccdfd124b0fad19164ad4a9c",
           "atlas_region": [
             1920,
             0,
@@ -824,13 +824,13 @@
         {
           "frame": 7,
           "bounds": [
-            78,
-            163,
-            226,
+            81,
+            165,
+            222,
             348
           ],
-          "opaque_pixels": 8976,
-          "sha256": "d94ca2ae190ee436c838d0860b4aaccb9623fb8e2e0cd2f51a823d66e9b2530b",
+          "opaque_pixels": 9420,
+          "sha256": "384371b86d62311f449a14f1193063decfa698bcf13c84d3556a7ac731d722a6",
           "atlas_region": [
             2240,
             0,
@@ -841,13 +841,13 @@
         {
           "frame": 8,
           "bounds": [
-            85,
-            164,
-            226,
+            80,
+            165,
+            222,
             348
           ],
-          "opaque_pixels": 8933,
-          "sha256": "47516201b2629533f934d037dff69fea86bb5929698c858bbd903558e84d34f5",
+          "opaque_pixels": 9417,
+          "sha256": "1598e29c75b19f0fa7369d581808653ec510f6668498ebf245ac6e2bcca8c8c7",
           "atlas_region": [
             0,
             384,
@@ -858,13 +858,13 @@
         {
           "frame": 9,
           "bounds": [
-            93,
-            163,
-            226,
+            91,
+            164,
+            225,
             348
           ],
-          "opaque_pixels": 9099,
-          "sha256": "b9ae122886bd85a0a228713623128622ec4d92bd13588f51515aa87454f32682",
+          "opaque_pixels": 9287,
+          "sha256": "d663f4f6e999c456f4b040bb41cd7287d42433d6d5e325c2ffcfa39ed26ea064",
           "atlas_region": [
             320,
             384,
@@ -881,7 +881,7 @@
             348
           ],
           "opaque_pixels": 9184,
-          "sha256": "bae53321f7145d2b6b300c543e7f952f467ea4de0e83c8ff8df12cc6195089ae",
+          "sha256": "89e781029f5eb7c403e78f0eebfecb58854684a572689c71f3f02983bc89988f",
           "atlas_region": [
             640,
             384,
@@ -898,7 +898,7 @@
             348
           ],
           "opaque_pixels": 9132,
-          "sha256": "de3c79b59327c528926615e1c1eb4713b7ac29165b9bd8f41e92ef8fb33efff5",
+          "sha256": "4580186a862dd0fc5fe60d6b3776989da84267466bea9cac06977ff93d74c77a",
           "atlas_region": [
             960,
             384,
@@ -915,7 +915,7 @@
             348
           ],
           "opaque_pixels": 9557,
-          "sha256": "caca2c2e7bbf4a02a349b88798503de256685336a1f689f960c7732f5ddb50b8",
+          "sha256": "65da17c60478900e05789b52a4b50861029bca07cad9e6885c07c8e163f0a21e",
           "atlas_region": [
             1280,
             384,
@@ -932,7 +932,7 @@
             348
           ],
           "opaque_pixels": 9502,
-          "sha256": "4f386923d8834a118212f23c40d7146394de799a9df6be26661394f1635c1e6b",
+          "sha256": "4b8ebec03c414827743bc81541b0aca8c982b042050ea85df8bc5aa736702162",
           "atlas_region": [
             1600,
             384,
@@ -949,7 +949,7 @@
             348
           ],
           "opaque_pixels": 9840,
-          "sha256": "d8adf4c937437bfcb68725e01dac17c4747cdbd2b3198e0c2d341cec8606cd19",
+          "sha256": "22c23a7f9ae84cbde2e738d85df96832b88c36ff92317ea8923b55a417374b06",
           "atlas_region": [
             1920,
             384,
@@ -966,7 +966,7 @@
             348
           ],
           "opaque_pixels": 9850,
-          "sha256": "aa868dc30553946b1d27b695312f714d52a983b6ed247cd26a05776716312a13",
+          "sha256": "0531544ce691c4d2ac7e2ba72beb32215ddc8aed39dc3596b255497a8fdc988e",
           "atlas_region": [
             2240,
             384,
@@ -983,7 +983,7 @@
             348
           ],
           "opaque_pixels": 10051,
-          "sha256": "32364eda3215765a14e0e5a30f48c4e598ed7f891714a148ad40eb411aabe88e",
+          "sha256": "cdd1c86d60a3bb261423006f696bb5478f68bfe346f680feeabdc51ff74fb3c0",
           "atlas_region": [
             0,
             768,
@@ -1000,7 +1000,7 @@
             348
           ],
           "opaque_pixels": 10044,
-          "sha256": "8a2c4058c679afc6af3b71b6a007e0ae247767910cc2dd9ca31fba626dc2918d",
+          "sha256": "4a408ec9650cbd08b1a073de34acaac79a94ddd58472f372df7d5fdf60c7e527",
           "atlas_region": [
             320,
             768,
@@ -1017,7 +1017,7 @@
             348
           ],
           "opaque_pixels": 9967,
-          "sha256": "15011498f97127668f839d4a18bb4aee0fe06575f59a176a8fc8ac748b72f376",
+          "sha256": "7681b02df1984f48fe212375ab89a692d633fd9c5db1e87b6fcc37a8a6390c48",
           "atlas_region": [
             640,
             768,
@@ -1034,7 +1034,7 @@
             348
           ],
           "opaque_pixels": 9836,
-          "sha256": "32a95c2014513688b44dbd443c2a808988d9fbae3eeba7d51a08ffbd75b0a5e1",
+          "sha256": "7f91c61267fd469ff2468a4b32cada4403860b8c18a78f92ae974cf0a1ebd191",
           "atlas_region": [
             960,
             768,
@@ -1051,7 +1051,7 @@
             348
           ],
           "opaque_pixels": 9869,
-          "sha256": "96e3a736ca82553c78ca989a428f9026c9ef6c06ba6421982a2b553662d6ed4d",
+          "sha256": "f1f990eb2cae57e41d864db71cfd477dbd6fc7b0ab1570537e6674d1e23f6909",
           "atlas_region": [
             1280,
             768,
@@ -1068,7 +1068,7 @@
             348
           ],
           "opaque_pixels": 9538,
-          "sha256": "62426180bcf07970ed41d2c7ee2b3c89d9f1cc7c05d6f15030993b7b40875fe3",
+          "sha256": "984d3d40b06659506b36e777e6023e18a6d8def832080b4f423b595650da5ed6",
           "atlas_region": [
             1600,
             768,
@@ -1085,7 +1085,7 @@
             348
           ],
           "opaque_pixels": 9441,
-          "sha256": "8bae74a8ad1b413a501feff955e3acdd97d0e2e0fd5608da5ad18a9dfe1f5c07",
+          "sha256": "5dd6db69f55d34074de8c4e906ed204807ad34e8a472d4446b1d0624ab2445f1",
           "atlas_region": [
             1920,
             768,
@@ -1118,45 +1118,45 @@
       "prefix": "return",
       "from": "low",
       "to": "mid",
-      "frames": 16,
-      "fps": 44.0,
-      "duration": 0.363636,
+      "frames": 20,
+      "fps": 50.0,
+      "duration": 0.4,
       "editable": "mid-low/sources/low-to-mid.aseprite",
       "entry_regions": [
         [
           [
             1,
             1153,
-            139,
-            188,
+            138,
+            187,
             90,
-            160
+            161
           ],
           [
-            142,
+            141,
             1153,
-            129,
-            188,
+            131,
+            185,
             96,
-            160
+            163
           ]
         ],
         [
           [
-            273,
+            274,
             1153,
-            139,
-            188,
+            138,
+            187,
             90,
-            160
+            161
           ],
           [
             414,
             1153,
-            129,
-            188,
+            131,
+            185,
             96,
-            160
+            163
           ]
         ]
       ],
@@ -1182,12 +1182,12 @@
           "frame": 1,
           "bounds": [
             90,
-            160,
-            229,
+            161,
+            228,
             348
           ],
-          "opaque_pixels": 9464,
-          "sha256": "06f62f630affce0f6504687333b10a0609f01c9c5fd3c2677edaad22984cc7af",
+          "opaque_pixels": 9480,
+          "sha256": "36da9d275c56c6015de1292102efd8a7202c2d1298d99c369db5cd80a4c7f88b",
           "atlas_region": [
             320,
             1152,
@@ -1199,12 +1199,12 @@
           "frame": 2,
           "bounds": [
             96,
-            160,
-            225,
+            163,
+            227,
             348
           ],
-          "opaque_pixels": 9287,
-          "sha256": "ff46dea68915cf787e49fb50cd764b8fd1d680f41824938c26723676dec39130",
+          "opaque_pixels": 9204,
+          "sha256": "ed3dff7b7b94347c2ced30c92c687fb6e1c8f2be4b58c19d8122438f52a32d5d",
           "atlas_region": [
             640,
             1152,
@@ -1215,13 +1215,13 @@
         {
           "frame": 3,
           "bounds": [
-            102,
-            160,
-            208,
+            112,
+            164,
+            226,
             348
           ],
-          "opaque_pixels": 8811,
-          "sha256": "209a81d1f7fb7e74488996684e058f8b42053b3909d14f7f6b9c481b8b17078b",
+          "opaque_pixels": 9056,
+          "sha256": "5006e1716ea88bf2ea1be7827a52fc7a81c368f5e6efeab56dcae7083ba98537",
           "atlas_region": [
             960,
             1152,
@@ -1232,13 +1232,13 @@
         {
           "frame": 4,
           "bounds": [
-            98,
-            160,
-            219,
+            112,
+            166,
+            225,
             348
           ],
-          "opaque_pixels": 9172,
-          "sha256": "42a8315b79b65b28659ca2aa5565cde0dba64a148aa9dc5e3e881917c3040408",
+          "opaque_pixels": 9336,
+          "sha256": "7b2fdf8ab851cbaa8564bd3079c8f30ac16ae6e124a5af55ad687b5e32be7501",
           "atlas_region": [
             1280,
             1152,
@@ -1249,13 +1249,13 @@
         {
           "frame": 5,
           "bounds": [
-            95,
-            160,
-            221,
+            113,
+            164,
+            225,
             348
           ],
-          "opaque_pixels": 8974,
-          "sha256": "b544b116584acc0d2b2faa92b7fa4edb569d0337e39170661191559255255444",
+          "opaque_pixels": 9369,
+          "sha256": "a6eeadbdda5bfb33651419a40c97ce20e4511ff94d84e884326d57ba4954cef4",
           "atlas_region": [
             1600,
             1152,
@@ -1266,13 +1266,13 @@
         {
           "frame": 6,
           "bounds": [
-            96,
-            162,
-            248,
+            112,
+            161,
+            224,
             348
           ],
-          "opaque_pixels": 9106,
-          "sha256": "bf37dfdea09e75d17dee9e3432615ded35e92c4c39d87e14be2e8cbe32a07810",
+          "opaque_pixels": 9413,
+          "sha256": "1d1ae11a993586f1a584778284d5c99eaccf12c61ce95e8a9e38a8a99333e1e5",
           "atlas_region": [
             1920,
             1152,
@@ -1283,13 +1283,13 @@
         {
           "frame": 7,
           "bounds": [
-            88,
-            162,
-            206,
+            112,
+            160,
+            216,
             348
           ],
-          "opaque_pixels": 8408,
-          "sha256": "0a1ecfbbf4680bbe9cd3f1507530f3666b1e84a8ba60f206dcf8e37feaf4bcaf",
+          "opaque_pixels": 9323,
+          "sha256": "a2e2639dcd8ac268bdc04855aa76f554b1f81685500353202c8a73565868450d",
           "atlas_region": [
             2240,
             1152,
@@ -1300,13 +1300,13 @@
         {
           "frame": 8,
           "bounds": [
-            82,
-            163,
-            318,
+            111,
+            155,
+            225,
             348
           ],
-          "opaque_pixels": 10447,
-          "sha256": "01580dd4785f958021356e62b8acbd585f931041a6aeb5f362442930fc4eee93",
+          "opaque_pixels": 9684,
+          "sha256": "a11beab6fb1f2916ef642c1eb47eaf3f3d7c22f18ea91b7f5e1a61616a13cfac",
           "atlas_region": [
             0,
             1536,
@@ -1317,13 +1317,13 @@
         {
           "frame": 9,
           "bounds": [
-            82,
-            96,
-            264,
+            108,
+            163,
+            281,
             348
           ],
-          "opaque_pixels": 10677,
-          "sha256": "238a7b684a96ac97364fbe7e9ea892359cd8c9d4c5f51145546d15da2f862036",
+          "opaque_pixels": 9834,
+          "sha256": "b533b747bc9cefd7c8765a3ee0c522cc52edafeda881735fde306b9451dfae99",
           "atlas_region": [
             320,
             1536,
@@ -1334,13 +1334,13 @@
         {
           "frame": 10,
           "bounds": [
-            84,
-            86,
-            225,
+            103,
+            161,
+            309,
             348
           ],
-          "opaque_pixels": 10513,
-          "sha256": "ea019d9f1b9eccd37d5f5df88a443c38428aba029d1f0e43450b7b2c78dbac5e",
+          "opaque_pixels": 9931,
+          "sha256": "79decfb52b0a0b86e326d89a65b7483bb028414d9297b76f3ea87570f67d3131",
           "atlas_region": [
             640,
             1536,
@@ -1351,13 +1351,13 @@
         {
           "frame": 11,
           "bounds": [
-            91,
-            162,
-            223,
+            100,
+            160,
+            295,
             348
           ],
-          "opaque_pixels": 9491,
-          "sha256": "fd2dbffad18f85439fd81c726f8c8b88e88ba50e18e10b2bd259913a13252ba6",
+          "opaque_pixels": 10059,
+          "sha256": "1cf2718f9d45d60ee76cd66709bccb595a8b4bfd9deff41014c0f758f6535961",
           "atlas_region": [
             960,
             1536,
@@ -1368,13 +1368,13 @@
         {
           "frame": 12,
           "bounds": [
-            92,
-            162,
-            223,
+            99,
+            116,
+            250,
             348
           ],
-          "opaque_pixels": 9446,
-          "sha256": "d9b705ef3648ad2bc650f248833177f36c815dff27ec9b88beab49dcf94e7cbf",
+          "opaque_pixels": 10287,
+          "sha256": "e80df0e491fac24f305183d5eb14d642dd8d48702012297641c5b4d1041b8b5d",
           "atlas_region": [
             1280,
             1536,
@@ -1385,13 +1385,13 @@
         {
           "frame": 13,
           "bounds": [
-            92,
-            162,
-            223,
+            98,
+            100,
+            217,
             348
           ],
-          "opaque_pixels": 9430,
-          "sha256": "b281daf6f13f97ea6e1472288ee746afd2e5e12b950e2f764ff82767203a9f93",
+          "opaque_pixels": 10421,
+          "sha256": "41ddcc960311b88288e351fcbced4749df465173e93d7e9f42454a70fb7465cf",
           "atlas_region": [
             1600,
             1536,
@@ -1402,13 +1402,13 @@
         {
           "frame": 14,
           "bounds": [
-            92,
-            162,
-            223,
+            93,
+            105,
+            216,
             348
           ],
-          "opaque_pixels": 9447,
-          "sha256": "7ad7e510b16122fe5ac070d11d2030d3276bf6ea45484302845f64d4c5d82eb7",
+          "opaque_pixels": 10698,
+          "sha256": "5a011cc9e53002111e9e7eaa9ae01d57060872fe8c0270813162d5c0cfa6fb5b",
           "atlas_region": [
             1920,
             1536,
@@ -1419,16 +1419,84 @@
         {
           "frame": 15,
           "bounds": [
-            92,
-            162,
-            223,
+            91,
+            120,
+            216,
             348
           ],
-          "opaque_pixels": 9404,
-          "sha256": "42a92998ea5a051860e61f27a2a28413ee77be32bc5535780ada9ef655a46711",
+          "opaque_pixels": 10411,
+          "sha256": "331d4cfada65b2b55355699ddefa33564ffa422d5bbee43031087dacab8984a9",
           "atlas_region": [
             2240,
             1536,
+            320,
+            384
+          ]
+        },
+        {
+          "frame": 16,
+          "bounds": [
+            88,
+            147,
+            216,
+            348
+          ],
+          "opaque_pixels": 10190,
+          "sha256": "a2e829eb94c0ae3a8b403be8467290f63cff4755863bf04c20bf417c078181c2",
+          "atlas_region": [
+            0,
+            1920,
+            320,
+            384
+          ]
+        },
+        {
+          "frame": 17,
+          "bounds": [
+            81,
+            160,
+            215,
+            348
+          ],
+          "opaque_pixels": 10041,
+          "sha256": "3265fed05f6654fd4dc1aded5a73f824d64b2b3e0c8ee8b4433dd608cbb7dc2c",
+          "atlas_region": [
+            320,
+            1920,
+            320,
+            384
+          ]
+        },
+        {
+          "frame": 18,
+          "bounds": [
+            77,
+            160,
+            214,
+            348
+          ],
+          "opaque_pixels": 10120,
+          "sha256": "198050a71c7afeb00cf81c935218cd562ecca646ecb76e4f98c70a73b604804a",
+          "atlas_region": [
+            640,
+            1920,
+            320,
+            384
+          ]
+        },
+        {
+          "frame": 19,
+          "bounds": [
+            80,
+            160,
+            214,
+            348
+          ],
+          "opaque_pixels": 10137,
+          "sha256": "f163a691782a0a8199ee29415b58316eaf5999523ddd8e7f59ab00a5f01c4ace",
+          "atlas_region": [
+            960,
+            1920,
             320,
             384
           ]
@@ -1450,36 +1518,36 @@
           [
             1,
             1537,
-            126,
-            206,
-            82,
-            142
+            112,
+            230,
+            101,
+            118
           ],
           [
-            129,
+            115,
             1537,
-            133,
-            189,
-            75,
-            159
+            141,
+            205,
+            72,
+            143
           ]
         ],
         [
           [
-            264,
+            258,
             1537,
-            126,
-            206,
-            82,
-            142
+            112,
+            230,
+            101,
+            118
           ],
           [
-            392,
+            372,
             1537,
-            133,
-            189,
-            75,
-            159
+            141,
+            205,
+            72,
+            143
           ]
         ]
       ],
@@ -1487,13 +1555,13 @@
         {
           "frame": 0,
           "bounds": [
-            81,
-            142,
-            209,
+            100,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 9874,
-          "sha256": "216c3a49677b005e41b877e03dae83a3442b1163e3da89af1696c619f8f2b394",
+          "opaque_pixels": 9659,
+          "sha256": "0028e67aaa500fe7b2ca01d990561a365f6155b32dff71d1b3d57b4a46c22dc5",
           "atlas_region": [
             0,
             0,
@@ -1504,13 +1572,13 @@
         {
           "frame": 1,
           "bounds": [
-            82,
-            142,
-            208,
+            101,
+            118,
+            213,
             348
           ],
-          "opaque_pixels": 9830,
-          "sha256": "112868aa176644c629dd6ac9e1bcd5f10b1cb799bf100a4f2d30c215a9dd18ab",
+          "opaque_pixels": 9432,
+          "sha256": "3b99978e4fc76a73e29cbcb39600979fd2d2256b0a42405ff04dc17d03673e28",
           "atlas_region": [
             320,
             0,
@@ -1521,13 +1589,13 @@
         {
           "frame": 2,
           "bounds": [
-            75,
-            159,
-            208,
+            72,
+            143,
+            213,
             348
           ],
-          "opaque_pixels": 9738,
-          "sha256": "7c2cf49f375c2b1212b88cb195906a9b45f24bf79eab3f779496f43710ea298d",
+          "opaque_pixels": 10692,
+          "sha256": "1ad4fe462d1c5ca7df464ff075331fb92ae718d699f3d466ac19f6e311f0482b",
           "atlas_region": [
             640,
             0,
@@ -1538,13 +1606,13 @@
         {
           "frame": 3,
           "bounds": [
-            75,
-            159,
-            208,
+            73,
+            143,
+            213,
             348
           ],
-          "opaque_pixels": 9761,
-          "sha256": "f860e6827375791c5ffed2b9c0a400f3ca4f266f99914a900fff3aa231cd8ea8",
+          "opaque_pixels": 10670,
+          "sha256": "56fb0a91516a28a2683f048e1305b5a5f756dc7654822d28f1f6d0887dc61435",
           "atlas_region": [
             960,
             0,
@@ -1556,12 +1624,12 @@
           "frame": 4,
           "bounds": [
             79,
-            172,
-            213,
+            154,
+            209,
             348
           ],
-          "opaque_pixels": 9730,
-          "sha256": "ef148a829ea674b2c827672e93ed8bf2c396980ac71a13ed8e4b00aa3d9ad691",
+          "opaque_pixels": 9973,
+          "sha256": "36ae4af0292fabf7a88a0a6ece2d67e5449face1843fca8768b4fc109fda5ca6",
           "atlas_region": [
             1280,
             0,
@@ -1572,13 +1640,13 @@
         {
           "frame": 5,
           "bounds": [
-            78,
-            172,
-            213,
+            80,
+            154,
+            210,
             348
           ],
-          "opaque_pixels": 9729,
-          "sha256": "a270e8e85d1078d546d76a2b032b66af6211347e89bcbd2eb5eb3f0f7cb35d92",
+          "opaque_pixels": 10061,
+          "sha256": "a2365c77ab30a6218aaab5822ce8f6563bda29d9586da38552d68e371f680022",
           "atlas_region": [
             1600,
             0,
@@ -1590,12 +1658,12 @@
           "frame": 6,
           "bounds": [
             80,
-            171,
-            214,
+            154,
+            210,
             348
           ],
-          "opaque_pixels": 9436,
-          "sha256": "9fa5f5990f374730eacee350f53c1f491f9e628cdcfb142fcf432ff850457895",
+          "opaque_pixels": 10048,
+          "sha256": "9a0bac1be48c2db4d3981968b9f28dd55150c99a3efb3abc2acaea42410cc9a4",
           "atlas_region": [
             1920,
             0,
@@ -1606,13 +1674,13 @@
         {
           "frame": 7,
           "bounds": [
-            80,
-            170,
+            75,
+            166,
             214,
             348
           ],
-          "opaque_pixels": 9445,
-          "sha256": "876e388fb2cd7767d15b736911761fb63d6ce09e0424b4b7811328ffb93bd7e8",
+          "opaque_pixels": 9810,
+          "sha256": "bd6ef697d18ec7ed17f78f204191a9988ead6e3903c60cc11fc1e08912dc2512",
           "atlas_region": [
             2240,
             0,
@@ -1623,13 +1691,13 @@
         {
           "frame": 8,
           "bounds": [
-            83,
-            169,
-            215,
+            76,
+            166,
+            214,
             348
           ],
-          "opaque_pixels": 9473,
-          "sha256": "220ca6dde4d0b308829bd29648be05fa337c7a7e4a6b328771486253233f80cd",
+          "opaque_pixels": 9778,
+          "sha256": "08145c40d47aca90f0124760431b87dfeae02c6f9b54e719329580e5c44e6a12",
           "atlas_region": [
             0,
             384,
@@ -1640,13 +1708,13 @@
         {
           "frame": 9,
           "bounds": [
-            83,
-            169,
-            216,
+            80,
+            168,
+            215,
             348
           ],
-          "opaque_pixels": 9579,
-          "sha256": "2c52f953c86180dfbfc4de4c320ca7c409ff25438add37a5dc4ee58cc8692605",
+          "opaque_pixels": 9819,
+          "sha256": "49c71b16501ebe6b5a9cafb1ad3a8bb893faf1cd3f0b1133098feeadc72b6a01",
           "atlas_region": [
             320,
             384,
@@ -1657,13 +1725,13 @@
         {
           "frame": 10,
           "bounds": [
-            84,
+            80,
             168,
-            216,
+            215,
             348
           ],
-          "opaque_pixels": 9650,
-          "sha256": "15a196fd7e71daf021e112882883b6d2c9d325d6dc27e2bed0cf59cfbd792310",
+          "opaque_pixels": 9844,
+          "sha256": "4e6686fac246491b384f2fe8e45a55b55ad8a7cb8a89b6f623bda1eee639067c",
           "atlas_region": [
             640,
             384,
@@ -1674,13 +1742,13 @@
         {
           "frame": 11,
           "bounds": [
-            84,
+            85,
             168,
             216,
             348
           ],
-          "opaque_pixels": 9669,
-          "sha256": "32bd9e49ff836b3eef5fe607208eab8298c122268dfcf8fb7bfc2a897bb1606f",
+          "opaque_pixels": 9778,
+          "sha256": "d69523eb8f97348eae545ed6ecd057de3428dbe9068abef7f7e6d8863d1fe193",
           "atlas_region": [
             960,
             384,
@@ -1697,7 +1765,7 @@
             348
           ],
           "opaque_pixels": 9376,
-          "sha256": "e077e57da1ac8fa47452e19aca23ced2bd36cd6f1834c03442669b8f44d2b597",
+          "sha256": "696f5f7e012ce58bb65f43571ea963f69988b3c7ed4273289fe5e18c09b45d46",
           "atlas_region": [
             1280,
             384,
@@ -1714,7 +1782,7 @@
             348
           ],
           "opaque_pixels": 9318,
-          "sha256": "06dfbab76ba30d2dffa59141755a50f030966f52565e493550497b236b2673f7",
+          "sha256": "3e57123d0b4c7e022c5ef19301fd53f7f84ea78b9402514652738bb4de1d8230",
           "atlas_region": [
             1600,
             384,
@@ -1731,7 +1799,7 @@
             348
           ],
           "opaque_pixels": 9318,
-          "sha256": "ad90a8459e9dbb380ced13938788125f57591ed4fb77862b7dd3fb054312b8ba",
+          "sha256": "ea83d486be4cffab996b8991354e4a4175e7d96e777b1c607f6a8bb2553285cf",
           "atlas_region": [
             1920,
             384,
@@ -1748,7 +1816,7 @@
             348
           ],
           "opaque_pixels": 9103,
-          "sha256": "e5bda08316f6b56ac323807b12f1ea426dee980eef0a9b8f7c15a4c2ab90f9ba",
+          "sha256": "c65535b8d9f4aefa5f3fde72374e186cfa4b5e079e763e6c1447958182f5adda",
           "atlas_region": [
             2240,
             384,
@@ -1765,7 +1833,7 @@
             348
           ],
           "opaque_pixels": 9110,
-          "sha256": "7edd6ad45361467a8b45bd7b0e54536d1bbc7147a741715734ff8b461926c018",
+          "sha256": "a651b6afe97c6f88df76f790888766254f8aa1bee60f7a1212c1e2fab564d0c6",
           "atlas_region": [
             0,
             768,
@@ -1782,7 +1850,7 @@
             348
           ],
           "opaque_pixels": 9003,
-          "sha256": "9c202eee6342811c4fcf2c1471bba1159ba7dcb84b19745d2ffc82802083de40",
+          "sha256": "12926f4ab2a43cee3a10c746cc3759b59956b488d643a8060af83155dad33cd6",
           "atlas_region": [
             320,
             768,
@@ -1799,7 +1867,7 @@
             348
           ],
           "opaque_pixels": 8987,
-          "sha256": "e53d5289da034a56d7f57f5e742864fe6d5f1936bc5fcb255b7a0a6a65595094",
+          "sha256": "b91121eb74819b15e3f104df1c95babe502827c38f38cb805c40a79e923ffbcd",
           "atlas_region": [
             640,
             768,
@@ -1816,7 +1884,7 @@
             348
           ],
           "opaque_pixels": 9226,
-          "sha256": "c61619ea933b13827c645a3250fd0b8a964f5edb13910fa01c20a82d006a018f",
+          "sha256": "b73b95fc1aa131f9667e942f25571ec0ae1e5d1e40fa616f898bd40c6333f8c0",
           "atlas_region": [
             960,
             768,
@@ -1833,7 +1901,7 @@
             348
           ],
           "opaque_pixels": 9379,
-          "sha256": "008b3a03e865af5c59aa1f61b18819e5b991c64b452ea571ea8c27ef38095e43",
+          "sha256": "d717c15244a4e525d9b9e681e2c44968e33b7a3dec4445ba8f523a31a839fe6e",
           "atlas_region": [
             1280,
             768,
@@ -1850,7 +1918,7 @@
             348
           ],
           "opaque_pixels": 9397,
-          "sha256": "eb317e4c4b99e079c7c7b55c2d2729a0ce9646e4a37028e3ce50671c23ff8fdb",
+          "sha256": "f09287d14af764c8b2def0808c84c02de36ba51c296c08712df6f5637ef4c1d9",
           "atlas_region": [
             1600,
             768,
@@ -1867,7 +1935,7 @@
             348
           ],
           "opaque_pixels": 9366,
-          "sha256": "9b7a216a80f3b1a25e2027582e065f08a3102e8c347384225d7229e44d7daec0",
+          "sha256": "322b07343f40745711a52a504085d722756901100ebf3318013c80d6f9ac7fda",
           "atlas_region": [
             1920,
             768,
@@ -1909,35 +1977,35 @@
           [
             1,
             1921,
-            140,
+            139,
             188,
-            87,
+            92,
             160
           ],
           [
-            143,
+            142,
             1921,
-            149,
+            136,
             188,
-            72,
+            97,
             160
           ]
         ],
         [
           [
-            294,
+            280,
             1921,
-            140,
+            139,
             188,
-            87,
+            92,
             160
           ],
           [
-            436,
+            421,
             1921,
-            149,
+            136,
             188,
-            72,
+            97,
             160
           ]
         ]
@@ -1963,13 +2031,13 @@
         {
           "frame": 1,
           "bounds": [
-            87,
+            92,
             160,
-            227,
+            231,
             348
           ],
-          "opaque_pixels": 9008,
-          "sha256": "3fc1e6a9917ecff1473c19b0f7193ac0ff45e837b579d007d9cf0281b212c6f3",
+          "opaque_pixels": 9396,
+          "sha256": "a6b83be9a3d797308fcf5dffc46e7279125e82259da9fe94870b492f875d2286",
           "atlas_region": [
             320,
             1152,
@@ -1980,13 +2048,13 @@
         {
           "frame": 2,
           "bounds": [
-            72,
+            105,
             160,
-            221,
+            236,
             348
           ],
-          "opaque_pixels": 8836,
-          "sha256": "ae044c11c899f202a6bcacf5a174ca0465875cc8df0d7d423ee79198d178727e",
+          "opaque_pixels": 9186,
+          "sha256": "19ba16e80d62ef33eb5bd0c31893b96e6983234fe2b60217c270002ea74a1992",
           "atlas_region": [
             640,
             1152,
@@ -1997,13 +2065,13 @@
         {
           "frame": 3,
           "bounds": [
-            55,
-            161,
-            200,
+            109,
+            160,
+            237,
             348
           ],
-          "opaque_pixels": 7713,
-          "sha256": "a8bdb1e17a154fbe8400b20dcdece2ab4f2611354f27877068b551e3849e18cf",
+          "opaque_pixels": 8800,
+          "sha256": "042cbe90ab594dd5cc419174d4560b0b757584cf6ef2dcc0ab4b42d60100000d",
           "atlas_region": [
             960,
             1152,
@@ -2014,13 +2082,13 @@
         {
           "frame": 4,
           "bounds": [
-            64,
-            164,
-            195,
+            110,
+            160,
+            236,
             348
           ],
-          "opaque_pixels": 7885,
-          "sha256": "f6e6fe6404227489086af73905cda7a243646b01dd9471e01377adb1d85bcbc9",
+          "opaque_pixels": 9092,
+          "sha256": "12ea9654f6959983104fe6743ad3a706e8d57b9eb270da302f2e378870cc062d",
           "atlas_region": [
             1280,
             1152,
@@ -2031,13 +2099,13 @@
         {
           "frame": 5,
           "bounds": [
-            83,
-            160,
-            192,
+            110,
+            156,
+            230,
             348
           ],
-          "opaque_pixels": 7983,
-          "sha256": "e45246f7a074964bef95d49d7fb49b9e8eadfbbb03f5cb40a80e84543a59807a",
+          "opaque_pixels": 9211,
+          "sha256": "1cb1c405fedac47120d5649b0c72f66771949b8216789a8bd66a1944ce01ee89",
           "atlas_region": [
             1600,
             1152,
@@ -2048,13 +2116,13 @@
         {
           "frame": 6,
           "bounds": [
-            104,
-            156,
-            190,
+            110,
+            153,
+            211,
             348
           ],
-          "opaque_pixels": 7796,
-          "sha256": "383192b9ee39d5faff232958ab047a3ed44f67f761d6a0dfdd6398bb1af57ab9",
+          "opaque_pixels": 8519,
+          "sha256": "d564db46398e09ad8839fa302467df095bd858c3a71a13921360c6903186756e",
           "atlas_region": [
             1920,
             1152,
@@ -2065,13 +2133,13 @@
         {
           "frame": 7,
           "bounds": [
-            102,
-            149,
-            219,
+            110,
+            153,
+            211,
             348
           ],
-          "opaque_pixels": 9094,
-          "sha256": "c49b45cf2cdc30f18ccc30ba0752063325e69e4dabea38403261613f3e3e202f",
+          "opaque_pixels": 8519,
+          "sha256": "d564db46398e09ad8839fa302467df095bd858c3a71a13921360c6903186756e",
           "atlas_region": [
             2240,
             1152,
@@ -2082,13 +2150,13 @@
         {
           "frame": 8,
           "bounds": [
-            101,
-            157,
-            239,
+            110,
+            160,
+            224,
             348
           ],
-          "opaque_pixels": 9149,
-          "sha256": "c317b5c3963439b373cd9fa303a0f74ef8a9f3ed299f82a95bfbe8a6ece8d058",
+          "opaque_pixels": 9230,
+          "sha256": "3d22718364c04607fa18ddf057405a642bdf58dbd3e12a8fec8dd9ddd8fbac72",
           "atlas_region": [
             0,
             1536,
@@ -2099,13 +2167,13 @@
         {
           "frame": 9,
           "bounds": [
-            99,
-            171,
-            303,
+            110,
+            161,
+            289,
             348
           ],
-          "opaque_pixels": 9315,
-          "sha256": "9882db66af195ab1d068279820f04eca43cbc9d18afb3d309d31591210faf0c1",
+          "opaque_pixels": 9177,
+          "sha256": "8908fde992015704bd523650a54c490ef1db25f6ee12fc664590c0c82e05d57a",
           "atlas_region": [
             320,
             1536,
@@ -2116,13 +2184,13 @@
         {
           "frame": 10,
           "bounds": [
-            94,
-            171,
+            108,
+            161,
             318,
             348
           ],
-          "opaque_pixels": 9875,
-          "sha256": "084372a170b312a3e72303db50180850580fd0258ff478b939b5f4769e4abb0e",
+          "opaque_pixels": 9155,
+          "sha256": "aad3b3e13f86bf22792e004133ed80ded2a621a1030670813413883f0fd5a176",
           "atlas_region": [
             640,
             1536,
@@ -2133,13 +2201,13 @@
         {
           "frame": 11,
           "bounds": [
-            96,
-            117,
-            292,
+            110,
+            150,
+            312,
             348
           ],
-          "opaque_pixels": 10318,
-          "sha256": "83a443bd65ccee975fe22415e955be14f2cd7b69bef0de73fcd61b0fc3d1124f",
+          "opaque_pixels": 9298,
+          "sha256": "832ed0ba0e46e7bcfac013c1e0b4e3fc72daa9b5af21f294e6d7bbb8db3e39cf",
           "atlas_region": [
             960,
             1536,
@@ -2150,13 +2218,13 @@
         {
           "frame": 12,
           "bounds": [
-            96,
-            88,
-            258,
+            109,
+            98,
+            284,
             348
           ],
-          "opaque_pixels": 10524,
-          "sha256": "c665e0a3879a65e8835d2432cc29b1f22233a92ea16ee3131d5f9744325d1c52",
+          "opaque_pixels": 9454,
+          "sha256": "2cb056f4bdc873e6343d2b15030f6c5fa6084114d8386381096b5b2eba575465",
           "atlas_region": [
             1280,
             1536,
@@ -2167,13 +2235,13 @@
         {
           "frame": 13,
           "bounds": [
-            96,
-            74,
-            227,
+            108,
+            65,
+            235,
             348
           ],
-          "opaque_pixels": 10213,
-          "sha256": "d2d082d99dc353635d3f59df3f2f17ccdff6571c440a005e08a6d3b306a87584",
+          "opaque_pixels": 9558,
+          "sha256": "28924f290726a69e3946838b7d68ccfc288b9509ed33cce2d5f5996fde225e97",
           "atlas_region": [
             1600,
             1536,
@@ -2184,13 +2252,13 @@
         {
           "frame": 14,
           "bounds": [
-            96,
-            76,
-            220,
+            108,
+            60,
+            212,
             348
           ],
-          "opaque_pixels": 10166,
-          "sha256": "a3f4ed978f3b9171963cc04cc082a4087bc3af72a098ac149675028bc432c34d",
+          "opaque_pixels": 9638,
+          "sha256": "4074b1a415319c5e7b1a07a1f46dfd17b1dc22b5fcf6903ad95fc59f21eaac9a",
           "atlas_region": [
             1920,
             1536,
@@ -2201,13 +2269,13 @@
         {
           "frame": 15,
           "bounds": [
-            99,
-            97,
-            216,
+            108,
+            69,
+            210,
             348
           ],
-          "opaque_pixels": 10008,
-          "sha256": "91f936de3152a7a69cb5ad2c0824cfb093b001bed08ce39dabb458d77b3a381b",
+          "opaque_pixels": 9635,
+          "sha256": "68372ecd99502835ca9acb8cff64b17440e21994ccb736e7aa6ad47d8e6575c7",
           "atlas_region": [
             2240,
             1536,
@@ -2218,13 +2286,13 @@
         {
           "frame": 16,
           "bounds": [
-            100,
-            108,
-            216,
+            106,
+            85,
+            212,
             348
           ],
-          "opaque_pixels": 10061,
-          "sha256": "aec824350ce27962ff0a2435aec5f544e9bb556eeba0dda96da04f2d62ae1a35",
+          "opaque_pixels": 9622,
+          "sha256": "06a4dfcfc347c3678a48d7ed618adc9e97d8b2dafc0b05b43dd860a96a2c76cb",
           "atlas_region": [
             0,
             1920,
@@ -2235,13 +2303,13 @@
         {
           "frame": 17,
           "bounds": [
-            99,
-            120,
+            101,
+            118,
             214,
             348
           ],
-          "opaque_pixels": 9976,
-          "sha256": "63068890c418921c52928e147b0c58b2fb831a9055c345cb51b0f68cc9065561",
+          "opaque_pixels": 9561,
+          "sha256": "e47ef1fb5a17bfb1bb122fad1cbff79ce90921c3dfce292a41214b617e42201a",
           "atlas_region": [
             320,
             1920,
@@ -2252,13 +2320,13 @@
         {
           "frame": 18,
           "bounds": [
-            93,
-            126,
-            213,
+            101,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 9936,
-          "sha256": "c1c52017c2e80d3eba273b81395794f000a95c69d94c56732a2c0e5a1499c3a4",
+          "opaque_pixels": 9581,
+          "sha256": "28ef520593f3e19212163db601bf43c287a9ba09fbb511d524c897b6dad0bf66",
           "atlas_region": [
             640,
             1920,
@@ -2269,13 +2337,13 @@
         {
           "frame": 19,
           "bounds": [
-            81,
-            142,
-            209,
+            100,
+            118,
+            214,
             348
           ],
-          "opaque_pixels": 9874,
-          "sha256": "216c3a49677b005e41b877e03dae83a3442b1163e3da89af1696c619f8f2b394",
+          "opaque_pixels": 9659,
+          "sha256": "0028e67aaa500fe7b2ca01d990561a365f6155b32dff71d1b3d57b4a46c22dc5",
           "atlas_region": [
             960,
             1920,

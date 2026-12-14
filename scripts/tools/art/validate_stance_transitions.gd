@@ -8,7 +8,7 @@ func _validate() -> bool:
 	var textures := "res://assets/textures/sprites/amber_fox_style_v2/greatsword_stance_transition/"
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(meta + "manifest.json"))
 	var expected_frames := int(manifest.whole_figure_frames_verified)
-	assert(expected_frames == 116)
+	assert(expected_frames == 120)
 	var frames := load(meta + "sprite_frames.tres") as SpriteFrames
 	assert(frames != null and frames.get_animation_names().size() == 6)
 	var entries := load(meta + "breath_entries.tres") as SpriteFrames

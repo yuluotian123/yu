@@ -4,146 +4,146 @@
 
 [sub_resource type="AtlasTexture" id="stance_high_to_low_breath_1_1"]
 atlas = ExtResource("atlas")
-region = Rect2(1, 1537, 126, 206)
-margin = Rect2(82, 142, 194, 178)
+region = Rect2(1, 1537, 112, 230)
+margin = Rect2(101, 118, 208, 154)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_high_to_low_breath_1_2"]
 atlas = ExtResource("atlas")
-region = Rect2(129, 1537, 133, 189)
-margin = Rect2(75, 159, 187, 195)
+region = Rect2(115, 1537, 141, 205)
+margin = Rect2(72, 143, 179, 179)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_high_to_low_breath_2_1"]
 atlas = ExtResource("atlas")
-region = Rect2(264, 1537, 126, 206)
-margin = Rect2(82, 142, 194, 178)
+region = Rect2(258, 1537, 112, 230)
+margin = Rect2(101, 118, 208, 154)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_high_to_low_breath_2_2"]
 atlas = ExtResource("atlas")
-region = Rect2(392, 1537, 133, 189)
-margin = Rect2(75, 159, 187, 195)
+region = Rect2(372, 1537, 141, 205)
+margin = Rect2(72, 143, 179, 179)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_high_to_mid_breath_1_1"]
 atlas = ExtResource("atlas")
-region = Rect2(1, 1, 126, 213)
-margin = Rect2(84, 135, 194, 171)
+region = Rect2(1, 1, 113, 230)
+margin = Rect2(101, 118, 207, 154)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_high_to_mid_breath_1_2"]
 atlas = ExtResource("atlas")
-region = Rect2(129, 1, 124, 218)
-margin = Rect2(86, 130, 196, 166)
+region = Rect2(116, 1, 114, 246)
+margin = Rect2(106, 102, 206, 138)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_high_to_mid_breath_2_1"]
 atlas = ExtResource("atlas")
-region = Rect2(255, 1, 126, 213)
-margin = Rect2(84, 135, 194, 171)
+region = Rect2(232, 1, 113, 230)
+margin = Rect2(101, 118, 207, 154)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_high_to_mid_breath_2_2"]
 atlas = ExtResource("atlas")
-region = Rect2(383, 1, 124, 218)
-margin = Rect2(86, 130, 196, 166)
+region = Rect2(347, 1, 114, 246)
+margin = Rect2(106, 102, 206, 138)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_low_to_high_breath_1_1"]
 atlas = ExtResource("atlas")
-region = Rect2(1, 1921, 140, 188)
-margin = Rect2(87, 160, 180, 196)
+region = Rect2(1, 1921, 139, 188)
+margin = Rect2(92, 160, 181, 196)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_low_to_high_breath_1_2"]
 atlas = ExtResource("atlas")
-region = Rect2(143, 1921, 149, 188)
-margin = Rect2(72, 160, 171, 196)
+region = Rect2(142, 1921, 136, 188)
+margin = Rect2(97, 160, 184, 196)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_low_to_high_breath_2_1"]
 atlas = ExtResource("atlas")
-region = Rect2(294, 1921, 140, 188)
-margin = Rect2(87, 160, 180, 196)
+region = Rect2(280, 1921, 139, 188)
+margin = Rect2(92, 160, 181, 196)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_low_to_high_breath_2_2"]
 atlas = ExtResource("atlas")
-region = Rect2(436, 1921, 149, 188)
-margin = Rect2(72, 160, 171, 196)
+region = Rect2(421, 1921, 136, 188)
+margin = Rect2(97, 160, 184, 196)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_low_to_mid_breath_1_1"]
 atlas = ExtResource("atlas")
-region = Rect2(1, 1153, 139, 188)
-margin = Rect2(90, 160, 181, 196)
+region = Rect2(1, 1153, 138, 187)
+margin = Rect2(90, 161, 182, 197)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_low_to_mid_breath_1_2"]
 atlas = ExtResource("atlas")
-region = Rect2(142, 1153, 129, 188)
-margin = Rect2(96, 160, 191, 196)
+region = Rect2(141, 1153, 131, 185)
+margin = Rect2(96, 163, 189, 199)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_low_to_mid_breath_2_1"]
 atlas = ExtResource("atlas")
-region = Rect2(273, 1153, 139, 188)
-margin = Rect2(90, 160, 181, 196)
+region = Rect2(274, 1153, 138, 187)
+margin = Rect2(90, 161, 182, 197)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_low_to_mid_breath_2_2"]
 atlas = ExtResource("atlas")
-region = Rect2(414, 1153, 129, 188)
-margin = Rect2(96, 160, 191, 196)
+region = Rect2(414, 1153, 131, 185)
+margin = Rect2(96, 163, 189, 199)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_mid_to_high_breath_1_1"]
 atlas = ExtResource("atlas")
-region = Rect2(1, 385, 131, 184)
-margin = Rect2(93, 164, 189, 200)
+region = Rect2(1, 385, 133, 188)
+margin = Rect2(81, 160, 187, 196)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_mid_to_high_breath_1_2"]
 atlas = ExtResource("atlas")
-region = Rect2(134, 385, 132, 182)
-margin = Rect2(93, 166, 188, 202)
+region = Rect2(136, 385, 133, 188)
+margin = Rect2(81, 160, 187, 196)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_mid_to_high_breath_2_1"]
 atlas = ExtResource("atlas")
-region = Rect2(268, 385, 131, 184)
-margin = Rect2(93, 164, 189, 200)
+region = Rect2(271, 385, 133, 188)
+margin = Rect2(81, 160, 187, 196)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_mid_to_high_breath_2_2"]
 atlas = ExtResource("atlas")
-region = Rect2(401, 385, 132, 182)
-margin = Rect2(93, 166, 188, 202)
+region = Rect2(406, 385, 133, 188)
+margin = Rect2(81, 160, 187, 196)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_mid_to_low_breath_1_1"]
 atlas = ExtResource("atlas")
-region = Rect2(1, 769, 132, 186)
-margin = Rect2(92, 162, 188, 198)
+region = Rect2(1, 769, 132, 205)
+margin = Rect2(86, 143, 188, 179)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_mid_to_low_breath_1_2"]
 atlas = ExtResource("atlas")
-region = Rect2(135, 769, 137, 185)
-margin = Rect2(89, 163, 183, 199)
+region = Rect2(135, 769, 132, 204)
+margin = Rect2(86, 144, 188, 180)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_mid_to_low_breath_2_1"]
 atlas = ExtResource("atlas")
-region = Rect2(274, 769, 132, 186)
-margin = Rect2(92, 162, 188, 198)
+region = Rect2(269, 769, 132, 205)
+margin = Rect2(86, 143, 188, 179)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stance_mid_to_low_breath_2_2"]
 atlas = ExtResource("atlas")
-region = Rect2(408, 769, 137, 185)
-margin = Rect2(89, 163, 183, 199)
+region = Rect2(403, 769, 132, 204)
+margin = Rect2(86, 144, 188, 180)
 filter_clip = true
 
 [resource]
@@ -223,7 +223,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"stance_low_to_mid_breath_1",
-"speed": 44.0
+"speed": 50.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -234,7 +234,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"stance_low_to_mid_breath_2",
-"speed": 44.0
+"speed": 50.0
 }, {
 "frames": [{
 "duration": 1.0,

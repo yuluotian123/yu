@@ -25,6 +25,7 @@ public partial class ForestGladeComponent3D : Component3D
     private AnimatedSprite3D _actor;
     private VillageCharacterLighting _lighting;
     private VillageForeground _foreground;
+    private VillageWater _water;
     private Transform3D _pose;
     private Transform3D _scaledPose;
     private float _elapsed;
@@ -46,6 +47,8 @@ public partial class ForestGladeComponent3D : Component3D
         _surface = (ShaderMaterial)art.GetNode<MeshInstance3D>("Path").MaterialOverride;
         _lighting = new VillageCharacterLighting(_surface, false);
         _foreground = new VillageForeground(art, _surface);
+        _water = new VillageWater(art, _surface);
+        RenderingServer.FramePreDraw += ReflectWater;
         var particles = art.GetNode<MeshInstance3D>("Motes");
         _motes = (ShaderMaterial)particles.MaterialOverride.Duplicate();
         particles.MaterialOverride = _motes;
@@ -123,6 +126,9 @@ public partial class ForestGladeComponent3D : Component3D
         }
     }
 
+    // The camera rig finishes following the player after this component's update.
+    private void ReflectWater() => _water?.Update(_camera?.SceneCamera);
+
     private void UpdateActor()
     {
         var player = ModuleSystem.GetModule<IWorldModule>().Player;
@@ -166,6 +172,9 @@ public partial class ForestGladeComponent3D : Component3D
         _lighting?.Restore();
         _foreground?.Restore();
         _foreground = null;
+        RenderingServer.FramePreDraw -= ReflectWater;
+        _water?.Restore();
+        _water = null;
         if (GodotObject.IsInstanceValid(_viewport))
         {
             _viewport.Msaa3D = _msaa;

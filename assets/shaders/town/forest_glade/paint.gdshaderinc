@@ -52,6 +52,16 @@ void vertex() {
   p.x+=sway*(1.+cloud*.28*wind.x)*(kind==3.?min(.06,p.y*.21):.048);
  }
 
+ if(kind==20.){
+  // Each droplet starts at a real impact point. RGB carries phase, lift and azimuth.
+  vec3 spray=COLOR.rgb*2.;
+  float launch=1.45+spray.g*2.26;
+  float duration=2.*launch/9.81;
+  float age=fract(time/duration+spray.r)*duration;
+  p.y+=age*(launch-4.905*age);
+  float angle=spray.b*6.2831853;
+  p.xz+=age*vec2(cos(angle),sin(angle))*(.43+.43*launch);
+ }
  texcoord = vec2(UV.x, 1. - UV.y);
  vP = p;
  vC = COLOR.rgb * 2.;
@@ -61,6 +71,7 @@ void vertex() {
 }
 
 #include "res://assets/shaders/town/forest_glade/canopy.gdshaderinc"
+#include "res://assets/shaders/town/forest_glade/valley.gdshaderinc"
 
 // Sample within one of the 4 x 4 painted swatches. Mirror at its borders.
 vec3 swatch(float col,float row,vec2 coord){
@@ -70,6 +81,8 @@ vec3 swatch(float col,float row,vec2 coord){
 void fragment(){
  vec3 cameraPosition = (CAMERA_POSITION_WORLD - ORIGIN)/UNIT;
  vec3 p=vP,n=normalize(vN),base=vC;
+ bool reflected_view=cameraPosition.y<-.31 && !IN_SHADOW_PASS;
+ if(reflected_view && p.y<-.31)discard;
  float fade=0.;
  if(!IN_SHADOW_PASS && foreground!=0.)fade=reveal(p,cameraPosition,hero);
 #ifdef FOREGROUND
@@ -80,6 +93,16 @@ void fragment(){
  if(fade>.001)discard;
 #endif
  int materialId=int(vK+.5);
+ if(materialId==21){
+  vec2 face=vec2(p.x-p.z*.8,p.y+.21*p.z);
+  vec2 stone_uv=mix(face,p.xz,smoothstep(.46,.89,abs(n.y)));
+  float cracks=noiseAt(stone_uv*4.3);
+  float moss=noiseAt(stone_uv*2.8+.37*cracks)+.31*noiseAt(stone_uv*8.);
+  base*=.38+1.13*swatch(3.,0.,stone_uv*.79);
+  base=mix(base,vec3(.269,.465,.16)*(.58+cracks*.64),
+    smoothstep(.97,1.32,moss+.43*n.y)*.83);
+  base*=.74+.29*smoothstep(-.34,.38,p.y)+.13*cracks;
+ }
  if(materialId==11){
   vec4 sprig=texture(oak,texcoord);
   if(sprig.a<.47) discard;
@@ -184,6 +207,9 @@ void fragment(){
     c += water_sky*film*(.035+.26*fresnel)*(1.-weather_wet_roughness);
     c = mix(c,water_sky*mirror+length(wet.zw)*1.1,wet.y*(1.-cover));
  }
+ if(materialId>=16 && materialId<=20){
+  c=valley_color(materialId,p,vC,cameraPosition,sun,SCREEN_UV,INV_VIEW_MATRIX[0].xz);
+ }
  if(materialId==5)c=base*vec3(1.13,1.13,1.04);
  if(materialId==14){
    float glow=smoothstep(.24,.69,noiseAt(wall*1.42));
@@ -202,8 +228,17 @@ void fragment(){
  haze = mix(haze,vec3(.62,.74,.80),cloud*.86);
  haze = mix(haze,vec3(.17,.31,.52)*(.74+.26*moon),night);
  if(materialId==5 || materialId==14) fog *= 1.-cloud*.52;
+ if(materialId>=16 && materialId<=20){
+  float mist=1.-exp(-(.021+air_density)*max(dist-11.+air_density*25.,0.));
+  fog=mist;
+  haze=mix(haze,vec3(.63,.84,.88),.58*(1.-twilight)*(1.-night)*(1.-cloud));
+ }
+ if(materialId>=18 && materialId<=21){
+  vec3 spray=mix(vec3(.78,.899,.912)*sky_light,vec3(.183,.34,.51),night);
+  c=mix(c,spray*(1.-.34*cloud),splash_mist(p));
+ }
  c=mix(c,haze,fog);
- if(!IN_SHADOW_PASS && fade<.72 && p.y>.22){
+ if(!reflected_view && !IN_SHADOW_PASS && fade<.72 && p.y>.22){
   vec3 right=normalize(vec3(INV_VIEW_MATRIX[0].x,0.,INV_VIEW_MATRIX[0].z));
   vec3 outline=covered_actor(c,p,cameraPosition,hero,right,1.-night);
   c=mix(outline,c,smoothstep(.03,.72,fade));
@@ -214,7 +249,7 @@ void fragment(){
  // A real directional shadow replaces the fixed projection as the sun travels.
  // Preserve the hand-painted fill through physical exposure changes.
  float moving = shadow_mix*(1.-direct_loss)*.69;
- if(materialId==5 || materialId==14) moving=0.;
+ if(reflected_view || materialId==5 || materialId==14 || (materialId>=16 && materialId<=20)) moving=0.;
 #ifdef FOREGROUND
  // Composite the nearest surface against a single opaque copy. This avoids
  // stacking all of the leaves, shingles and back faces into a solid wall.
@@ -223,7 +258,10 @@ void fragment(){
  painted=blend*blend;
  moving*=(1.-fade)*(1.-fade);
  ALPHA=1.;
- DEPTH=mix(FRAGCOORD.z,background_z,smoothstep(.03,1.,max(foreground,fade))*.999);
+ // Once the view opens, retain the underlying billboard depth for the focus pass.
+ // A small positive bias still orders overlapping foreground faces in reverse Z.
+ float revealed_z=mix(background_z,FRAGCOORD.z,.0001);
+ DEPTH=mix(FRAGCOORD.z,revealed_z,smoothstep(.03,.94,max(foreground,fade)));
 #endif
  EMISSION = painted*(1.-moving)*EXPOSURE;
  ALBEDO = painted*moving;

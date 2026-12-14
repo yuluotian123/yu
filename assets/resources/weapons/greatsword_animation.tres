@@ -7,6 +7,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_stance_transition/breath_entries.tres" id="8_breath"]
 [ext_resource type="SpriteFrames" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_stance_movement/sprite_frames.tres" id="5_movement"]
 [ext_resource type="SpriteFrames" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/sprite_frames.tres" id="6_attacks"]
+[ext_resource type="SpriteFrames" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/breath_entries.tres" id="9_attack_entries"]
 
 [ext_resource type="SpriteFrames" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_jump/sprite_frames.tres" id="7_jumps"]
 
@@ -18,6 +19,12 @@ TransitionFrames = ExtResource("4_transitions")
 TransitionBreathEntries = ExtResource("8_breath")
 ActionFrames = ExtResource("5_movement")
 AttackFrames = ExtResource("6_attacks")
+AttackEntryIdles = Dictionary[StringName, StringName]({
+&"attack_high_1": &"idle_high",
+&"attack_mid_1": &"idle_mid",
+&"attack_low_1": &"idle_low"
+})
+AttackBreathEntries = ExtResource("9_attack_entries")
 JumpFrames = ExtResource("7_jumps")
 FrameSize = Vector2i(256, 256)
 FootAnchor = Vector2i(128, 219)

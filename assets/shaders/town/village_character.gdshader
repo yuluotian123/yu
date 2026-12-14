@@ -115,7 +115,7 @@ void fragment(){
  vec3 ink=texel.rgb;
  float top=smoothstep(.025,1.25,wp.y);
  ink=mix(ink,vec3(dot(ink,vec3(.28,.62,.10))),.062);
- ink=max(vec3(0.),(ink-.49)*1.119+.481)*(.923+.096*top);
+ ink=max(vec3(0.),(ink-.49)*1.22+.463)*(.929+.09*top);
  ink*=1.-.21*rim;
  vec3 c;
  float moving=0.;

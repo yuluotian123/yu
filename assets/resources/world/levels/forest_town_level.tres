@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://xec14ets2y0y" path="res://assets/resources/world/locations/forest_town_level_location.tres" id="1_t2bqu"]
 [ext_resource type="Script" uid="uid://bumfx6rt7wbfp" path="res://scripts/gamelogic/world/definitions/WorldLevelDefinition.cs" id="2_psipy"]
+[ext_resource type="Shader" uid="uid://xq32x43cab1" path="res://assets/shaders/town/forest_glade/village.gdshader" id="3_glade"]
 
 [resource]
 resource_name = "森林小镇 · 关卡"
@@ -11,3 +12,4 @@ Location = ExtResource("1_t2bqu")
 ExportPortalRoutes = true
 Id = "209a74242d3e4c8ba415cd6ced08beea"
 DisplayName = "森林小镇"
+metadata/_preload_village_shader = ExtResource("3_glade")

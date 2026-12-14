@@ -28,9 +28,9 @@
 
 ## 验证与复查
 
-`assets/scenes/tests/world_save.tscn` 使用真实森林场景的临时副本，只写入 `.godot/crash-save/stress/`。检查 12 次保存、24 次目录编译、强制托管回收后，缓存目录保持同一 C# 实例且内容更新。运行日志位于 `.godot/crash-save/save-stress.log`。该检查不等价于长时间 GUI 编辑和后台导入压力测试。
+`assets/scenes/tests/world_save.tscn` 使用真实森林场景的临时副本，只写入 `.godot/crash-save/stress/`。检查 12 次保存、24 次目录编译、强制托管回收后，缓存目录保持同一 C# 实例且内容更新。该检查不等价于长时间 GUI 编辑和后台导入压力测试。
 
-诊断产物位于 `.godot/crash-save/`；原始转储保留在 Windows CrashDumps 目录。后续如再次发生，应按新的异常码、PID 和 RVA 分别追踪，不把所有保存崩溃归到同一个问题。
+这次检查的临时输出已清理。原始转储另存于 Windows CrashDumps 目录。后续如再次发生，应按新的异常码、PID 和 RVA 分别追踪，不把所有保存崩溃归到同一个问题。
 
 ## 独立玩法测试的退出异常
 

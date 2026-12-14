@@ -1,14 +1,16 @@
 """提取跳跃 RGB 并核对 Aseprite 交付，生成无损预览和逐区域审核清单。"""
 import argparse
+import binascii
 import hashlib
 import json
 import os
+import struct
+import zlib
 from pathlib import Path
 
 import av
 import numpy as np
 from PIL import Image, ImageDraw
-from package_stance_attacks import pack_apng
 
 ROOT = Path(__file__).resolve().parents[3]
 GROUP = 'amber_fox_style_v2/greatsword_jump'
@@ -20,6 +22,30 @@ REVIEW = ROOT/'.godot/art-validation/greatsword_jump'
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', 'utf-8')
+
+
+def pack_apng(path, frames, times):
+    def chunk(kind, data):
+        return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', binascii.crc32(kind + data) & 0xffffffff)
+    w, h = frames[0].size
+    data = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0))
+    data += chunk(b'acTL', struct.pack('>II', len(frames), 1))
+    seq = 0
+    for n, (im, ms) in enumerate(zip(frames, times)):
+        data += chunk(b'fcTL', struct.pack('>IIIIIHHBB', seq, w, h, 0, 0, ms, 1000, 0, 0))
+        seq += 1
+        rgba = im.tobytes()
+        compressed = zlib.compress(b''.join(b'\x00' + rgba[y*w*4:(y+1)*w*4] for y in range(h)), 9)
+        data += chunk(b'IDAT' if n == 0 else b'fdAT', compressed if n == 0 else struct.pack('>I', seq) + compressed)
+        if n:
+            seq += 1
+    path.write_bytes(data + chunk(b'IEND', b''))
+    with Image.open(path) as check:
+        assert check.n_frames == len(frames) and check.info['loop'] == 1
+        for n, expected in enumerate(frames):
+            check.seek(n)
+            assert np.array_equal(np.array(check.convert('RGBA')), np.array(expected))
+            assert abs(check.info['duration'] - times[n]) < 0.001
 
 
 def prepare(config):
@@ -74,7 +100,7 @@ def package(config):
             record['sha256']=hashlib.sha256((path/'frames'/f'jump_{i:03d}.png').read_bytes()).hexdigest()
         times=[f['duration_ms'] for f in spec['frames']]
         pack_apng(path/'jump.apng',frames,times)
-        audit=META/'audit'/f"{spec['stance']}.json"
+        audit=REVIEW/'audit'/f"{spec['stance']}.json"
         relative=lambda p:Path(os.path.relpath(p,audit.parent)).as_posix()
         # Region boxes follow the root-extracted character; guard/weapon box differs by stance.
         regions=spec['audit_regions']
@@ -90,6 +116,8 @@ def package(config):
             'regions':regions,
         })
         # Complete contact sheets on light and dark grounds, all frames in order.
+        review = REVIEW / spec['stance']
+        review.mkdir(parents=True, exist_ok=True)
         for start in range(0,len(frames),8):
             sheet=Image.new('RGB',(w*4,(h+22)*4),(24,27,33));draw=ImageDraw.Draw(sheet)
             for i,im in enumerate(frames[start:start+8]):
@@ -97,7 +125,7 @@ def package(config):
                     x=i%4*w;y=(i//4*2+side)*(h+22)
                     sheet.paste(color,(x,y+22,x+w,y+22+h));sheet.paste(im,(x,y+22),im)
                     draw.text((x+6,y+4),f"{spec['stance']} {start+i}",fill='white')
-            sheet.save(path/'review'/f'contact-{start:02d}.png')
+            sheet.save(review/f'contact-{start:02d}.png')
         results[spec['stance']]={'frames':len(frames),'duration_ms':sum(times),'source_visible_rgb_exact_except_recorded_contour_repairs':True,
             'repaired_contour_pixels':sum(len(e['restore']) for e in corrections.get(spec['stance'],{}).values()),
             'source_chroma_and_root_translation_exact':True,'binary_alpha':True,

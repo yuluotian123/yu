@@ -8,6 +8,7 @@ uniform float back_wall = -2.5;
 uniform float day = 1.;
 uniform float dusk = 0.;
 uniform vec3 hero = vec3(0.,.5,0.);
+#include "res://assets/shaders/town/village_contacts.gdshaderinc"
 
 void vertex(){
  POSITION=vec4(VERTEX.xy,1.,1.);
@@ -19,6 +20,10 @@ float motes(vec2 uv,float speed){
  float seed=hash(cell);
  vec2 p=fract(uv)-.5-.35*sin(vec2(seed*12.,seed*44.)+TIME*speed);
  return (1.-smoothstep(.004,.064,length(p)))*smoothstep(.68,.96,seed)*(.5+.5*sin(TIME*1.3+seed*77.));
+}
+
+bool on_billboard(vec2 offset, vec2 front){
+ return dot(offset,offset)<1.44 && abs(dot(offset,front))<.003;
 }
 
 void fragment(){
@@ -63,6 +68,17 @@ void fragment(){
  vec3 tint=mix(vec3(.166,.341,.718),vec3(1.,.861,.496),day);
  tint=mix(tint,vec3(1.,.455,.144),dusk);
  c+=tint*(sun*(.084+.138*day)+dust*(.091+.45*sun));
+ // Test the native depth, since a whole grid cell can straddle a face and a window.
+ float z0=textureLod(depth,SCREEN_UV,0.).r;
+ vec4 sample_pos=INV_PROJECTION_MATRIX*vec4(SCREEN_UV*2.-1.,z0,1.);
+ vec3 point=(INV_VIEW_MATRIX*(sample_pos/sample_pos.w)).xyz;
+ vec2 front=normalize(INV_VIEW_MATRIX[2].xz);
+ bool actor=on_billboard(point.xz-hero.xz,front);
+ for(int i=0;i<resident_count;i++) actor=actor||on_billboard(point.xz-residents[i],front);
+ if(actor && point.y>.014 && point.y<2.6){
+  vec3 ink=texelFetch(scene,ivec2(FRAGCOORD.xy),0).rgb;
+  c=mix(c,ink+glow*.011+tint*sun*.034,.86);
+ }
  float radial=length((uv-.5)*vec2(1.29,1.));
  c*=1.012-.44*smoothstep(.315,.808,radial);
  c=mix(vec3(dot(c,vec3(.29,.601,.109))),c,1.041);

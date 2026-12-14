@@ -72,7 +72,7 @@ vec4 ribbon_section(int index, int steps, int tail, int head, float fade) {
     // Both horns meet on the authored outer path. The last 16% draws the inner
     // edge back to the moving blade tip, including between held artwork cels.
     float width = thickness_px * smoothstep(0.0, 0.72, along)
-        * (1.0 - smoothstep(0.84, 1.0, along)) * (1.0 - 0.60 * fade);
+        * (1.0 - smoothstep(0.84, 1.0, along)) * (1.0 - 0.86 * fade);
     if (thickness_px >= 38.0) {
         // Two angular cuts in the inner silhouette leave the continuous cutting edge intact.
         width *= 1.0 - 0.48 * max(1.0 - abs(along - 0.57) / 0.075, 0.0)
@@ -100,8 +100,21 @@ float slash_band(vec2 p) {
     int steps = clamp(pixel_quant_steps, 48, 64);
     float sweep = clamp((time_s - start_s) / max(end_s - start_s, 0.00001), 0.0, 1.0);
     float fade = clamp((time_s - end_s) / max(fade_end_s - end_s, 0.00001), 0.0, 1.0);
-    int head = int(floor(sweep * float(steps)));
-    int tail = int(floor(mix(max(0.0, sweep - 0.72), 1.0, fade) * float(steps)));
+    // A trace key marks a new sprite cel. Keep the leading point near the
+    // held blade, then sweep through the gap as the next cel arrives.
+    if (trace_count > 1 && sweep < 1.0) {
+        for (int i = 1; i < trace_count; i++) {
+            float b = texelFetch(trace_keys, ivec2(i, 1), 0).r;
+            if (sweep <= b) {
+                float a = texelFetch(trace_keys, ivec2(i - 1, 1), 0).r;
+                float phase = (sweep - a) / max(b - a, 0.00001);
+                sweep = mix(a, b, 0.08 * phase + 0.92 * smoothstep(0.84, 1.0, phase));
+                break;
+            }
+        }
+    }
+    int head = int(round(sweep * float(steps)));
+    int tail = int(floor(mix(max(0.0, sweep - 0.84), 1.0, fade) * float(steps)));
     if (head <= tail) { return 2.0; }
     vec4 a = ribbon_section(tail, steps, tail, head, fade);
     float band = 2.0;
@@ -140,9 +153,9 @@ vec2 local_axes(vec2 p, float angle_deg) {
 
 float oblique_band(vec2 p, float fade) {
     float u_lin = clamp((time_s - start_s) / max(end_s - start_s, 0.0001), 0.0, 1.0);
-    float sweep = clamp(0.14 + 0.86 * (u_lin * (1.35 - 0.35 * u_lin)), 0.0, 1.0);
+    float sweep = clamp(u_lin * (1.85 - 0.85 * u_lin), 0.0, 1.0);
     float head_u = 0.96 * sweep;
-    float tail_u = max(0.0, fade * 0.72);
+    float tail_u = head_u * smoothstep(0.0, 1.0, fade);
     vec2 ellipse = local_axes(p, plane_tilt_deg);
     ellipse.y /= plane_scale_y;
     float rad_dist = radius_px - length(ellipse);
@@ -154,7 +167,7 @@ float oblique_band(vec2 p, float fade) {
     float u = mod((theta - radians(start_angle_deg)) * sign(span), TAU) / max(abs(span), 0.0001);
     if (u < tail_u || u > head_u) { return 2.0; }
     float along = (u - tail_u) / (head_u - tail_u);
-    float w_arc = thickness_px * pow(max(sin(PI * along), 0.0), 0.75) * (1.0 - 0.45 * fade);
+    float w_arc = thickness_px * pow(max(sin(PI * along), 0.0), 0.75) * (1.0 - 0.88 * fade);
     return rad_dist <= w_arc ? rad_dist / max(w_arc, 0.001) : 2.0;
 }
 
@@ -169,7 +182,7 @@ float sonic_band(float along, float across, float tip_a, float fade, bool heavy)
         float rx = ry * 0.28;
         float x_shifted = along - rpos + abs(across / max(ry, 1.0)) * (heavy ? 9.0 : 6.0);
         float dist = abs(length(vec2(x_shifted / rx, across / ry)) - 1.0) * ry;
-        band = min(band, dist / ((heavy ? 8.0 : 6.0) * (0.5 + 0.5 * fade)));
+        band = min(band, dist / ((heavy ? 8.0 : 6.0) * (0.12 + 0.88 * fade)));
     }
     return band;
 }
@@ -194,8 +207,8 @@ float thrust_band(vec2 p, out float opacity) {
     opacity = fade;
     bool heavy = thickness_px > 28.0;
     float tip_a = radius_px * (0.94 + 0.12 * min(1.0, age / 0.085));
-    float back_a = -14.0 - (heavy ? 8.0 : 0.0) + 52.0 * (1.0 - fade);
-    float half_w = thickness_px * (0.72 + 0.36 * fade);
+    float back_a = -14.0 - (heavy ? 8.0 : 0.0) + (tip_a + 12.0) * (1.0 - fade);
+    float half_w = thickness_px * (0.16 + 0.56 * fade);
     float tip = tip_a + 22.0;
     float band = 2.0;
     if (along >= back_a && along <= tip && along >= back_a + 36.0 * (1.0 - across / half_w)) {
@@ -203,13 +216,13 @@ float thrust_band(vec2 p, out float opacity) {
         band = across / max(width, 0.001);
     }
     if (along >= back_a + 20.0 && along <= tip_a + 18.0 &&
-        across <= (heavy ? 3.0 : 2.0) * (0.5 + 0.5 * fade)) { band = 0.0; }
+        across <= (heavy ? 3.0 : 2.0) * (0.12 + 0.88 * fade)) { band = 0.0; }
     band = min(band, sonic_band(along, across, tip_a, fade, heavy));
     for (int i = 0; i < (heavy ? 3 : 2); i++) {
         float offset = thickness_px * (i == 0 ? 0.94 : (i == 1 ? 1.45 : 1.85));
         float head = tip_a * (0.68 - float(i) * 0.19 + 0.40 * p_fade);
-        float length_px = (112.0 - float(i) * 24.0) * (0.5 + 0.5 * fade);
-        if (abs(across - offset) <= 1.0 && along >= head - length_px && along <= head) {
+        float length_px = (112.0 - float(i) * 24.0) * (0.12 + 0.88 * fade);
+        if (fade > 0.28 && abs(across - offset) <= 1.0 && along >= head - length_px && along <= head) {
             band = min(band, i == 0 ? 0.0 : 0.5);
         }
     }
@@ -219,14 +232,6 @@ float thrust_band(vec2 p, out float opacity) {
         band = min(band, star);
     }
     return band;
-}
-
-// Four coverage levels on the 2 px grid. Writing ALPHA anywhere would also
-// move the original opaque Arc into Godot's transparent render pass.
-bool covered(vec2 p, float opacity) {
-    vec2 cell = mod(floor(p * 0.5), 2.0);
-    float order = cell.y < 1.0 ? cell.x * 2.0 : 3.0 - cell.x * 2.0;
-    return ceil(opacity * 4.0) > order;
 }
 
 void fragment() {
@@ -251,8 +256,9 @@ void fragment() {
         } else {
             band = thrust_band(p, opacity);
         }
-        if (band > 1.0 || !covered(p, opacity)) { discard; }
+        // Thin the silhouette continuously instead of punching a moving checkerboard into it.
+        if (band > 1.0 || opacity <= 0.035) { discard; }
         vec3 color = band < 0.34 ? core_color.rgb : (band < 0.72 ? mid_color.rgb : edge_color.rgb);
-        ALBEDO = color * intensity * (depth_pass < 0 ? 0.62 : 1.0);
+        ALBEDO = color * intensity * mix(0.34, 1.0, opacity) * (depth_pass < 0 ? 0.62 : 1.0);
     }
 }

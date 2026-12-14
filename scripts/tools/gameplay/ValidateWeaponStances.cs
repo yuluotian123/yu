@@ -107,6 +107,7 @@ public partial class ValidateWeaponStances : Node3D
                     Check(Math.Abs(total * 1000 - ms) < .001, name + " millisecond exposure clock");
                 }
             }
+            CheckGuardAttackEntries();
             await CheckMovementLeadIns();
             if (OS.GetCmdlineUserArgs().Contains("--movement-check"))
             {
@@ -804,6 +805,12 @@ public partial class ValidateWeaponStances : Node3D
     private async Task CaptureForestStances(bool idlesOnly, ComboSpec combo)
     {
         var forest = GD.Load<PackedScene>("res://assets/scenes/levels/forest_town_level.tscn").Instantiate<Node3D>();
+        const float practiceDistance = .98f;
+        int facing = OS.GetCmdlineUserArgs().Contains("--left-facing") ? -1 : 1;
+        var dummy = forest.GetNode<GameObject3D>("TrainingDummy");
+        // Keep both starts on the same patch of path. Bushes hide the feet east of the prop.
+        if (combo != null && facing < 0 && OS.GetCmdlineUserArgs().Contains("--pose-review"))
+            dummy.Position += Vector3.Left * (2 * practiceDistance);
         AddChild(forest);
         var world = ModuleSystem.GetModule<IWorldModule>();
         for (int i = 0; i < 600 && world.Player == null; i++) await Frames(1);
@@ -812,7 +819,6 @@ public partial class ValidateWeaponStances : Node3D
         _equipment = _player.GetComponent<WeaponEquipmentComponent3D>();
         _abilities = _player.GetComponent<AbilitySystemComponent3D>();
         _animation = _player.GetComponent<CharacterAnimationComponent3D>();
-        var dummy = forest.GetNode<GameObject3D>("TrainingDummy");
         var target = dummy.GetComponent<CombatTargetComponent3D>();
         var practice = dummy.GetComponent<TrainingDummyComponent3D>();
         var rig = forest.GetNode<GameObject3D>("CameraRig");
@@ -825,25 +831,26 @@ public partial class ValidateWeaponStances : Node3D
         environment.GetMeta("weather").As<GodotObject>().Call("SetWeather", 0, true);
         _player.GetComponent<PlayerCharacterInputComponent3D>().GameplayBlocked = combo == null;
         var movement = _player.GetComponent<CharacterMovementComponent3D>();
-        _player.GlobalPosition = dummy.GlobalPosition + new Vector3(-.98f, movement.HalfHeight + .04f, .32f);
+        _player.GlobalPosition = dummy.GlobalPosition + new Vector3(-practiceDistance * facing, movement.HalfHeight + .04f, .32f);
         movement.Body.GlobalPosition = _player.GlobalPosition;
-        movement.RestoreFacing(1);
+        movement.RestoreFacing(facing);
         _equipment.RequestStance(combo?.Stance ?? "high");
         await SettleStance();
         var module = ModuleSystem.GetModule<ICameraModule>();
         module.Activate(rig, rig, _player, controller.Profile);
-        module.Focus(_player.GlobalPosition + new Vector3(.40f, .34f, 0), true);
+        module.Focus(_player.GlobalPosition + new Vector3(.40f * facing, .34f, 0), true);
         module.Camera.Fov = 17f;
         await Frames(4);
         var rest = module.Camera.GlobalTransform;
         var runtime = _abilities.GetRuntime(_equipment.CurrentPrimaryAttack.AbilityId);
         if (combo != null)
         {
-            await CaptureCombo(combo, runtime, target, module.Camera, rest);
+            await CaptureCombo(combo, runtime, target, module.Camera, rest, facing);
             return;
         }
         int hp = target.Health;
-        string folder = "res://.godot/animation-overhaul-v2/v7-24fps-godot-capture/" + (idlesOnly ? "idles" : "attack");
+        bool review = idlesOnly && OS.GetCmdlineUserArgs().Contains("--all-switches");
+        string folder = review ? "res://.godot/fxreview/switch" : "res://.godot/animation-overhaul-v2/v7-24fps-godot-capture/" + (idlesOnly ? "idles" : "attack");
         DirAccess.MakeDirRecursiveAbsolute(ProjectSettings.GlobalizePath(folder));
         using var trace = FileAccess.Open(folder + "/runtime.csv", FileAccess.ModeFlags.Write);
         trace.StoreLine("index,animation,frame,elapsed,scale,hp,hits,shake_m,roll_rad");
@@ -851,8 +858,10 @@ public partial class ValidateWeaponStances : Node3D
         bool sawStop = false, sawShake = false;
         for (int i = 0; i < (idlesOnly ? 365 : 340); i++)
         {
-            if (idlesOnly && i == 106) _equipment.RequestStance("mid");
-            if (idlesOnly && i == 235) _equipment.RequestStance("low");
+            if (review && i >= 30 && (i - 30) % 45 == 0 && i < 300)
+                _equipment.RequestStance(new[] { "mid", "high", "low", "mid", "low", "high" }[(i - 30) / 45]);
+            if (!review && idlesOnly && i == 106) _equipment.RequestStance("mid");
+            if (!review && idlesOnly && i == 235) _equipment.RequestStance("low");
             if (!idlesOnly && i == 102) Check(_equipment.TryPrimaryAttack(), "forest upper attack starts");
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             var sprite = _animation.Sprite;
@@ -867,7 +876,7 @@ public partial class ValidateWeaponStances : Node3D
         }
         if (idlesOnly)
         {
-            ExpectIdle("low");
+            ExpectIdle(review ? "high" : "low");
             Check(practice.HitsTaken == 0 && hp == target.Health, "three-stance demonstration remains idle");
             GD.Print($"FOREST_IDLES_CAPTURE: frames=365 fps=60 HP={hp}->{target.Health} hits={practice.HitsTaken} GPU={RenderingServer.GetVideoAdapterName()}");
             return;
@@ -878,17 +887,35 @@ public partial class ValidateWeaponStances : Node3D
         GD.Print($"FOREST_HIGH_CAPTURE: hp={hp}->{target.Health} first_hit=F{firstContactFrame:D2} GPU={RenderingServer.GetVideoAdapterName()}");
     }
 
-    private async Task CaptureCombo(ComboSpec combo, AbilityRuntime runtime, CombatTargetComponent3D dummy, Camera3D camera, Transform3D rest)
+    private async Task CaptureCombo(ComboSpec combo, AbilityRuntime runtime, CombatTargetComponent3D dummy, Camera3D camera, Transform3D rest, int facing)
     {
-        string folder = $"res://.godot/animation-overhaul-v2/{combo.Stance}-combo-{combo.Revision}-godot-capture";
+        string folder = OS.GetCmdlineUserArgs().Contains("--review") ? $"res://.godot/fxreview/{combo.Stance}" : $"res://.godot/animation-overhaul-v2/{combo.Stance}-combo-{combo.Revision}-godot-capture";
+        if (OS.GetCmdlineUserArgs().Contains("--pose-review"))
+            folder = $"res://.godot/pose-review/{(facing < 0 ? "left" : "right")}/{combo.Stance}";
+        else if (facing < 0)
+            folder += "-left";
+        // A chain bypasses the authored returns for hits one and two. Exercise those
+        // separately, sampling a different guard phase in each recording.
+        var args = OS.GetCmdlineUserArgs();
+        int chain = args.Contains("--stop-after-1") ? 1 : args.Contains("--stop-after-2") ? 2 : 3;
+        int pressAt = chain switch { 1 => 10, 2 => 43, _ => 24 };
+        int frames = chain switch { 1 => 160, 2 => 220, _ => 300 };
+        if (chain < 3) folder += $"-stop-{chain}";
         Check(RenderingServer.GetCurrentRenderingMethod() == "forward_plus" &&
             RenderingServer.GetCurrentRenderingDriverName().ToLowerInvariant().Contains("vulkan"), "forest capture requires Vulkan Forward+");
         Check(_previewWorld.Compositor.CompositorEffects.OfType<RelinkPostProcessEffect>().Any(
             e => e.Pass == RelinkPostProcessEffect.PassKind.FilmAndBloom && e.PixelGridHeight >= 270), "forest film and bloom pass with at least 270 lines");
         Check(dummy.Health == 5, "forest dummy starts at five HP");
+        // VillageCharacterLighting binds the glade shader before the first attack.
+        var lighting = _animation.Sprite.MaterialOverride;
+        if (lighting != null)
+            Check(_previewWorld.GetParent() is GameObject3D rig && rig.GetComponent<ForestGladeComponent3D>() != null &&
+                lighting is ShaderMaterial paint && paint.Shader?.ResourcePath == "res://assets/shaders/town/village_character.gdshader",
+                "only the glade character shader may be bound before combat");
         DirAccess.MakeDirRecursiveAbsolute(ProjectSettings.GlobalizePath(folder));
         using var csv = FileAccess.Open(folder + "/runtime.csv", FileAccess.ModeFlags.Write);
         using var clock = new ComboClock(combo, _abilities, runtime, _player, _animation.Sprite, dummy);
+        var movement = _player.GetComponent<CharacterMovementComponent3D>();
         csv.StoreLine("index,seconds,input,animation,frame,progress,ability_s,scale,hp,hit,slash_s,facing,impact_flash,shake_m,roll_rad,node,clip_s,sprite_s,drift_ms");
         var hp = new List<int> { dummy.Health };
         var lit = new HashSet<StringName>();
@@ -896,10 +923,17 @@ public partial class ValidateWeaponStances : Node3D
         var shakes = new HashSet<int>();
         bool sawFlash = false;
         int inputs = 0, releaseAt = -1;
-        for (int i = 0; i < 300; i++)
+        Texture2D openingPose = null;
+        for (int i = 0; i < frames; i++)
         {
             string edge = "";
-            if (i == 24 || (inputs is 1 or 2 && _animation.Sprite.Animation == combo.Name(inputs) && runtime.IsInputWindowOpen(AttackInput)))
+            if (i == pressAt)
+            {
+                var guard = _animation.Sprite;
+                Check(guard.Animation == "idle_" + combo.Stance, "forest starts from the selected guard");
+                openingPose = guard.SpriteFrames.GetFrameTexture(guard.Animation, guard.Frame);
+            }
+            if (i == pressAt || (inputs > 0 && inputs < chain && _animation.Sprite.Animation == combo.Name(inputs) && runtime.IsInputWindowOpen(AttackInput)))
             {
                 MouseInput(MouseButton.Left, true);
                 inputs++;
@@ -915,15 +949,21 @@ public partial class ValidateWeaponStances : Node3D
             var sprite = _animation.Sprite;
             var slash = _abilities.Effects.GetSlashEffect(SlashKey);
             var timing = clock.Sample();
+            if (i == pressAt)
+                Check(sprite.Animation == combo.Name(1) && sprite.Frame == 0 &&
+                    sprite.SpriteFrames.GetFrameTexture(sprite.Animation, 0) == openingPose,
+                    $"forest {combo.Stance} inherits the last visible guard on frame zero");
+            Check(movement.Facing == facing && sprite.FlipH == (facing < 0), $"forest {combo.Stance} facing at {i}");
             bool flash = slash?.Profile.ImpactFlashEnabled == true &&
                 slash.TimeSeconds >= slash.Profile.ResolvedImpactFlashStartSeconds &&
                 slash.TimeSeconds < slash.Profile.ResolvedImpactFlashStartSeconds + slash.Profile.ImpactFlashDurationSeconds;
             sawFlash |= flash;
             if (slash != null)
             {
-                CheckPlayingSlash(slash, 1);
+                CheckPlayingSlash(slash, facing, lighting);
                 lit.Add(slash.Profile.Animation);
             }
+            else Check(sprite.MaterialOverride == lighting && sprite.MaterialOverlay == null, "forest lighting stays intact between slashes");
             if (hp[^1] != dummy.Health) hp.Add(dummy.Health);
             int hit = hp.Count - 1;
             float offset = camera.GlobalPosition.DistanceTo(rest.Origin);
@@ -937,13 +977,17 @@ public partial class ValidateWeaponStances : Node3D
             using var image = GetViewport().GetTexture().GetImage();
             Check(image.SavePng(folder + $"/frame-{i:D3}.png") == Error.Ok, "forest combo GPU readback");
         }
-        Check(inputs == 3 && hp.SequenceEqual(new[] {5,4,3,1}) && lit.Count == 3 && sawFlash &&
-            stops.SetEquals(new[] {1,2,3}) && (combo.Stance == "high" ? shakes.Contains(3) : shakes.SetEquals(new[] {1,2,3})), $"three forest contacts, flashes and camera feedback (HP {string.Join(",", hp)})");
-        Check(runtime.LastReturnLabel == "Finished_3" && !runtime.IsRunning && Engine.TimeScale == 1 &&
+        var expectedHits = Enumerable.Range(1, chain);
+        bool expectsFlash = chain == 3 || combo.Stance == "low";
+        Check(inputs == chain && hp.SequenceEqual(new[] {5,4,3,1}.Take(chain + 1)) && lit.Count == chain &&
+            sawFlash == expectsFlash && stops.SetEquals(expectedHits) && shakes.SetEquals(expectedHits),
+            $"{chain} forest contacts, flashes and camera feedback (HP {string.Join(",", hp)})");
+        Check(runtime.LastReturnLabel == $"Finished_{chain}" && !runtime.IsRunning && Engine.TimeScale == 1 &&
             camera.GlobalTransform == rest && !_abilities.Effects.IsSlashPlaying(SlashKey), "forest finisher settles");
         ExpectIdle(combo.Stance);
-        clock.CheckContacts(3);
-        GD.Print($"FOREST_{combo.Tag}_CAPTURE: frames=300 fps=60 HP=5->4->3->1 impact_frames={combo.Impacts} max_drift_ms={clock.MaxErrorMs:F6} GPU={RenderingServer.GetVideoAdapterName()}");
+        clock.CheckContacts(chain);
+        string impacts = string.Join(",", combo.Hits.Take(chain).Select(h => h.ImpactFrame));
+        GD.Print($"FOREST_{combo.Tag}_CAPTURE: frames={frames} fps=60 HP={string.Join("->", hp)} impact_frames={impacts} max_drift_ms={clock.MaxErrorMs:F6} GPU={RenderingServer.GetVideoAdapterName()}");
     }
 
     private async Task CaptureForestPreview(GameObject3D other)
@@ -984,6 +1028,55 @@ public partial class ValidateWeaponStances : Node3D
             Check(image.SavePng(folder + $"/frame-{frame:D3}.png") == Error.Ok, "forest preview saved");
         }
         GD.Print("STANCE_CHECK: authored forest particle capture " + ProjectSettings.GlobalizePath(folder));
+    }
+
+    private void CheckGuardAttackEntries()
+    {
+        const string request = "GuardEntryCheck";
+        var profile = _equipment.CurrentWeapon.AnimationProfile;
+        var sprite = _animation.Sprite;
+        var playback = sprite.SpriteFrames;
+        void Show(string animation)
+        {
+            _animation.RequestAnimation(request, animation, 999);
+            _animation.AnimationInstance.RefreshPlayback();
+            Check(sprite.Animation == animation, "guard entry test selects " + animation);
+        }
+        int samples = 0;
+        foreach (var combo in Combos)
+        {
+            string idle = "idle_" + combo.Stance;
+            string first = combo.Name(1);
+            int extra = combo.Stance switch { "low" => 2, "high" => 1, _ => 0 };
+            var master = profile.AttackFrames;
+            var original = master.GetFrameTexture(first, 0);
+            for (int frame = 0; frame < playback.GetFrameCount(idle); frame++)
+            {
+                Show(idle);
+                sprite.SetFrameAndProgress(frame, .5f);
+                var visible = playback.GetFrameTexture(idle, frame);
+                Show(first);
+                Check(sprite.Frame == 0 && playback.GetFrameTexture(first, 0) == visible,
+                    $"{idle} frame {frame} is the opening pose");
+                for (int i = 0; i <= extra + 1; i++)
+                {
+                    Check(playback.GetFrameDuration(first, i) == master.GetFrameDuration(first, i), "entry keeps exposure");
+                    if (i == 0) continue;
+                    var expected = i <= extra && frame is >= 10 and <= 28
+                        ? profile.AttackBreathEntries.GetFrameTexture(first, i - 1) : master.GetFrameTexture(first, i);
+                    Check(playback.GetFrameTexture(first, i) == expected, $"{idle} frame {frame} follow-through {i}");
+                }
+                samples++;
+            }
+            Show("run_" + combo.Stance);
+            Show(first);
+            Check(playback.GetFrameTexture(first, 0) == original && master.GetFrameTexture(first, 0) == original,
+                "locomotion and shared attack art retain the authored start");
+        }
+        _animation.ClearAnimationRequest(request);
+        _animation.AnimationInstance.RefreshPlayback();
+        Check(samples == 114, "all idle phases sampled");
+        GD.Print($"GUARD_ENTRY_CHECK: PASS ({samples} idle phases)");
     }
 
     private async Task CheckStanceAttacks()
@@ -1380,7 +1473,7 @@ public partial class ValidateWeaponStances : Node3D
         Check(_abilities.CanActivateAbility(runtime.AbilityId) == AbilityActivationResult.Activated, "attack is ready");
     }
 
-    private void CheckPlayingSlash(WeaponSlashEffect3D slash, int facing)
+    private void CheckPlayingSlash(WeaponSlashEffect3D slash, int facing, Material expectedMaterial = null)
     {
         var sprite = _animation.Sprite;
         var player = _abilities.Effects;
@@ -1388,8 +1481,9 @@ public partial class ValidateWeaponStances : Node3D
         var material = (ShaderMaterial)slash.Ribbon.MaterialOverride;
         Check(slash.GetParent() == player && player.GetParent() == _player && player.IsSlashPlaying(SlashKey) &&
             slash.Ribbon.IsInGroup(RelinkPostProcessEffect.DetailMeshGroup), "ability-owned visible detail mesh");
-        Check(sprite.MaterialOverride == null && sprite.MaterialOverlay == null && slash.Facing == facing &&
-            material.GetShaderParameter("facing").AsSingle() == facing && sprite.FlipH == (facing < 0), "synchronized facing and clean character materials");
+        Check(sprite.MaterialOverride == expectedMaterial && sprite.MaterialOverlay == null, "slash preserves the character material");
+        Check(slash.Facing == facing && material.GetShaderParameter("facing").AsSingle() == facing &&
+            sprite.FlipH == (facing < 0), "synchronized slash and sprite facing");
         Check(quad.CenterOffset.IsZeroApprox() && quad.Size.IsEqualApprox((Vector2)slash.Profile.CanvasSizePx * sprite.PixelSize) &&
             slash.GlobalBasis.Scale.IsEqualApprox(sprite.GlobalBasis.Scale), "aligned canvas, scale and foot pivot");
         var profile = slash.Profile;

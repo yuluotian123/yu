@@ -1,0 +1,40 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/sprites/amber_fox_style_v2/greatsword_stance_attack/breath-entries.png" id="atlas"]
+
+[sub_resource type="AtlasTexture" id="high_1"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 0, 512, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low_1"]
+atlas = ExtResource("atlas")
+region = Rect2(512, 0, 512, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low_2"]
+atlas = ExtResource("atlas")
+region = Rect2(1024, 0, 512, 384)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.768,
+"texture": SubResource("high_1")
+}],
+"loop": 0,
+"name": &"attack_high_1",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 0.816,
+"texture": SubResource("low_1")
+}, {
+"duration": 0.816,
+"texture": SubResource("low_2")
+}],
+"loop": 0,
+"name": &"attack_low_1",
+"speed": 24.0
+}]

@@ -10,12 +10,11 @@
 | [室内](forest_village_interiors.md) | 各户室内、门口与往返接线 |
 | [木构设施](forest_village_structures.md) | 栅栏、桥梁与碰撞 |
 | [森林植被](forest_vegetation.md) | 当前乔木、灌木、制作法线与导入流程 |
-| [主角人物档案](../characters/protagonist.md) | 主角设定图、完整动作 GIF 与新需求 |
+| [主角人物档案](../characters/protagonist.md) | 主角设定、unified-v8 实机录像、动作预览与待处理需求 |
 | [双手大剑移动参考](greatsword-movement-references.md) | 持剑步法、来源和三段移动约束 |
-| [双手大剑攻击参考](greatsword-attack-references.md) | 三段普攻的动作来源、出刀设计与制作约束 |
+| [三连击与六向换势](../gameplay/combat-stances.md) | 命中时点、续招窗口、切段弹反与实机验证 |
 | [主角三段跳跃](protagonist-jump.md) | 各架势持剑、起落节奏、完整源文件与 Godot 验证 |
-| [主角人体逐帧检查](protagonist-anatomy-review.md) | 全部动作的相邻帧对照、上段双膝承重及待修画面 |
 | [信使](npc_courier.md)、[居民](npc_resident.md) | NPC 角色资源与生产流程 |
-| [生成提示词](prompts/) | 图像与动作的中文提示词 |
+| [生成提示词](prompts/) | 森林聚落与居民的制作提示词 |
 
 常用系统：[引擎构建与启动](../tools/engine.md)、[DDGI](../rendering/ddgi-implementation.md)、[天气](../rendering/weather.md)、[运行时调试面板](../tools/runtime-gm.md)。

@@ -1,5 +1,6 @@
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
+import {rim, bank, valley} from './valley.mjs'
 
 // Offline source for the forest ArrayMeshes. Run from the Godot project root.
 const dir=resolve('.godot/glade')
@@ -17,11 +18,12 @@ const add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]), mul=(v,f
 function cross([x,y,z],[a,b,c]){return [y*c-z*b,z*a-x*c,x*b-y*a]}
 function norm(v){return mul(v,1/(hypot(...v)||1))}
 const up=[0,1,0],forward=[0,0,1]
-let anchor=[0,0,0]
+let anchor=[0,0,0], omit=false
 class Batch {
  constructor(casts=false){this.casts=casts}
  push(p,n,c,k,uv){
 
+  if(omit)return // Keep the seed sequence stable when opening a view through old foliage.
   let b=batches.get(section)
   if(!b){
    b={pivot,positions:[],normals:[],colors:[],uv:[],custom:[],casters:[]}
@@ -71,10 +73,11 @@ function pipe(a,b,R,S,c,N=8,rough=.06){
  }
 }
 function cyl(x,y,z,rad,h,col,top=rad,N=10){pipe([x,y,z],[x,y+h,z],rad,top,col,N)}
-const lamps=[],walls=[]
+const lamps=[],walls=[],clearings=[]
 const contact=new Uint8Array(2048**2).fill(255)
 function shade(x,z,w,d=w,f=.56){
 
+ if(omit)return
  const cx=(x+32)*32,cy=(z+48)*32
  for(let j=max(0,floor(cy-d*32));j<min(2048,cy+d*32);j++){
   for(let i=max(0,floor(cx-w*32));i<min(2048,cx+w*32);i++){
@@ -365,12 +368,13 @@ function flowers(x,z,y,h,col=pick([0xfff7cc,0xffe878,0xff7344])){
  batch=old
 }
 function grass(){
+ const keepClear=walls.concat(clearings)
  seed=872495850
  batch=under
  for(let i=0;i<31000;i++){
   part('Meadow'+floor(i/5000))
   let x=r(-14,14),z=r(-18,6),distRoad=dist(x,z)
-  if(distRoad<r(.82,1.38)||walls.some(([u,v,w,d])=>abs(x-u)<w&&abs(z-v)<d))continue
+  if(distRoad<r(.82,1.38)||keepClear.some(([u,v,w,d])=>abs(x-u)<w&&abs(z-v)<d))continue
   let lush=.56+.17*sin(x*2+z*1.4)+.2*sin(z*3-x*.86)+r(-.2,.25)
   let s=min(1,distRoad-.72)*(.06+.39*lush)*r(.47,1.22)
   let c=pick([0x83ab31,0xa1b539,0x5f992f,0x579443,0x96ba3d])
@@ -433,7 +437,10 @@ function tree(x,z,w,h,detail=true){
  if(detail)part("Oak"+(++treeId),x,z)
  const lean=r(-1.3,1.3),v=r(-1,1)
  const center=t=>[x+lean*t+.17*sin(t*7),t*h,z+v*t+.11*sin(t*8)]
- walls.push([x,z,w*.86,w*.86]);shade(x,z,w*3.6,w*3.6,.94)
+ // Preserve grass distribution at former tree sites without exporting invisible trunks.
+ const footprints=omit?clearings:walls
+ footprints.push([x,z,w*.86,w*.86])
+ shade(x,z,w*3.6,w*3.6,.94)
  if(!detail){
   limbTube(center,t=>w*(1-.58*t),4,10,0x694737)
   return
@@ -558,15 +565,21 @@ function village(){
  seed=3799629443
  for(let i=0;i<148;i++){
   let x=r(-28,28),z=r(-43,5)
-  if(abs(x)>12||z<-26)tree(x,z,r(.36,1.11),r(15,29),false)
+  if(abs(x)>12||z<-26){
+   omit=bank(x,z)>-1.2 || (x< -13&&x> -19&&z> -25)
+   tree(x,z,r(.36,1.11),r(15,29),false)
+   omit=false
+  }
  }
  part('Woodland')
  for(let i=0;i<165;i++){
   let x=r(-14,14),z=r(-24,4)
   if(dist(x,z)<2.28||hypot(x,z)<3.2)continue
   let s=r(.31,1.12)
+  omit=bank(x,z)>-.55 || abs(x)>9.6&&s>.72
   clump(x,s*.46,z,s,s*.71,pick([0x328149,0x478435,0x689f23]),110)
   shade(x,z,s*1.42)
+  omit=false
  }
  for(let [x,z] of [[-2.24,.81],[-2.92,-1.1],[3.14,.21],[2.93,-2.4],[-3.7,-5.2],[2.15,-6.8],[3,2.9],[-2.8,3.65],[-4.3,-10.9]]){
   for(let i=0;i<9;i++){
@@ -671,11 +684,15 @@ function understory(){
  for(let i=0;i<100;i++){
   let x=r(-16,16),z=r(-25,-11),y=r(3.5,8)
   if(abs(x)<5&&z>-19)continue
+  omit=(x>6.8 || z< -21&&x>1.5) && y<6.8
   clump(x,y,z,r(1.7,3.2),r(.85,2.16),pick([0x316837,0x467934,0x719231]),142)
+  omit=false
  }
  for(let i=0;i<48;i++){
   let x=pick([-1,1])*r(10.6,20),z=r(-22,2)
+  omit=x> -16.7
   clump(x,r(.6,2.9),z,2.6,2.1,0x387544,139)
+  omit=false
  }
  anchor=[-3.36,.23,1.22]
  part('Oak1',-3.36,.23)
@@ -742,6 +759,16 @@ const SCALE=1.54/1.82
 let treeId=0
 village()
 understory()
+// Dip the ground and its cover together under the eastern waterline.
+for(const [name,b] of batches){
+ if(name!=='Path'&&!name.startsWith('Meadow')&&name!=='Verge')continue
+ const p=b.positions
+ for(let i=0;i<p.length;i+=3)p[i+1]-=min(1,max(0,bank(p[i],p[i+2])))*1.7
+}
+seed=82153
+valley({part,r,pick,rgb,tri,quad,beam,pipe,cyl,shade,stone,blade,flowers,clump,lantern,limbTube,
+ material:id=>{const previous=kind;kind=id;return previous},
+ paint:(id=0,casts=false)=>{kind=id;batch=casts?solid:soft}})
 const noise=new Uint8Array(65536)
 seed=321
 for(let i=0;i<noise.length;i++){r();noise[i]=seed>>>24}
@@ -755,5 +782,5 @@ for(const [name,b] of batches){
  meshes.push({name,pivot:b.pivot,count})
  write(name+'.bin',Buffer.concat(['positions','normals','colors','uv','custom'].map(k=>Buffer.from(new Float32Array(b[k]).buffer))))
 }
-write('layout.json',JSON.stringify({meshes,walls,lamps:lamps.sort((a,b)=>b[2]-a[2]),scale:SCALE},null,2))
+write('layout.json',JSON.stringify({meshes,walls,rim,lamps:lamps.sort((a,b)=>b[2]-a[2]),scale:SCALE},null,2))
 console.log('Exported',meshes.length,'meshes,',meshes.reduce((n,v)=>n+v.count,0)/3,'triangles')

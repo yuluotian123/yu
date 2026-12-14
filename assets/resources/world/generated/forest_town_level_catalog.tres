@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="WorldLevelCatalog" format=3 uid="uid://cwn347p5eoj6y"]
+[gd_resource type="Resource" script_class="WorldLevelCatalog" format=3]
 
-[ext_resource type="Resource" uid="uid://bocagbavfjedp" path="res://assets/resources/character/gray_green_resident/profile.tres" id="1_fly31"]
-[ext_resource type="Resource" uid="uid://ckdg7exkwhywi" path="res://assets/resources/npc/gray_green_resident/daily_goals.tres" id="2_qk01i"]
-[ext_resource type="Script" uid="uid://clmpu7rarhk0c" path="res://scripts/gamelogic/character/data/CharacterScalarDefinition.cs" id="3_u4pgh"]
-[ext_resource type="Script" uid="uid://dbd1xblidldp0" path="res://scripts/gamelogic/world/definitions/WorldLevelCatalog.cs" id="4_gs7cx"]
+[ext_resource type="Resource" path="res://assets/resources/character/gray_green_resident/profile.tres" id="1_fly31"]
+[ext_resource type="Resource" path="res://assets/resources/npc/gray_green_resident/daily_goals.tres" id="2_qk01i"]
+[ext_resource type="Script" path="res://scripts/gamelogic/character/data/CharacterScalarDefinition.cs" id="3_u4pgh"]
+[ext_resource type="Script" path="res://scripts/gamelogic/world/definitions/WorldLevelCatalog.cs" id="4_gs7cx"]
 
 [resource]
 resource_name = "森林小镇 · 世界目录"
 script = ExtResource("4_gs7cx")
 LevelId = "209a74242d3e4c8ba415cd6ced08beea"
-SourceSignature = "54E836FB46E2336D7B8DDD06BCB7495B77199B99D33DA739DF43E50D9B4BC6C1/population-v3/209a74242d3e4c8ba415cd6ced08beea/6261f7cc6f33405ebc8f6b4eec32bf8c/portal-export-v1"
+SourceSignature = "34F0B07D031D6B065225CACEAE0B8CCCDC672254E106BAE32F21CFB20787457D/population-v3/209a74242d3e4c8ba415cd6ced08beea/6261f7cc6f33405ebc8f6b4eec32bf8c/portal-export-v1"
 Actors = Array[Dictionary]([{
 "abstract": 45.0,
 "detailed": 30.0,

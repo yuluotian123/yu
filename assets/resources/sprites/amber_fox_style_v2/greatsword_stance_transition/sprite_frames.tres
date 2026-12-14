@@ -384,6 +384,26 @@ atlas = ExtResource("atlas2")
 region = Rect2(2240, 1536, 320, 384)
 filter_clip = true
 
+[sub_resource type="AtlasTexture" id="stance_low_to_mid_16"]
+atlas = ExtResource("atlas2")
+region = Rect2(0, 1920, 320, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_low_to_mid_17"]
+atlas = ExtResource("atlas2")
+region = Rect2(320, 1920, 320, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_low_to_mid_18"]
+atlas = ExtResource("atlas2")
+region = Rect2(640, 1920, 320, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="stance_low_to_mid_19"]
+atlas = ExtResource("atlas2")
+region = Rect2(960, 1920, 320, 384)
+filter_clip = true
+
 [sub_resource type="AtlasTexture" id="stance_mid_to_high_0"]
 atlas = ExtResource("atlas1")
 region = Rect2(0, 768, 320, 384)
@@ -829,10 +849,22 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("stance_low_to_mid_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_low_to_mid_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_low_to_mid_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_low_to_mid_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("stance_low_to_mid_19")
 }],
 "loop": 0,
 "name": &"stance_low_to_mid",
-"speed": 44.0
+"speed": 50.0
 }, {
 "frames": [{
 "duration": 1.0,

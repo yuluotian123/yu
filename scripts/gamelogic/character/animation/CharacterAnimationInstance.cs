@@ -42,6 +42,8 @@ namespace GameLogic
         public HfsmGraphAsset LocomotionGraph { get; private set; }
         public HfsmRuntime LocomotionRuntime { get; private set; }
         public IAnimationPlaybackBackend PlaybackBackend { get; private set; }
+        // The outgoing drawing is still available here, before Play resets the frame.
+        internal event Action<string> AnimationStarting;
         public IReadOnlyDictionary<string, object> Variables => _variables;
         public IReadOnlyDictionary<string, string> VariableSources => _variableSources;
         public string ActiveRequestKey => _activeRequestKey;
@@ -97,6 +99,7 @@ namespace GameLogic
 
         public void Dispose()
         {
+            AnimationStarting = null;
             LocomotionRuntime?.Stop();
             LocomotionRuntime = null;
             LocomotionGraph = null;
@@ -268,6 +271,8 @@ namespace GameLogic
             bool restart = sameRequest && sameAnimation
                 ? false
                 : !sameAnimation || best.RestartIfPlaying;
+            if (restart)
+                AnimationStarting?.Invoke(_activeAnimation);
             PlaybackBackend?.Play(_activeAnimation, best.Speed, best.FromEnd, restart);
         }
 

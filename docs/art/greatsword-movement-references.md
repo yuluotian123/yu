@@ -1,6 +1,6 @@
 # 双手大剑移动参考
 
-更新：2026-11-09。按用户要求先查动作参考，再制作上、中、下段移动。后续三段各一招普攻的制作记录见[双手大剑攻击参考](greatsword-attack-references.md)，按新动作节奏独立定时。
+本页记录三段持剑移动的步法参考与 v13 制作参数。三连击、待机和六向换势的当前预览见[主角人物档案](../characters/protagonist.md)。
 
 ## 采用的观察
 
@@ -28,7 +28,7 @@
 
 ## 当前制作状态
 
-用户否定 v6 分层循环后，继续选择 ComfyUI。v9 挪步被指出像平移，v10 完整侧身又被指出转向过大。当前 v11 采用轻微身体扭转：本地 MiniMax H3、640×768、28 步、无加速 LoRA，上、中段源视频各 73 帧 / 24 fps（生成时长参数 3 秒）。身体保留三分之四朝向，起步和后续步行在同一段视频中生成，再分成一次性起步和循环，保留连续源帧。
+用户否定 v6 分层循环后，继续选择 ComfyUI。v9 挪步被指出像平移，v10 完整侧身又被指出转向过大。v11 采用轻微身体扭转：本地 MiniMax H3、640×768、28 步、无加速 LoRA，上、中段源视频各 73 帧 / 24 fps（生成时长参数 3 秒）。身体保留三分之四朝向，起步和后续步行在同一段视频中生成，再分成一次性起步和循环，保留连续源帧。
 
 | 架势 | 连续源帧（从 0 开始） | 输出帧率 | 循环 |
 | --- | --- | --- | --- |
@@ -41,3 +41,11 @@
 v12 在这些源帧上局部修正上段握剑：imagegen 修正双手和弯臂，Aseprite 将其与已确认剑刃、护手作为一组随肩部起伏，保留腰胯和腿脚。当前 v13 保留全部 130 帧像素，仅将下段循环从 1.4 秒加快至 1.1 秒。图集、APNG 时序、循环标记、修补区域外像素和 Godot 导入均经过数值核验；上、中段全部帧已对照原视频查看全身及放大身体局部，下段逐文件核对与上一版相同。独立全轮廓标注仍缺失，自动报告保留 `needs_visual_review`。换步时腿部投影会短暂重叠，中段剑仍在脑后指向右上、脸部保持可见；仍有生成导致的少量服装、尾巴和剑的透视变化。停止时直接返回原待机，尚未新增收步片段。
 
 [最新动画与 Godot 预览](../characters/protagonist.md) · [制作配置](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_movement/production.json) · [握剑修补配置](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_movement/high-guard-repair.json) · [视觉复核](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_movement/visual-review.json)。v12 构建、130 帧导入核验、完整架势玩法检查及运行录制均正常完成。上段与原视频的有意颜色差异保留于原始审核报告，单独核对修补区域、腿脚与五官。历史退出资源释放异常仍保留记录；Spine / 二维骨骼尚未接入。
+
+## 复现与检查
+
+复现 v13 时，在项目副本中使用各段归档的 `source-rgb/`。上、中段的起步和循环共用各自的工作流，起步与循环分别取同一视频的连续帧。
+
+1. 在 Aseprite 中运行[移动构建脚本](../../scripts/tools/art/build_stance_movement.lua)，生成源稿、帧、图集和整段预览。
+2. 运行[移动封装工具](../../scripts/tools/art/package_stance_movement.py)，核对 130 帧和上段握剑修补的边界，导出 APNG。临时审核清单写入 `.godot/art-validation/greatsword_stance_movement/audit/`。
+3. 导入后运行[移动校验](../../scripts/tools/art/validate_stance_movement.gd)，对照帧率、循环模式和可见像素。

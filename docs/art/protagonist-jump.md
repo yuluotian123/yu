@@ -21,17 +21,15 @@
 
 空中以腰带扣跟踪整体竖直位移，减去视频中的起落，让 Godot 的碰撞体接管跳高；地面屈膝、腿脚伸收和附属物运动保留。不逐帧把脚底重新居中，也不在图中叠加第二次跳跃位移。
 
-只在两像素轮廓带修正绿幕混色，记录于[逐像素修整表](../../assets/resources/sprites/amber_fox_style_v2/greatsword_jump/pixel-corrections.json)。角色内部 RGB 与 alpha 保持原始取样规则。`.aseprite`、独立 RGBA 导出、透明 PNG、图集、完整 APNG 和原视频均保留在对应资源目录。
+只在两像素轮廓带修正绿幕混色，记录于[逐像素修整表](../../assets/resources/sprites/amber_fox_style_v2/greatsword_jump/pixel-corrections.json)。角色内部 RGB 与 alpha 保持原始取样规则。保留原视频、选定的 RGB 帧、可编辑源稿、独立 RGBA 导出、透明 PNG、图集和完整 APNG。
 
 ## 重建与检查
 
-1. 运行 `scripts/tools/art/package_stance_jumps.py --prepare` 提取配置指定的原始 RGB。
-2. 用 Aseprite 执行 `scripts/tools/art/build_stance_jumps.lua`，生成三段源文件、序列帧、图集与 SpriteFrames。
-3. 运行 `scripts/tools/art/package_stance_jumps.py` 核对源 RGB、修整表、竖直位移、独立 Aseprite 导出、图集及 APNG。
-4. 按 `greatsword_jump/audit/*.json` 执行逐区域审核器，核对脸、头发、上身、手、剑、腿脚、尾巴与腰包。独立 Aseprite alpha 只证明导出一致；原视频没有独立前景遮罩，不能把自动检查当成抠图或人体美术质量证明。
-5. Godot 导入后用 `--headless --path . --script scripts/tools/art/validate_stance_jumps.gd` 核对实际导入的全部帧与时长，再运行 `assets/scenes/tests/protagonist_jump.tscn` 检查真实输入与物理。另跑现有 `weapon_stances.tscn` 检查移动、换势和攻击回归。
-6. 用 `--resolution 1366x768 --fixed-fps 60 --disable-vsync --audio-driver Dummy -- --capture` 运行跳跃场景，录制三架势完整左右朝向跳跃；Aseprite 执行 `scripts/tools/art/export_stance_jump_runtime.lua` 合成 3 秒实机 GIF，再用 `export_protagonist_docs.lua` 同步人物档案。
+1. 复现 v2 时直接使用各段保存的 `source-rgb/`。不同视频解码环境得到的像素可能有差异。在副本中重建，以免覆盖现用资源。
+2. 在 Aseprite 中运行[跳跃构建脚本](../../scripts/tools/art/build_stance_jumps.lua)，再用[跳跃封装工具](../../scripts/tools/art/package_stance_jumps.py)核对修整、位移、独立导出、图集和完整 APNG。独立导出能验证封装一致性。原视频没有独立前景遮罩，抠图和人体姿态仍需人工复核。
+3. Godot 导入后运行 `--headless --path . --script res://scripts/tools/art/validate_stance_jumps.gd` 检查全部帧与时长。[跳跃测试](../../assets/scenes/tests/protagonist_jump.tscn)验证真实输入和物理，[武器与架势测试](../../scripts/tools/gameplay/validate_weapon_stances.tscn)覆盖移动、换势和攻击。
+4. 用 `--resolution 1366x768 --fixed-fps 60 --disable-vsync --audio-driver Dummy` 运行跳跃测试场景，并在场景路径后添加 `-- --capture`。用 Aseprite 执行[实机预览导出脚本](../../scripts/tools/art/export_stance_jump_runtime.lua)，合成三秒钟的完整动作 GIF。
 
 完整实际预览使用真实玩家组件、HFSM、物理跳跃和动画别名，录制左右两个方向的连续行走、起跳、落地与继续行走；镜头跟随角色平移，地面刻度显示实际移动。渲染为无光照检查视图。88 帧已通过 Godot 导入后 alpha/可见 RGB 对照、15 段命名与时长核验，以及短跳、移动跳、三架势回架、换势排队和取消检查。另对三段分别检查“先行走，再起跳，落地后直接回循环”，确认中间未插入待机或起步片段。
 
-构建为 0 错误、8 个既有警告。完整武器/架势回归通过。导入日志仍出现既有 WorldAuthoring 配置类型转换错误（旧攻击 v27 的导入日志也有相同错误），不影响本次跳跃资源加载与测试场景；本次未修改该编辑器插件。检查范围与原视频前景参照限制见[复核记录](../../assets/resources/sprites/amber_fox_style_v2/greatsword_jump/visual-review.json)。
+v2 的检查范围、原始视频前景参照限制和导入记录见[复核记录](../../assets/resources/sprites/amber_fox_style_v2/greatsword_jump/visual-review.json)。

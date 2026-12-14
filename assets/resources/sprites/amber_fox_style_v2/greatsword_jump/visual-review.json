@@ -284,8 +284,7 @@
       "instance isolation"
     ],
     "unchanged_protected_attack_files": 824,
-    "known_preexisting_editor_error": "WorldAuthoringPlugin.cs:27 cannot cast Godot.Resource to GameLogic.Component3D; also present in .godot/stance-v27/import.log.",
-    "logs": ".godot/jump-v2/"
+    "known_preexisting_editor_error": "WorldAuthoringPlugin.cs:27 cannot cast Godot.Resource to GameLogic.Component3D (also observed during v27 import)."
   },
   "regional_audit": {
     "high": {

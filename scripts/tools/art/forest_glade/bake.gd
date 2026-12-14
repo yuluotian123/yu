@@ -6,6 +6,7 @@ const TEX := "res://assets/textures/environment/forest_glade/"
 const MAT := "res://assets/materials/environment/forest_glade/"
 const SCENE := "res://assets/scenes/environment/forest_glade/"
 const NAV := "res://assets/resources/world/navigation/forest_glade.tres"
+const VILLAGE_UID := "uid://d2sp0rfjgb1wb"
 const ORIGIN := Vector3(1.56, 0, 22.62)
 const NAV_BAKER := preload("res://scripts/tools/art/forest_village_whitebox/village_navigation.gd")
 var village := Node3D.new()
@@ -16,7 +17,10 @@ func _initialize() -> void:
 
 func _save(res: Resource, path: String) -> void:
 	var err := ResourceSaver.save(res, path, ResourceSaver.FLAG_COMPRESS if path.ends_with(".res") else 0)
-	assert(err == OK, "Save failed: " + path)
+	if err != OK:
+		push_error("Save failed: " + path + " (" + error_string(err) + ")")
+		quit(1)
+		return
 	res.take_over_path(path)
 
 func _add(parent: Node, node: Node, label: String) -> void:
@@ -56,19 +60,40 @@ func _box(body: StaticBody3D, label: String, center: Vector3, size: Vector3, yaw
 	_add(body, node, label)
 	return node
 
-func _collision(walls: Array) -> void:
+# The same closed outline drives the shoreline art, the floor and the navmesh.
+# Local +Y of the extruded polygon becomes +Z on the village ground plane.
+func _perimeter(body: StaticBody3D, rim: Array) -> PackedVector2Array:
+	var outline := PackedVector2Array()
+	for p in rim:
+		outline.append(Vector2(p[0], p[1]) * unit)
+	var floor_shape := CollisionPolygon3D.new()
+	floor_shape.position = ORIGIN + Vector3.DOWN * .215
+	floor_shape.rotation.x = PI * .5
+	floor_shape.depth = .5
+	floor_shape.polygon = outline
+	_add(body, floor_shape, "Paving")
+	for i in outline.size():
+		var a := outline[i]
+		var b := outline[(i+1) % outline.size()]
+		var edge := b - a
+		var mid := (a + b) * .5 + edge.orthogonal().normalized() * .12
+		# Overlap the ends so a diagonal jump cannot thread the corners.
+		_box(body, "Rim%02d" % i, ORIGIN + Vector3(mid.x, 1.8, mid.y),
+				Vector3(edge.length() + .42, 4.2, .34), -edge.angle())
+	return outline
+
+func _collision(walls: Array, rim: Array) -> void:
 	var body := StaticBody3D.new()
 	body.collision_mask = 0
 	_add(village, body, "Solids")
-	_box(body, "Paving", ORIGIN + Vector3(0, -.215, -12.5*unit), Vector3(42*unit, .5, 37*unit))
-	for side in [-1, 1]:
-		_box(body, "Side%d" % side, ORIGIN + Vector3(21*side, 1, -12.5)*unit, Vector3(.45, 3, 37)*unit)
-		_box(body, "End%d" % side, ORIGIN + Vector3(0, 1, -12.5+18.5*side)*unit, Vector3(42, 3, .45)*unit)
+	var outline := _perimeter(body, rim)
 	var dummy: CollisionShape3D
 	for i in walls.size():
 		var wall: Array = walls[i]
 		var center := Vector3(wall[0], 1.4, wall[1])
 		var size := Vector3(2*wall[2], 3.0, 2*wall[3])
+		if i >= 11 and not Geometry2D.is_point_in_polygon(Vector2(center.x, center.z) * unit, outline):
+			continue
 		var yaw := 0.0
 		if i < 6:
 			# Leave room for the automatic doorway trigger outside the facade.
@@ -131,16 +156,21 @@ func _bake() -> void:
 		item.position = Vector3(part.pivot[0], part.pivot[1], part.pivot[2])
 		item.mesh = mesh
 		item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
-		if part.name.begins_with("Meadow") or part.name in ["Path", "Verge", "Wildflowers"]:
+		if part.name.begins_with("Meadow") or part.name in [
+				"Path", "Verge", "Wildflowers", "Ridgeline", "FirWoods", "Lagoon", "Cascade", "Reeds"]:
 			item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		item.material_override = surface
 		item.extra_cull_margin = .12
 		_add(art, item, part.name)
 	_motes(art)
-	_collision(layout.walls)
+	_collision(layout.walls, layout.rim)
 	var packed := PackedScene.new()
 	var result := packed.pack(village)
 	assert(result == OK)
-	_save(packed, SCENE + "village.tscn")
+	var village_path := SCENE + "village.tscn"
+	_save(packed, village_path)
+	# A game-mode --script bake has no editor UID callback.
+	var uid_error := ResourceSaver.set_uid(village_path, ResourceUID.text_to_id(VILLAGE_UID))
+	assert(uid_error == OK, "Cannot preserve the village scene UID")
 	print("Glade baked: ", art.get_child_count(), " render batches")
 	quit()

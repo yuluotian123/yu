@@ -23,6 +23,7 @@ void main() {
     float strength = params.settings.z;
     if (width == 1) strength = 0.;
     vec3 cell_color = vec3(0.);
+    float has_actor = 0.;
     if (strength > 0.) {
         float height = params.settings.w;
         vec3 ramp = height >= 540. ? vec3(72.,.16,.57)
@@ -33,7 +34,9 @@ void main() {
         vec3 sum = vec3(0.);
         for (int y = 0; y < extent.y; y++) {
             for (int x = 0; x < extent.x; x++) {
-                vec3 c = texelFetch(source,pixel+ivec2(x,y),0).rgb;
+                vec4 sample_color = texelFetch(source,pixel+ivec2(x,y),0);
+                has_actor = max(has_actor, sample_color.a);
+                vec3 c = sample_color.rgb;
                 c *= c;
                 vec3 d = abs(c-center)/(.02+max(c,center));
                 float w = 1.-ramp.z*smoothstep(.12,.55,max(d.x,max(d.y,d.z)));
@@ -49,7 +52,9 @@ void main() {
     for (int y=0; y<extent.y; y++)
         for (int x=0; x<extent.x; x++) {
             ivec2 at = pixel + ivec2(x,y);
-            vec3 c = mix(texelFetch(source,at,0).rgb,cell_color,strength);
+            // Keep the same grid phase, but preserve fine ink and avoid bleeding
+            // a bright background into the silhouette or vice versa.
+            vec3 c = mix(texelFetch(source,at,0).rgb,cell_color,strength*(1.-.82*has_actor));
             imageStore(scene_color,at,vec4(linear_color(c),1.));
         }
 }

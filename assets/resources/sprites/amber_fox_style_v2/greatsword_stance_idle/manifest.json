@@ -1,6 +1,6 @@
 {
-  "revision": 2,
-  "art_revision": "idle-overhaul-v2-24fps",
+  "revision": 8,
+  "art_revision": "unified-v8",
   "canvas": [
     320,
     384
@@ -22,7 +22,8 @@
       "prefix": "idle",
       "texture_directory": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/high",
       "editable": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/high/sources/idle.aseprite",
-      "source_apng": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/high/sources/idle.apng"
+      "source_apng": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/high/sources/idle.apng",
+      "art_revision": "unified-v8"
     },
     {
       "key": "mid",
@@ -35,7 +36,7 @@
       "texture_directory": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/mid",
       "editable": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/mid/sources/idle.aseprite",
       "source_apng": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/mid/sources/idle.apng",
-      "art_revision": "unified-v2"
+      "art_revision": "unified-v3"
     },
     {
       "key": "low",
@@ -48,14 +49,8 @@
       "texture_directory": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/low",
       "editable": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/low/sources/idle.aseprite",
       "source_apng": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/low/sources/idle.apng",
-      "art_revision": "unified-v2"
+      "art_revision": "unified-v3"
     }
   ],
-  "reference_only": {
-    "animation": "idle_neutral",
-    "frames": 38,
-    "fps": 24.0,
-    "texture_directory": "assets/textures/sprites/amber_fox_style_v2/greatsword_stance_idle/neutral"
-  },
   "verification_script": "scripts/tools/art/validate_protagonist_idle.gd"
 }

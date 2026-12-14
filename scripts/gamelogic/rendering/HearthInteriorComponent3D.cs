@@ -15,6 +15,8 @@ public partial class HearthInteriorComponent3D : Component3D
     private VillageCharacterLighting _lighting;
     private Label3D _exit;
     private Vector3 _center;
+    private Viewport _viewport;
+    private Viewport.ScreenSpaceAAEnum _previousAA;
 
     public override void OnInit()
     {
@@ -27,6 +29,11 @@ public partial class HearthInteriorComponent3D : Component3D
         _paint = (ShaderMaterial)room.GetActiveMaterial(0).Duplicate();
         _lighting = new VillageCharacterLighting(_paint, true);
         _finish = (ShaderMaterial)film.MaterialOverride.Duplicate();
+        // The room finish already resolves the grid. A second edge filter
+        // would blend fine facial features back into adjacent texels.
+        _viewport = Owner.GetViewport();
+        _previousAA = _viewport.ScreenSpaceAA;
+        _viewport.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Disabled;
         // The interactive meshes stay on their world hosts, including when a prop is hidden or moved.
         foreach (string prop in new[] { "Storage", "StorageCopy", "Bottle" })
             if (Owner.GetNodeOrNull<MeshInstance3D>($"../{prop}/Body/Mesh") is { } mesh)
@@ -55,7 +62,7 @@ public partial class HearthInteriorComponent3D : Component3D
         var player = ModuleSystem.GetModule<IWorldModule>().Player;
         var sprite = GodotObject.IsInstanceValid(player) && player.IsInsideTree()
             ? player.GetNodeOrNull<AnimatedSprite3D>("VisualRoot/AnimatedSprite3D") : null;
-        _lighting.Sync(Owner, sprite);
+        _lighting.Sync(Owner, sprite, _finish);
         _lighting.SetLighting("day", day);
         _lighting.SetLighting("dusk", dusk);
         _finish.SetShaderParameter("day", day);
@@ -65,6 +72,8 @@ public partial class HearthInteriorComponent3D : Component3D
 
     public override void OnDestroy()
     {
+        if (GodotObject.IsInstanceValid(_viewport)) _viewport.ScreenSpaceAA = _previousAA;
+        _viewport = null;
         _lighting?.Restore();
         _lighting = null;
     }

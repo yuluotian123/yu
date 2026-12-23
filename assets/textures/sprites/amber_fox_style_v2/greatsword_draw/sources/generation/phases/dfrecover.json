@@ -1,0 +1,26 @@
+{
+  "name": "dfrecover",
+  "crop": [
+    74,
+    222,
+    352,
+    288,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "T14"
+    ],
+    [
+      21,
+      "d0"
+    ]
+  ],
+  "files": [
+    "yufb_dfrecover_0.png",
+    "yufb_dfrecover_21.png"
+  ],
+  "desc": "The woman slowly comes back up from a small crouch into a relaxed ready stance, her front boot slides a little bit to the left as she puts her weight over her hips. Head and chest gently lift. The relaxed free arm hangs loosely and drifts back to her side. The heavy object is gradually lowered by the hand at her waist, pulling that shoulder back, its tip slides along the ground to the left. Tiny gentle motion throughout, clothing and hair settle last. Very smooth deliberate motion, easing. Airy flat pixel art using a few large color patches. Absolutely zero outline, no ink. No effects, or shadows.",
+  "seed": 715263
+}

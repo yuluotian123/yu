@@ -52,6 +52,8 @@ namespace GameLogic
         }
 
 
+        internal bool IsHeld(string action, string layer) => _input?.IsPressed(action, layer) == true;
+
         private void PollInputs()
         {
             if (_input == null) return;
@@ -258,7 +260,8 @@ namespace GameLogic
         {
             AbilityActivationPolicy policy = runtime?.Resource?.Policy;
             if (policy != null)
-                _movement?.SetControlLock(runtime.AbilityId, policy.BlocksMovement, policy.BlocksJump, policy.Priority);
+                _movement?.SetControlLock(runtime.AbilityId, policy.BlocksMovement, policy.BlocksJump,
+                    policy.Priority, policy.StopAndFaceInputOnStart);
         }
 
         private void ReleaseMovementLock(AbilityRuntime runtime)

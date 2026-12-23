@@ -1,0 +1,78 @@
+{
+  "name": "theave",
+  "crop": [
+    216,
+    263,
+    352,
+    256,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_theave_0"
+    ],
+    [
+      6,
+      "r_theave_6"
+    ],
+    [
+      12,
+      "r_theave_12"
+    ],
+    [
+      21,
+      "r_theave_21"
+    ]
+  ],
+  "files": [
+    "yufb_theave_0.png",
+    "yufb_theave_6.png",
+    "yufb_theave_12.png",
+    "yufb_theave_21.png"
+  ],
+  "desc": "Slowly and smoothly raising the giant greatsword tip from a low crouch to chest height while still kneeling on the rear leg. She stays on the ground, both boots planted the entire time. Arms stretch out to screen right, slowly lifting, massive rigid sword swivels UP at the wrist as she draws shoulders back, elbows staying close together. Her face lifts to follow. One smooth controlled motion, both hands on one hilt, blade straight and fully visible always pointing to the right.",
+  "seed": 728995,
+  "controls": [
+    {
+      "file": "yufb_theave_0.png",
+      "sha256": "94500d87a79ace3447bf0c3366dad3b56ea08ef86815e95677ef6b0244379cf9",
+      "origin": "tstart@4",
+      "source": "ComfyUI",
+      "clip": "tstart",
+      "prompt_id": "9e2bd7c9-b807-4d2d-95a6-25fe25770112",
+      "source_frame": 4,
+      "rgba_sha256": "642760b52bbf4d9640dbb8bd6139ff3700699d7d979be953597b638c705e9b16"
+    },
+    {
+      "file": "yufb_theave_6.png",
+      "sha256": "2b9a7da6a008b3de26cd27127f95e7d554ae5bc1ca92c4c3c46f4c2cf8b8a963",
+      "origin": "rcoil@6",
+      "source": "ComfyUI",
+      "clip": "rcoil",
+      "prompt_id": "8414129b-6a80-49b4-a9af-d846ed4ab791",
+      "source_frame": 6,
+      "rgba_sha256": "c96d453aa3f6fb9b708d1ee9e6e11bac0926669a6db705106a274a9ce31939e3"
+    },
+    {
+      "file": "yufb_theave_12.png",
+      "sha256": "853cba447a6a21821f6b7688872a97ae200b934a7614526142a28d4d734c364f",
+      "origin": "rcoil@8",
+      "source": "ComfyUI",
+      "clip": "rcoil",
+      "prompt_id": "8414129b-6a80-49b4-a9af-d846ed4ab791",
+      "source_frame": 8,
+      "rgba_sha256": "83fbb3784fde55f06f8d386efc4bb6f2f3e24bd4e998da2523efb47e9451d687"
+    },
+    {
+      "file": "yufb_theave_21.png",
+      "sha256": "47f22a003d29711e1816812aa6e14004fa5643398d1dd02e08a39466405e6578",
+      "origin": "tcoil@0",
+      "source": "ComfyUI",
+      "clip": "tcoil",
+      "prompt_id": "8d2e4931-480d-45ad-bc70-9311e343ab6a",
+      "source_frame": 0,
+      "rgba_sha256": "735283e4b096651f4623e3b1898af147166dadef374c2130d4a802027abba904"
+    }
+  ]
+}

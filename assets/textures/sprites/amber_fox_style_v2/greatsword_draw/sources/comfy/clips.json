@@ -1,0 +1,435 @@
+{
+  "walkrestx": {
+    "anchors": [
+      "r",
+      "r"
+    ],
+    "crop": [
+      80,
+      156,
+      352,
+      240
+    ],
+    "inputs": [
+      "yu16_walkrestx_first.png",
+      "yu16_walkrestx_last.png"
+    ],
+    "hashes": [
+      "2cbd5171cf2aa4387d6f645ca33701a054509a552132a3b60234b16a8324c261",
+      "2cbd5171cf2aa4387d6f645ca33701a054509a552132a3b60234b16a8324c261"
+    ],
+    "seed": 148233,
+    "width": 704,
+    "height": 480,
+    "length": 33,
+    "prompt": "A single continuous shot of the same pixel art fox swordswoman facing screen right. Locked orthographic side camera. Unchanging flat pure #00ff00 chroma green. Keep the same face, two fox ears with brown tips, ONE short golden ponytail, ONE fluffy cream tipped tail, gold cape, cream sleeves, brown thigh highs and boots. Same crisp large color blocks, no outlines, no particles. Maintain body and head size. Only one enormous straight steel sword with gold crossguard, longer than her height. One clean complete walking cycle towards screen right, treadmill in place. Feet step alternately in short confident strides. Starting from rest, left foot steps first, passes the right, then right foot passes to walk forward, complete the loop. No camera movement. At all times she remains in the same spot. The cape, ponytail and tail bounce delicately. The huge sword stays strapped diagonally across her back. Arms swing.",
+    "source_indices": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36
+    ]
+  },
+  "airrestx": {
+    "anchors": [
+      "r",
+      "r"
+    ],
+    "crop": [
+      84,
+      80,
+      352,
+      320
+    ],
+    "inputs": [
+      "yu16_airrestx_first.png",
+      "yu16_airrestx_last.png"
+    ],
+    "hashes": [
+      "b55b11aa919ce5dcbf72edbd7468ee9d2c76dc72ff2a8fb05a651efb259f32c4",
+      "b55b11aa919ce5dcbf72edbd7468ee9d2c76dc72ff2a8fb05a651efb259f32c4"
+    ],
+    "seed": 148234,
+    "width": 704,
+    "height": 640,
+    "length": 33,
+    "prompt": "A single continuous shot of the same pixel art fox swordswoman facing screen right. Locked orthographic side camera. Unchanging flat pure #00ff00 chroma green. Keep the same face, two fox ears with brown tips, ONE short golden ponytail, ONE fluffy cream tipped tail, gold cape, cream sleeves, brown thigh highs and boots. Same crisp large color blocks, no outlines, no particles. Maintain body and head size. Only one enormous straight steel sword with gold crossguard, longer than her height. A short hop in place. She dips, bends her knees, springs up to lift both feet, knees bent back up at the peak, stretches both legs down to land and recovers. Ground stays flat. Keep her horizontally stationary. The huge sword stays strapped diagonally across her back. Arms swing.",
+    "source_indices": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      27,
+      30,
+      34
+    ]
+  },
+  "walkreadyb": {
+    "anchors": [
+      705,
+      705
+    ],
+    "crop": [
+      64,
+      148,
+      384,
+      256
+    ],
+    "inputs": [
+      "yu16_walkreadyb_first.png",
+      "yu16_walkreadyb_last.png"
+    ],
+    "hashes": [
+      "91253121711742c4be282ae098c0dd027d234d7682d51ae323ea718fdd53cc1e",
+      "91253121711742c4be282ae098c0dd027d234d7682d51ae323ea718fdd53cc1e"
+    ],
+    "seed": 148235,
+    "width": 768,
+    "height": 512,
+    "length": 33,
+    "prompt": "A single continuous shot of the same pixel art fox swordswoman facing screen right. Locked orthographic side camera. Unchanging flat pure #00ff00 chroma green. Keep the same face, two fox ears with brown tips, ONE short golden ponytail, ONE fluffy cream tipped tail, gold cape, cream sleeves, brown thigh highs and boots. Same crisp large color blocks, no outlines, no particles. Maintain body and head size. Only one enormous straight steel sword with gold crossguard, longer than her height. One clean complete walking cycle towards screen right, treadmill in place. Feet step alternately in short confident strides. Starting from rest, left foot steps first, passes the right, then right foot passes to walk forward, complete the loop. No camera movement. At all times she remains in the same spot. The cape, ponytail and tail bounce delicately. Her low hand holds the sword trailing to the left, point skimming just above ground throughout.",
+    "source_indices": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36
+    ]
+  },
+  "airreadyb": {
+    "anchors": [
+      705,
+      705
+    ],
+    "crop": [
+      64,
+      80,
+      384,
+      320
+    ],
+    "inputs": [
+      "yu16_airreadyb_first.png",
+      "yu16_airreadyb_last.png"
+    ],
+    "hashes": [
+      "5102cbcef1fb22d6255fac4d30ec824bc786725d1027ea3f300e0315c9e1e305",
+      "5102cbcef1fb22d6255fac4d30ec824bc786725d1027ea3f300e0315c9e1e305"
+    ],
+    "seed": 148236,
+    "width": 768,
+    "height": 640,
+    "length": 33,
+    "prompt": "A single continuous shot of the same pixel art fox swordswoman facing screen right. Locked orthographic side camera. Unchanging flat pure #00ff00 chroma green. Keep the same face, two fox ears with brown tips, ONE short golden ponytail, ONE fluffy cream tipped tail, gold cape, cream sleeves, brown thigh highs and boots. Same crisp large color blocks, no outlines, no particles. Maintain body and head size. Only one enormous straight steel sword with gold crossguard, longer than her height. A short hop in place. She dips, bends her knees, springs up to lift both feet, knees bent back up at the peak, stretches both legs down to land and recovers. Ground stays flat. Keep her horizontally stationary. Her low hand holds the sword trailing to the left, point skimming just above ground throughout.",
+    "source_indices": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      27,
+      30,
+      34
+    ]
+  },
+  "walkspecial": {
+    "anchors": [
+      "l0",
+      "l0"
+    ],
+    "crop": [
+      80,
+      156,
+      352,
+      240
+    ],
+    "inputs": [
+      "yu16_walkspecial_first.png",
+      "yu16_walkspecial_last.png"
+    ],
+    "hashes": [
+      "3432ec79ece8a52a608a5b5b9cd8dad6acaff8d944f5adfa54cd82efa0ef9710",
+      "3432ec79ece8a52a608a5b5b9cd8dad6acaff8d944f5adfa54cd82efa0ef9710"
+    ],
+    "seed": 148237,
+    "width": 704,
+    "height": 480,
+    "length": 33,
+    "prompt": "A single continuous shot of the same pixel art fox swordswoman facing screen right. Locked orthographic side camera. Unchanging flat pure #00ff00 chroma green. Keep the same face, two fox ears with brown tips, ONE short golden ponytail, ONE fluffy cream tipped tail, gold cape, cream sleeves, brown thigh highs and boots. Same crisp large color blocks, no outlines, no particles. Maintain body and head size. Only one enormous straight steel sword with gold crossguard, longer than her height. One clean complete walking cycle towards screen right, treadmill in place. Feet step alternately in short confident strides. Starting from rest, left foot steps first, passes the right, then right foot passes to walk forward, complete the loop. No camera movement. At all times she remains in the same spot. The cape, ponytail and tail bounce delicately. Her extended right hand stays above waist high, her huge blade always behind her, slant down left behind her back.",
+    "source_indices": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36
+    ]
+  },
+  "airspecial": {
+    "anchors": [
+      "l0",
+      "l0"
+    ],
+    "crop": [
+      84,
+      80,
+      352,
+      320
+    ],
+    "inputs": [
+      "yu16_airspecial_first.png",
+      "yu16_airspecial_last.png"
+    ],
+    "hashes": [
+      "0e7f15f61f33d5af5a244886a13e448b84750e243ecf9bd9de38604ddd87c32d",
+      "0e7f15f61f33d5af5a244886a13e448b84750e243ecf9bd9de38604ddd87c32d"
+    ],
+    "seed": 148238,
+    "width": 704,
+    "height": 640,
+    "length": 33,
+    "prompt": "A single continuous shot of the same pixel art fox swordswoman facing screen right. Locked orthographic side camera. Unchanging flat pure #00ff00 chroma green. Keep the same face, two fox ears with brown tips, ONE short golden ponytail, ONE fluffy cream tipped tail, gold cape, cream sleeves, brown thigh highs and boots. Same crisp large color blocks, no outlines, no particles. Maintain body and head size. Only one enormous straight steel sword with gold crossguard, longer than her height. A short hop in place. She dips, bends her knees, springs up to lift both feet, knees bent back up at the peak, stretches both legs down to land and recovers. Ground stays flat. Keep her horizontally stationary. Her extended right hand stays above waist high, her huge blade always behind her, slant down left behind her back.",
+    "source_indices": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      27,
+      30,
+      34
+    ]
+  },
+  "foxrest": {
+    "anchors": [
+      "V2",
+      "r0"
+    ],
+    "crop": [
+      192,
+      168,
+      208,
+      232
+    ],
+    "inputs": [
+      "yu16_foxrest_first.png",
+      "yu16_foxrest_last.png"
+    ],
+    "hashes": [
+      "ec887c21d89256bf076ac7472bbeb164e1b49aeaa717c77ef858bac37da3a4d5",
+      "dface9d6315d0bcaf5f56cc99f4f1d3506824737cc354142b902a19b463d042d"
+    ],
+    "seed": 330736,
+    "width": 832,
+    "height": 928,
+    "length": 17,
+    "prompt": "Locked camera. Pure solid uniform chroma green background. One single continuous shot. Side view of the same cheerful amber-eyed fox adventurer, facing right. Clear crisp Japanese pixel art, fixed pixel size. Keep the same amber bob haircut and little single high ponytail, ear tips, cream bell sleeves, short gold cape with ivory hem, dark stockings and gold-edged boots, single golden fox tail with pale tip. Same large silver greatsword. Exaggerate weight and the full graceful line of action with the whole body. No motion blur, no particles, no sparks, no glow, no shadows, no extra graphics. The hero releases the hilt and leaves the greatsword motionless in its diagonal position on her back. Relaxing her open hands and turning her head slightly to the right with her original face and eyes.",
+    "source_indices": [
+      11,
+      14
+    ]
+  },
+  "foxdrop": {
+    "anchors": [
+      "T15",
+      "d0"
+    ],
+    "crop": [
+      72,
+      168,
+      320,
+      232
+    ],
+    "inputs": [
+      "yu16_foxdrop_first.png",
+      "yu16_foxdrop_last.png"
+    ],
+    "hashes": [
+      "89e34bbf346c959e4bfd41eaa6403a6daf24eb2148a357a523d0a7fa83378bcf",
+      "eccf5868b9af3ff9357fdf555ba320c58f80721f284dfebbb45142c38ae5fda1"
+    ],
+    "seed": 330730,
+    "width": 960,
+    "height": 704,
+    "length": 17,
+    "prompt": "Locked camera. Pure solid uniform chroma green background. One single continuous shot. Side view of the same cheerful amber-eyed fox adventurer, facing right. Clear crisp Japanese pixel art, fixed pixel size. Keep the same amber bob haircut and little single high ponytail, ear tips, cream bell sleeves, short gold cape with ivory hem, dark stockings and gold-edged boots, single golden fox tail with pale tip. Same large silver greatsword. Exaggerate weight and the full graceful line of action with the whole body. No motion blur, no particles, no sparks, no glow, no shadows, no extra graphics. Transfer weight into a relaxed low carry. Both boots fixed on ground. The tip of the sword stays on the same spot. Her empty hand returns at her side. Her short cape and pale-tipped tail settle into place. Face and costume remain precisely on model.",
+    "source_indices": [
+      15
+    ]
+  },
+  "foxlower": {
+    "anchors": [
+      "l0",
+      "S3"
+    ],
+    "crop": [
+      168,
+      168,
+      240,
+      232
+    ],
+    "inputs": [
+      "yu16_foxlower_first.png",
+      "yu16_foxlower_last.png"
+    ],
+    "hashes": [
+      "13618ff342baed84a372e675233093df9e0df6a1b885180cc190b0c1f551acb0",
+      "8d913887c1280a9b3bea832c26477111dbf2ae62cbd34719284548d8c4eebf2f"
+    ],
+    "seed": 330731,
+    "width": 960,
+    "height": 928,
+    "length": 17,
+    "prompt": "Locked camera. Pure solid uniform chroma green background. One single continuous shot. Side view of the same cheerful amber-eyed fox adventurer, facing right. Clear crisp Japanese pixel art, fixed pixel size. Keep the same amber bob haircut and little single high ponytail, ear tips, cream bell sleeves, short gold cape with ivory hem, dark stockings and gold-edged boots, single golden fox tail with pale tip. Same large silver greatsword. Exaggerate weight and the full graceful line of action with the whole body. No motion blur, no particles, no sparks, no glow, no shadows, no extra graphics. Relaxed, calm face and bright amber eyes remain completely unchanged. Raises the hand on the right just a little higher, to her ear. Keep the blade behind her. Sway of the cape is minimal. Feet remain planted.",
+    "source_indices": [
+      6,
+      12
+    ]
+  },
+  "foxshoulder": {
+    "anchors": [
+      "F21",
+      "m1"
+    ],
+    "crop": [
+      120,
+      152,
+      288,
+      248
+    ],
+    "inputs": [
+      "yu16_foxshoulder_first.png",
+      "yu16_foxshoulder_last.png"
+    ],
+    "hashes": [
+      "2ddadd3c442a953502feedb0d58765914636c48de19fc8362d5707c4b063a5b3",
+      "fbeee51bcde059f16848ba8e8f5b450b9766942be8216b60a761e8b99f1d5f22"
+    ],
+    "seed": 330735,
+    "width": 864,
+    "height": 736,
+    "length": 17,
+    "prompt": "Locked camera. Pure solid uniform chroma green background. One single continuous shot. Side view of the same cheerful amber-eyed fox adventurer, facing right. Clear crisp Japanese pixel art, fixed pixel size. Keep the same amber bob haircut and little single high ponytail, ear tips, cream bell sleeves, short gold cape with ivory hem, dark stockings and gold-edged boots, single golden fox tail with pale tip. Same large silver greatsword. Exaggerate weight and the full graceful line of action with the whole body. No motion blur, no particles, no sparks, no glow, no shadows, no extra graphics. A brief exhale, downward motion of her free hand. Her greatsword stays balanced horizontally on her shoulder. She recovers to the exact alert amber eyed resting face and the golden cape sways gently.",
+    "source_indices": [
+      17
+    ]
+  },
+  "foxreturn": {
+    "anchors": [
+      "E12",
+      "d0"
+    ],
+    "crop": [
+      80,
+      168,
+      304,
+      232
+    ],
+    "inputs": [
+      "yu16_foxreturn_first.png",
+      "yu16_foxreturn_last.png"
+    ],
+    "hashes": [
+      "20eff89f6328ed9946cf92977d6a1b6988da1c9b325f743e569922e111fafd92",
+      "9a76d1e3f0f5385c1ca0cf410651c529cd5cce32343f75f3dde6f57fe9480b56"
+    ],
+    "seed": 330733,
+    "width": 928,
+    "height": 704,
+    "length": 17,
+    "prompt": "Locked camera. Pure solid uniform chroma green background. One single continuous shot. Side view of the same cheerful amber-eyed fox adventurer, facing right. Clear crisp Japanese pixel art, fixed pixel size. Keep the same amber bob haircut and little single high ponytail, ear tips, cream bell sleeves, short gold cape with ivory hem, dark stockings and gold-edged boots, single golden fox tail with pale tip. Same large silver greatsword. Exaggerate weight and the full graceful line of action with the whole body. No motion blur, no particles, no sparks, no glow, no shadows, no extra graphics. The heroine exhales. Cloth of the cape falls gently. She rises slightly into the soft resting position. Sword tip rests on the ground pointing down left, relaxed facial expression.",
+    "source_indices": [
+      4,
+      14
+    ]
+  },
+  "foxrise": {
+    "anchors": [
+      "K10",
+      "l0"
+    ],
+    "crop": [
+      168,
+      168,
+      240,
+      232
+    ],
+    "inputs": [
+      "yu16_foxrise_first.png",
+      "yu16_foxrise_last.png"
+    ],
+    "hashes": [
+      "2e91696da91fdb21041896d63775352604da06559d6b4b7069370bff0917f8bd",
+      "13618ff342baed84a372e675233093df9e0df6a1b885180cc190b0c1f551acb0"
+    ],
+    "seed": 330734,
+    "width": 960,
+    "height": 928,
+    "length": 17,
+    "prompt": "Locked camera. Pure solid uniform chroma green background. One single continuous shot. Side view of the same cheerful amber-eyed fox adventurer, facing right. Clear crisp Japanese pixel art, fixed pixel size. Keep the same amber bob haircut and little single high ponytail, ear tips, cream bell sleeves, short gold cape with ivory hem, dark stockings and gold-edged boots, single golden fox tail with pale tip. Same large silver greatsword. Exaggerate weight and the full graceful line of action with the whole body. No motion blur, no particles, no sparks, no glow, no shadows, no extra graphics. A controlled movement into her final pose. The extended arm stays raised diagonally holding the pommel high. The lower hand opens and moves a little down and left. Keep both feet planted. Sword remains behind her, pointing down left. The cape hem and pale tipped gold tail settle softly.",
+    "source_indices": [
+      3,
+      14
+    ]
+  }
+}

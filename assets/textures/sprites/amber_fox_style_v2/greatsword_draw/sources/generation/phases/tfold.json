@@ -1,0 +1,78 @@
+{
+  "name": "tfold",
+  "crop": [
+    200,
+    196,
+    416,
+    320,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "s_tfold_0"
+    ],
+    [
+      11,
+      "s_tfold_11"
+    ],
+    [
+      21,
+      "s_tfold_21"
+    ]
+  ],
+  "files": [
+    "yufb_tfold_0.png",
+    "yufb_tfold_11.png",
+    "yufb_tfold_21.png"
+  ],
+  "desc": "Smooth controlled slow-motion mid-air slash. Suspended horizontally in midair, with feet streaming far behind and to the left, she remains with her face on the right flying forwards, never runs. Her head stays at the same height. Her outstretched arms begin rotating DOWNWARD from her eye level, her grip drops somewhat below her chest and stays to the RIGHT of her face. Her giant sword pivots clockwise through horizontal to a down-tilt on the right side. Single continuous sweep, the huge straight blade tilts down at a steady slow rate, one giant intact blade the entire time. A subtle wind catches her tied hair and gold mantle toward the top left. Keep her legs separated in the same trailing position. No landing, no flash, no glowing effects, no other objects.",
+  "seed": 733443,
+  "controls": [
+    {
+      "file": "yufb_tfold_0.png",
+      "sha256": "4a30318f5a99e233b1d103760e5f66ff91048189cf16a2de591978cf903fbcf0",
+      "origin": "tstreak.20",
+      "offset_px": [
+        0,
+        0
+      ],
+      "source": "ComfyUI",
+      "clip": "tstreak",
+      "prompt_id": "5c94b395-dd15-4dd0-ac17-cbda5c429560",
+      "source_frame": 20,
+      "rgba_sha256": "e540c19c57d9f7dbb3214a53f71a7d0c165381a8b8a05b571761ef69ada521e4",
+      "raw_sha256": "fca2dc914751248bee56a4d26ce332d5e2179da52a7d23fdaa80bf1ce7071695"
+    },
+    {
+      "file": "yufb_tfold_11.png",
+      "sha256": "0600d6b70ebdf108463415ef55836a6b2a8b92a589892039b9d0abe5324746d2",
+      "origin": "tslice.14",
+      "offset_px": [
+        11,
+        -15
+      ],
+      "source": "ComfyUI",
+      "clip": "tslice",
+      "prompt_id": "2bbcffe9-363e-4be6-b39e-7b40472afd39",
+      "source_frame": 14,
+      "rgba_sha256": "36647c6ea9114c07450fe18af23ef8e7619136cec56ccda3161abea6f21f8f8a",
+      "raw_sha256": "c0ba3fc3b628d362857f80a0f23dd724f671268ba7527e8c910f6c9c089d00de"
+    },
+    {
+      "file": "yufb_tfold_21.png",
+      "sha256": "e8d09a331477613e775644e84cc338586b335dcddf792aa3225202c546112b52",
+      "origin": "rsink.5",
+      "offset_px": [
+        0,
+        0
+      ],
+      "source": "ComfyUI",
+      "clip": "rsink",
+      "prompt_id": "1b49abc0-271c-4328-ba1a-e4f628dce489",
+      "source_frame": 5,
+      "rgba_sha256": "33f38730b7eae0d4cec34310aecc35bf16c93c3ab44eee7996822f85a9535a3a",
+      "raw_sha256": "a9e002433a5e7db725aa8796b7d93ca62e9fc09032390190c8dfa00698cd74b6"
+    }
+  ]
+}

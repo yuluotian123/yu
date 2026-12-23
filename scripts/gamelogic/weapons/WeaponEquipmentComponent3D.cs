@@ -21,6 +21,9 @@ namespace GameLogic
         private CharacterMovementComponent3D _movement;
         private InventoryComponent3D _inventory;
         private AnimatedSprite3D _profileSprite;
+        private Vector2[] _groundContact;
+        private Vector3? _contactOrigin;
+        private float _spriteOffsetX;
         private readonly Dictionary<string, WeaponDefinition> _catalog = new(StringComparer.Ordinal);
         private readonly Dictionary<WeaponAnimationProfile, SpriteFrames> _playbackFrames = new();
         private int _currentSlot = -1;
@@ -44,16 +47,28 @@ namespace GameLogic
         public string TransitionTarget { get; private set; } = string.Empty;
         [GraphValue("IsTransitioning", Access = GraphValueAccess.ReadOnly)]
         public bool IsTransitioning => !string.IsNullOrEmpty(TransitionTarget);
-        public bool IsParryWindowOpen => IsTransitioning && !_parryUsed &&
+        private bool CanParryTransition => IsTransitioning && !_parryUsed &&
             _profileSprite.Animation == _transitionAnimation && _profileSprite.IsPlaying() &&
             _profileSprite.Frame >= CurrentWeapon.StanceParryFrames.X &&
             _profileSprite.Frame < CurrentWeapon.StanceParryFrames.Y;
 
-        public bool TryParry()
+        private AbilityRuntime CurrentAttackRuntime => _abilities?.GetRuntime(CurrentPrimaryAttack?.AbilityId);
+        public bool IsParryWindowOpen => CanParryTransition || AbilityGuardWindowAction.IsOpen(CurrentAttackRuntime);
+
+        public bool TryParry(GameObject3D attacker = null)
         {
-            if (!IsParryWindowOpen) return false;
-            _parryUsed = true;
-            return true;
+            if (CanParryTransition)
+            {
+                _parryUsed = true;
+                return true;
+            }
+
+            if (attacker == null || _movement == null) return false;
+            Vector3 forward = _movement.MovementSpace == CharacterMovementSpace.SideView
+                ? Vector3.Right * _movement.Facing : _movement.FacingDirection;
+            Vector3 offset = attacker.GlobalPosition - Owner.GlobalPosition;
+            offset.Y = 0;
+            return offset.Dot(forward) > 0 && AbilityGuardWindowAction.TryConsume(CurrentAttackRuntime);
         }
         public event Action<string> StanceSwitchStarted;
         public event Action<string> StanceChanged;
@@ -84,8 +99,10 @@ namespace GameLogic
             _profileSprite = _animation.Sprite;
             _animation.AnimationInstance.AnimationStarting += PrepareAttackEntry;
             _profileSprite.AnimationChanged += RefreshVisualGeometry;
+            _profileSprite.FrameChanged += AlignGroundContact;
             _profileSprite.AnimationFinished += OnTransitionFinished;
             _abilities.AbilityCancelled += OnAbilityCancelled;
+            _abilities.AbilityCompleted += OnAbilityCompleted;
             _abilities.AbilityActivated += OnAbilityActivated;
 
             var ids = new HashSet<string>(StringComparer.Ordinal);
@@ -119,20 +136,61 @@ namespace GameLogic
             FlushPendingSwitch();
         }
 
+        public override void OnUpdate(double delta)
+        {
+            if (_groundContact != null) AlignGroundContact();
+        }
+
+        // A cel holds for several render frames while the physics body continues
+        // to move. Keep the prop at its contact point until the extraction pose.
+        private void AlignGroundContact()
+        {
+            if (_groundContact == null || _profileSprite.Frame < 0 ||
+                _profileSprite.Frame >= _groundContact.Length) return;
+            Vector2 sample = _groundContact[_profileSprite.Frame];
+            float correction = 0f;
+            if (sample.Y > 0f)
+            {
+                var camera = Owner.GetViewport().GetCamera3D();
+                Vector3 right = camera?.GlobalBasis.X ?? Vector3.Right;
+                right.Y = 0f;
+                Vector3 position = Owner.IsPhysicsInterpolatedAndEnabled()
+                    ? Owner.GetGlobalTransformInterpolated().Origin : Owner.GlobalPosition;
+                _contactOrigin ??= position;
+                float advance = (position - _contactOrigin.Value).Dot(right.Normalized());
+                float pixelSize = _profileSprite.PixelSize * _profileSprite.GlobalBasis.X.Length();
+                if (pixelSize > 0f)
+                    correction = (sample.X * (_profileSprite.FlipH ? -1f : 1f) - advance / pixelSize) * sample.Y;
+            }
+            else _contactOrigin = null;
+            _profileSprite.Offset = new Vector2(_spriteOffsetX + correction, _profileSprite.Offset.Y);
+        }
+
+        private void ClearGroundContact()
+        {
+            if (_groundContact != null && GodotObject.IsInstanceValid(_profileSprite))
+                _profileSprite.Offset = new Vector2(_spriteOffsetX, _profileSprite.Offset.Y);
+            _groundContact = null;
+            _contactOrigin = null;
+        }
+
         public override void OnDestroy()
         {
             if (_animation?.AnimationInstance != null)
                 _animation.AnimationInstance.AnimationStarting -= PrepareAttackEntry;
             StopStanceEffect();
             CancelTransition();
+            ClearGroundContact();
             if (GodotObject.IsInstanceValid(_profileSprite))
             {
                 _profileSprite.AnimationChanged -= RefreshVisualGeometry;
+                _profileSprite.FrameChanged -= AlignGroundContact;
                 _profileSprite.AnimationFinished -= OnTransitionFinished;
             }
             if (_abilities != null)
             {
                 _abilities.AbilityCancelled -= OnAbilityCancelled;
+                _abilities.AbilityCompleted -= OnAbilityCompleted;
                 _abilities.AbilityActivated -= OnAbilityActivated;
             }
             _profileSprite = null;
@@ -155,15 +213,42 @@ namespace GameLogic
         public bool TryPrimaryAttack()
         {
             FlushPendingSwitch();
+            if (!CanRequestPrimaryAttack) return false;
             AbilityResource attack = CurrentPrimaryAttack;
-            AbilityRuntime runtime = attack == null ? null : _abilities.GetRuntime(attack.AbilityId);
-            if (!IsTransitioning && runtime?.IsRunning == true)
-                return string.IsNullOrEmpty(PendingStance) && _pendingSlot < 0 && runtime.TryBufferInput("primary_attack");
-            return CanRequestPrimaryAttack && attack != null && _abilities.TryActivateAbility(
+            if (attack == null) return false;
+            AbilityRuntime runtime = _abilities.GetRuntime(attack.AbilityId);
+            if (runtime?.IsRunning == true) return runtime.TryBufferInput("primary_attack");
+            return _abilities.TryActivateAbility(
                 attack.AbilityId, "EquippedWeapon") == AbilityActivationResult.Activated;
         }
 
-        public bool CanRequestPrimaryAttack => !IsTransitioning && string.IsNullOrEmpty(PendingStance) && _pendingSlot < 0;
+        // The shared combo can start from the drawn stance or resume from the follow-up.
+        private bool StanceAllowsPrimaryAttack => CurrentWeapon is { } weapon &&
+            (!weapon.RequiresDraw || CurrentStance == weapon.DrawnStance || CurrentStance == weapon.FollowUpStance);
+
+        public bool CanRequestPrimaryAttack => StanceAllowsPrimaryAttack && !IsTransitioning &&
+            string.IsNullOrEmpty(PendingStance) && _pendingSlot < 0;
+
+        [GraphAction("ToggleDraw", DisplayName = "取下或背回武器")]
+        public bool ToggleDraw()
+        {
+            if (CurrentWeapon?.RequiresDraw != true || IsTransitioning) return false;
+            return RequestStance(CurrentStance == CurrentWeapon.DefaultStance ?
+                CurrentWeapon.DrawnStance : CurrentWeapon.DefaultStance);
+        }
+
+        private void OnAbilityCompleted(AbilityRuntime runtime)
+        {
+            var weapon = CurrentWeapon;
+            if (weapon?.RequiresDraw != true || runtime?.IsCompleted != true || runtime.Resource != CurrentPrimaryAttack) return;
+            var target = runtime.LastReturnLabel switch
+            {
+                "FollowUp" when !string.IsNullOrEmpty(weapon.FollowUpStance) => weapon.FollowUpStance,
+                "Derived" when !string.IsNullOrEmpty(weapon.DerivedStance) => weapon.DerivedStance,
+                _ => weapon.DrawnStance
+            };
+            if (target != CurrentStance) ApplyStance(target);
+        }
 
         private bool GrantWeaponAttacks(WeaponDefinition weapon)
         {
@@ -177,6 +262,7 @@ namespace GameLogic
         {
             if (string.IsNullOrWhiteSpace(stance) || CurrentWeapon?.StanceIdleAnimations.ContainsKey(stance) != true)
                 return false;
+            if (CurrentWeapon.RequiresDraw && (IsTransitioning || !CurrentWeapon.AllowsSwitch(CurrentStance, stance))) return false;
             if (stance != CurrentStance) _abilities.GetRuntime(CurrentPrimaryAttack?.AbilityId)?.ClearInputWindows();
             if (IsTransitioning)
             {
@@ -206,8 +292,11 @@ namespace GameLogic
             string start = CurrentWeapon?.StanceMoveStartAnimations.TryGetValue(stance, out string startValue) == true ? startValue : null;
             _animation.SetAnimationAlias("idle", idle, false);
             _animation.SetAnimationAlias("run", move, false);
+            string attack = "attack_" + stance;
+            _animation.SetAnimationAlias("attack", CurrentWeapon?.RequiresDraw == true && StanceAllowsPrimaryAttack &&
+                CurrentWeapon.AnimationProfile.HasAnimation(attack) ? attack : null, false);
             // Jump phases share the HFSM clock while keeping the equipped guard.
-            foreach (string phase in new[] { "jump_prepare", "jumpup", "inair", "isfalling", "land" })
+            foreach (string phase in WeaponDefinition.JumpPhases)
             {
                 string clip = phase + "_" + stance;
                 _animation.SetAnimationAlias(phase,
@@ -459,8 +548,11 @@ namespace GameLogic
 
         private void RefreshVisualGeometry()
         {
+            ClearGroundContact();
             WeaponAnimationProfile profile = CurrentWeapon?.AnimationProfile;
             if (profile == null || !GodotObject.IsInstanceValid(_profileSprite)) return;
+            profile.GroundContactTracks.TryGetValue(_profileSprite.Animation, out _groundContact);
+            _spriteOffsetX = _profileSprite.Offset.X;
             float pixelSize = profile.PixelSizeFor(_profileSprite.Animation);
             Vector2I anchor = profile.FootAnchorFor(_profileSprite.Animation);
             Vector2I frameSize = profile.FrameSizeFor(_profileSprite.Animation);

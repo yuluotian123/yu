@@ -31,7 +31,7 @@ AbilitySetResource
 
 AbilitySystem 负责授予、轮询技能输入、冷却、优先级、并发、激活、取消、Movement 锁和持久化。Ability Timeline 负责动画、输入窗口和特效时序。
 
-当前玩家 CharacterGraph 用一个 `CharacterRegisterAbilityNodeData` 引用大剑 `WeaponDefinition`，从 `PrimaryAttack` / `StancePrimaryAttacks` 展开三套普攻。节点的 `SourcePath` 也支持单个 `AbilityResource`；不用在角色图重复维护架势映射。左键输入和当前架势条件放在武器技能图。移动、跳跃和架势切换仍使用原来的 CharacterGraph 输入与组件调用；架势切换不注册为技能。装备组件保留授予武器能力的通用入口，重复授予同一资源不会重建运行时。AI BehaviorTree 可直接调用同一 AbilitySystem API。
+玩家 CharacterGraph 的 `CharacterRegisterAbilityNodeData` 引用大剑 `WeaponDefinition`，当前只注册一套 `PrimaryAttack`。武器图处理左键输入、续招、第二击落地时的右键采样及下段派生。R 通过角色图调用装备组件取放剑。派生的 `AbilityGuardWindowAction` 把一次性正面格挡保存在当前技能实例中，在窗口完成或取消时关闭。其他武器仍可从 `StancePrimaryAttacks` 展开多套能力。节点的 `SourcePath` 也能引用单个 `AbilityResource`。重复授予同一资源保留原运行时。
 
 `AbilityInputNodeData` 复用现有输入模块的消费、UI 屏蔽与组合键规则；条件先决定当前武器/架势是否匹配，匹配后才消费左键。普通点击激活技能，运行中的同名输入只写入 Timeline 打开的缓存窗口。每个窗口最多保留一次续招，下一窗口重新接收输入；取消、完成和回收清空窗口与缓存。
 

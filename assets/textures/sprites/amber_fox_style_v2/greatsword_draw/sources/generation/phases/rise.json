@@ -1,0 +1,46 @@
+{
+  "name": "rise",
+  "crop": [
+    72,
+    72,
+    512,
+    432,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "d0"
+    ],
+    [
+      10,
+      "F7"
+    ],
+    [
+      15,
+      "F9x"
+    ],
+    [
+      20,
+      "F12"
+    ],
+    [
+      27,
+      "F16"
+    ],
+    [
+      38,
+      "m0"
+    ]
+  ],
+  "files": [
+    "yufb_rise_0.png",
+    "yufb_rise_10.png",
+    "yufb_rise_15.png",
+    "yufb_rise_20.png",
+    "yufb_rise_27.png",
+    "yufb_rise_38.png"
+  ],
+  "desc": "One very fast, graceful rising slash, from the ground to above her head. Bend deeply, drag the sword tip left along the ground, turn at the waist and whip the single long sword from left through the low pose to her right. Continue the swing up on the right, over her head and then settle it onto her shoulder pointing to the left. Face stays in profile to the right. Keep feet on floor.",
+  "seed": 517303
+}

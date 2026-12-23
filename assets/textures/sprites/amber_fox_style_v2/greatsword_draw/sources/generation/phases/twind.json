@@ -1,0 +1,63 @@
+{
+  "name": "twind",
+  "crop": [
+    125,
+    207,
+    288,
+    288,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_twind_0"
+    ],
+    [
+      9,
+      "r_twind_9"
+    ],
+    [
+      21,
+      "r_twind_21"
+    ]
+  ],
+  "files": [
+    "yufb_twind_0.png",
+    "yufb_twind_9.png",
+    "yufb_twind_21.png"
+  ],
+  "desc": "The tiny turnaround of a great heavy swing. From her deep low crouch the huge sword tip dips just a tiny bit toward the left horizon and then slowly rotates clockwise up, leading the hilt, pointing up LEFT at the end. The two fists remain locked above her temple and reach a little bit higher over her head. A very small change, only the blade swings up while both boots, her low hips, her face and bent knees stay where they are. Her tail and her cape begin to lift away behind her screen left. Her torso tips forward a little. Do not rise yet.",
+  "seed": 727836,
+  "controls": [
+    {
+      "file": "yufb_twind_0.png",
+      "sha256": "c5531e285c666ae5d561cf612d6b282008ad4e9b0ebf49ed975d554175ee8d11",
+      "origin": "tcoil@20",
+      "source": "ComfyUI",
+      "clip": "tcoil",
+      "prompt_id": "8d2e4931-480d-45ad-bc70-9311e343ab6a",
+      "source_frame": 20,
+      "rgba_sha256": "a64e41367f3f48f8658e2aa49935aa9b5c55e1e540e30621ee3ab87ecedbc727"
+    },
+    {
+      "file": "yufb_twind_9.png",
+      "sha256": "82659f9053dc23770e29399944985476bfe0387741e0761711d343a25dd2e4e4",
+      "origin": "tcoil@21",
+      "source": "ComfyUI",
+      "clip": "tcoil",
+      "prompt_id": "8d2e4931-480d-45ad-bc70-9311e343ab6a",
+      "source_frame": 21,
+      "rgba_sha256": "bf65a03e1aadcc5ae35cad11b994738dd1f2bbcd07aae76ff780e9c9770c3662"
+    },
+    {
+      "file": "yufb_twind_21.png",
+      "sha256": "8371593605ae85a2936f3652b3093c24162388ff3253b7c5c793855c9bf2d1e0",
+      "origin": "tcoast@5",
+      "source": "ComfyUI",
+      "clip": "tcoast",
+      "prompt_id": "520c82fb-e9c8-4022-97c5-e094910dde86",
+      "source_frame": 5,
+      "rgba_sha256": "9d17a1ad74e4891c50bdbda8ee61798e4bc5709011a055c9378a7108e15cb58c"
+    }
+  ]
+}

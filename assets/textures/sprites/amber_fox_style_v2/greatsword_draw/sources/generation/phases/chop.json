@@ -1,0 +1,36 @@
+{
+  "name": "chop",
+  "crop": [
+    150,
+    92,
+    432,
+    400,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "D11"
+    ],
+    [
+      9,
+      "D16"
+    ],
+    [
+      16,
+      "D18"
+    ],
+    [
+      21,
+      "D22"
+    ]
+  ],
+  "files": [
+    "yufb_chop_0.png",
+    "yufb_chop_9.png",
+    "yufb_chop_16.png",
+    "yufb_chop_21.png"
+  ],
+  "desc": "One abrupt and direct downward swing to the right, her front knee drops down as she takes a long step forward and comes to a low kneel. Her big sword comes over her head in one arc, then the tip comes down on the floor far right and settles. Continuous smooth animation.",
+  "seed": 451224
+}

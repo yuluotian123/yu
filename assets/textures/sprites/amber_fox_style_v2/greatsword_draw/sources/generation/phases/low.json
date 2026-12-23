@@ -1,0 +1,26 @@
+{
+  "name": "low",
+  "crop": [
+    181,
+    270,
+    224,
+    224,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "l0"
+    ],
+    [
+      38,
+      "l0"
+    ]
+  ],
+  "files": [
+    "yufb_low_0.png",
+    "yufb_low_38.png"
+  ],
+  "desc": "One gentle, quiet breath in and back out in a loop. Feet stay planted in precisely the same positions, shoulders lift a tiny amount then lower. The free ends of her hair, small cape and tail sway subtly together. Her eyes look to the right, peaceful smile. No other movement. Keep both hands exactly where they are. Extended arm holds the hilt up, blade pointing down-left BEHIND her.",
+  "seed": 381138
+}

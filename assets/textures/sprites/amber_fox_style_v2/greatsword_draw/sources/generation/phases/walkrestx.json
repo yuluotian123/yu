@@ -1,0 +1,84 @@
+{
+  "name": "walkrestx",
+  "crop": [
+    80,
+    252,
+    352,
+    240,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "yu16_walkrestx_first.png"
+    ],
+    [
+      38,
+      "yu16_walkrestx_last.png"
+    ]
+  ],
+  "files": [
+    "yu16_walkrestx_first.png",
+    "yu16_walkrestx_last.png"
+  ],
+  "desc": "A single continuous shot of the same pixel art fox swordswoman facing screen right. Locked orthographic side camera. Unchanging flat pure #00ff00 chroma green. Keep the same face, two fox ears with brown tips, ONE short golden ponytail, ONE fluffy cream tipped tail, gold cape, cream sleeves, brown thigh highs and boots. Same crisp large color blocks, no outlines, no particles. Maintain body and head size. Only one enormous straight steel sword with gold crossguard, longer than her height. One clean complete walking cycle towards screen right, treadmill in place. Feet step alternately in short confident strides. Starting from rest, left foot steps first, passes the right, then right foot passes to walk forward, complete the loop. No camera movement. At all times she remains in the same spot. The cape, ponytail and tail bounce delicately. The huge sword stays strapped diagonally across her back. Arms swing.",
+  "seed": 148233,
+  "original_crop_640x448": [
+    80,
+    156,
+    352,
+    240
+  ],
+  "requested_frames": 33,
+  "decoded_frames": 39,
+  "sample_table": {
+    "stsz_count": 39,
+    "stts_count": 39,
+    "timescale": 12288,
+    "delta": 512,
+    "fps": 24
+  },
+  "controls": [
+    {
+      "file": "yu16_walkrestx_first.png",
+      "sha256": "2cbd5171cf2aa4387d6f645ca33701a054509a552132a3b60234b16a8324c261",
+      "embedded_is_changed": "bfbb1e3ddee119a451e18e755c073c3431e11fce205d9b52152dcaca371b82a3",
+      "is_changed_matches": false
+    },
+    {
+      "file": "yu16_walkrestx_last.png",
+      "sha256": "2cbd5171cf2aa4387d6f645ca33701a054509a552132a3b60234b16a8324c261",
+      "embedded_is_changed": "bfbb1e3ddee119a451e18e755c073c3431e11fce205d9b52152dcaca371b82a3",
+      "is_changed_matches": false
+    }
+  ],
+  "original_indices": [
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36
+  ],
+  "source_indices": [
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36
+  ],
+  "note": "The original graph carries a repeated is_changed value from its template. Input hashes are from archived PNG files and clips.json."
+}

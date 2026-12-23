@@ -1,0 +1,46 @@
+{
+  "name": "take",
+  "crop": [
+    89,
+    254,
+    320,
+    256,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r0"
+    ],
+    [
+      7,
+      "T3"
+    ],
+    [
+      13,
+      "T7"
+    ],
+    [
+      21,
+      "T11"
+    ],
+    [
+      27,
+      "T14"
+    ],
+    [
+      38,
+      "d0"
+    ]
+  ],
+  "files": [
+    "yufb_take_0.png",
+    "yufb_take_7.png",
+    "yufb_take_13.png",
+    "yufb_take_21.png",
+    "yufb_take_27.png",
+    "yufb_take_38.png"
+  ],
+  "desc": "As she reaches to take the hilt over her shoulder, her hands come together on the grip, she steps out and shifts her weight naturally. Lower both hands slowly, then a hand opens to rest by her side. Blade always points to bottom LEFT and pommel points to top RIGHT in every frame. One continuous action with smooth ease.",
+  "seed": 451202
+}

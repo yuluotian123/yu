@@ -1,0 +1,26 @@
+{
+  "name": "sweep",
+  "crop": [
+    125,
+    96,
+    432,
+    400,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "F16"
+    ],
+    [
+      21,
+      "m0"
+    ]
+  ],
+  "files": [
+    "yufb_sweep_0.png",
+    "yufb_sweep_21.png"
+  ],
+  "desc": "She turns her wrists softly, carrying the blade in a wide arc up and back, settling gently onto her shoulder. Plant both feet firmly. A peaceful motion. No spinning body. No effects. Use ONLY large flat connected color blocks with no outlines whatsoever.",
+  "seed": 813243
+}

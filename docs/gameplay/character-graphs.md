@@ -57,16 +57,16 @@ Pressed(player_jump)
 Released(player_jump)
 	-> Component Call: SetJumpSustain(false)
 
-Pressed(player_stance_high/mid/low) -> WeaponEquipment.RequestStance
+Pressed(player_draw) -> WeaponEquipment.ToggleDraw
 
-Register Ability -> 大剑 WeaponDefinition（一个节点展开三套普攻，没有执行连线）
+Register Ability -> 大剑 WeaponDefinition（一个节点注册共用普攻，没有执行连线）
 
 武器技能图：Ability Input(player_attack) -> Timeline -> 续招条件 -> 下一击 / 收招
 ```
 
 `Axis1D` 会先应用死区、阈值、缩放和反向设置，再将有符号值传给 Movement。跳跃按下和松开应使用两个输入节点：`RequestJumpStart` 是一次性请求，`SetJumpSustain` 负责持续状态。
 
-当前玩家不配置冲刺输入。架势切换不注册为技能；一个注册节点引用武器配置，自动展开三套武器普攻。
+当前玩家不配置冲刺输入。R 取放剑由装备组件处理。一个注册节点引用大剑配置。连段与第二击落地时的右键采样由同一套普攻技能处理。
 
 <a id="ability"></a>
 ## 能力

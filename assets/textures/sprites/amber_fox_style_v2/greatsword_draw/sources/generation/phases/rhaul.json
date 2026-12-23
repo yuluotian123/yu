@@ -1,0 +1,47 @@
+{
+  "name": "rhaul",
+  "crop": [
+    204,
+    260,
+    352,
+    256,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_rhaul_0"
+    ],
+    [
+      21,
+      "r_rhaul_21"
+    ]
+  ],
+  "files": [
+    "yufb_rhaul_0.png",
+    "yufb_rhaul_21.png"
+  ],
+  "desc": "She rises from the crouch and slowly gathers both her hands towards herself at knee level. The heavy sword tip makes a smooth slow sweep towards the viewer on the ground, the whole blade turning in perspective from pointing towards screen RIGHT to pointing towards camera DOWN. Hands always low, gold guard by the thighs, tip dragging on the floor, knees deeply bent, boots planted. Continuous gradual motion.",
+  "seed": 777902,
+  "controls": [
+    {
+      "file": "yufb_rhaul_0.png",
+      "sha256": "35c496bfad325cc06102169fa6b6b14b28d5db66dc04d9e4d1613c5d253b9b0d",
+      "origin": "rdrag@6",
+      "source": "ComfyUI",
+      "clip": "rdrag",
+      "prompt_id": "0bf5975d-5889-4098-8228-f2fbebaa28d3",
+      "source_frame": 6,
+      "rgba_sha256": "d2fd8b02a900e57904789365ae7d0c4bf6eb7c44000e1bd8f7f4c909c36b5a7f"
+    },
+    {
+      "file": "yufb_rhaul_21.png",
+      "sha256": "d29e71f9ba7c068d5fd62bcc3ac89af86f69c397a692ad3d0bba93202d5d830c",
+      "origin": "lowC",
+      "source": "ImageGen",
+      "src": "skirtarc",
+      "source_frame": 2,
+      "rgba_sha256": "2af304908f04c98571ec38e0003ba58cff8adc21fa703a77a3372d95f2a8b9e8"
+    }
+  ]
+}

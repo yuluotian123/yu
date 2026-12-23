@@ -1,0 +1,31 @@
+{
+  "name": "lower",
+  "crop": [
+    111,
+    219,
+    320,
+    288,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "K5"
+    ],
+    [
+      14,
+      "K7guide"
+    ],
+    [
+      21,
+      "l0"
+    ]
+  ],
+  "files": [
+    "yufb_lower_0.png",
+    "yufb_lower_14.png",
+    "yufb_lower_21.png"
+  ],
+  "desc": "Rising to her feet after a lunge, she keeps the blade behind her body diagonal to the lower left and brings just her hands up and over her head. Her arm unfolds to her right side gradually. Both feet stay firmly on the ground. Slow, smooth continuous motion. Lineless light-toned pixel art, ONLY large flat fields of color. No drawing lines or outlines anywhere, no edging on the silhouette. No special effects.",
+  "seed": 988513
+}

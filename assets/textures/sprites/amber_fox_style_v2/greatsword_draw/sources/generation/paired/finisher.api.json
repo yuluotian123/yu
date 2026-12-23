@@ -1,0 +1,61 @@
+{
+  "16": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "38",
+        0
+      ],
+      "filename_prefix": "video/YuPairs/Finisher_1978229",
+      "format": "auto",
+      "format.codec": "auto"
+    },
+    "_meta": {
+      "title": "重劈接回拖 · 720p · 4 秒"
+    }
+  },
+  "38": {
+    "class_type": "ByteDance2FirstLastFrameNode",
+    "inputs": {
+      "model": "Seedance 2.6",
+      "model.prompt": "固定侧视镜头的像素游戏角色动作。一记向右的飞身蓄力重劈，连贯收回到尾帧的低手拖剑。开头女孩伏身，双手握着剑柄，上一刀的剑刃还压在地面。她沉下髋，后腿绷紧蓄足力，脚下猛蹬，腰背和肩膀一起扛起沉重的宽刃大剑，剑身从前方提过头顶向脑后压满。顺着剑的惯性，整个身体向右低低地飞扑出去，双脚短暂离地，髋部先冲，双手带动剑刃从头顶沿一道大弧线猛烈劈向右前方地面。剑刃砸实骤停，身体跟着沉入低弓步，马尾、披肩和尾巴滞后落下。让砸地的重量停住一下，再贴地把剑抽回，剑尖自然扫过脚前落到左后方，起身松开辅助手，回到尾帧的拖剑站姿。蓄力沉稳，出刀爆发，收势有分量。全程面朝右，身躯只向前俯冲，不转圈，不翻跟头，不原地高跳，只劈一次。保持同一角色、服饰、像素大小和一把等长刚直的大剑，剑柄不离手。全身和剑尖都在画内，镜头和地平线不动。背景是均匀的纯浅灰色，无特效，无残影，无文字。",
+      "model.resolution": "720p",
+      "model.duration": 4,
+      "model.generate_audio": false,
+      "model.output_format": "mp4",
+      "seed": 1978229,
+      "watermark": false,
+      "first_frame_asset_id": "",
+      "last_frame_asset_id": "",
+      "first_frame": [
+        "41",
+        0
+      ],
+      "last_frame": [
+        "51",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Seedance 2.6 · 飞身重劈接回拖 · 付费"
+    }
+  },
+  "41": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "yu_pair_261220_start.png"
+    },
+    "_meta": {
+      "title": "首帧 · 伏身压剑"
+    }
+  },
+  "51": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "yu_pair_261220_drag.png"
+    },
+    "_meta": {
+      "title": "尾帧 · 拖剑 B"
+    }
+  }
+}

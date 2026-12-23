@@ -22,7 +22,7 @@ Godot C# 游戏项目的统一文档入口。当前引擎与构建方式见[引�
 | [世界与关卡](gameplay/world.md) | 对象、交互、入口、道路、角色名册与离屏模拟 |
 | [NPC 与 AI](gameplay/npc-ai.md)、[居民日常示例](gameplay/npc-daily-goals.md) | Goal、Plan、Action、选择器及完整配置 |
 | [能力](gameplay/abilities.md)、[武器与背包](gameplay/weapons.md) | Timeline、装备、攻击与物品实例 |
-| [大剑架势切换](gameplay/combat-stances.md) | 三段直选、过渡、外置粒子与 Weapon/Ability 接口 |
+| [大剑连段与派生](gameplay/combat-stances.md)、[逐帧回放](characters/media/protagonist/greatsword-draw-review.html) | R 取剑、擦地上挑、惯性续击、架挡插地与逐帧生成来源 |
 | [输入](gameplay/input.md)、[HFSM](gameplay/hfsm.md) | 操作绑定与分层状态机 |
 | [对话](gameplay/dialogue.md)、[任务](gameplay/missions.md)、[存档](gameplay/saves.md) | 对话内容、任务推进与持久化 |
 
@@ -52,6 +52,6 @@ Godot C# 游戏项目的统一文档入口。当前引擎与构建方式见[引�
 
 临时日志、截图和中间输出放在 `.godot/<任务名>/`，任务完成后清理。删除资源前，用 Godot 的 `ResourceLoader.GetDependencies` 检查场景和二进制 `.res`，并核对动态路径、世界目录、图节点注册和美术重建输入。
 
-检查世界保存与退出时，使用 `assets/scenes/tests/world_save.tscn` 和 `scripts/tools/gameplay/validate_world_exit.gd`。武器和架势的游戏检查入口是 [武器与架势验证场景](../scripts/tools/gameplay/validate_weapon_stances.tscn)，原画与导入检查见[美术工作流](art/README.md)。
+检查世界保存与退出时，使用 `assets/scenes/tests/world_save.tscn` 和 `scripts/tools/gameplay/validate_world_exit.gd`。大剑连段的游戏检查入口是[取剑与派生验证场景](../assets/scenes/tests/draw_combo.tscn)，原画与导入检查见[美术工作流](art/README.md)。
 
 项目自身文档统一使用简体中文，代码标识符、命令和路径保持原样；MCP 配套文档按原版保留。主角需求与改动统一维护在[主角人物档案](characters/protagonist.md)，跳跃只展示完整动作。

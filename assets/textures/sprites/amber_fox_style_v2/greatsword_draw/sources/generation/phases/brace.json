@@ -1,0 +1,46 @@
+{
+  "name": "brace",
+  "crop": [
+    215,
+    269,
+    320,
+    224,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "D22"
+    ],
+    [
+      9,
+      "P8"
+    ],
+    [
+      13,
+      "P10"
+    ],
+    [
+      20,
+      "P14"
+    ],
+    [
+      26,
+      "P17"
+    ],
+    [
+      38,
+      "P17"
+    ]
+  ],
+  "files": [
+    "yufb_brace_0.png",
+    "yufb_brace_9.png",
+    "yufb_brace_13.png",
+    "yufb_brace_20.png",
+    "yufb_brace_26.png",
+    "yufb_brace_38.png"
+  ],
+  "desc": "Rise from the low kneeling pose and turn the handle up to hold the sword vertically with the point down. Briefly recoil from the right, raise it straight upward and jam the tip straight down into the ground. Hold it still there while the arms and body settle. Keep the broad blade rigid and point downward the entire time.",
+  "seed": 517355
+}

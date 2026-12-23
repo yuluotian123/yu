@@ -1,0 +1,11 @@
+{
+  "id": "cross",
+  "prompt": "Use case: precise-object-edit. One corrected 2x2 transparent game animation keyframe sheet. Start from image 1, make the grounded sword consistent with the sword already planted deeply in the ground in image 2's lower right corner. Keep the four original whole-body poses of image 1 with the exact same anatomy, small face, size and full costume, same crisp LIGHT LINELESS pixel block art as image 3. Main and critical change: In ALL of the first three cells the sword is FIRMLY BURIED, and therefore rises out of the ground only to the level of her eyes or ears. The bottom of its straight vertical steel is FLAT, a squared-off rectangle ending flush with her boot soles, the point is UNDERGROUND and INVISIBLE as in image 2 lower right pose! No dirt, no FX, no ground, no shadow or outlines. Shorten the exposed part of the blade by a full third, keep its width and gold guard and grip. Square sheet.\nTop left: same crouched body on left with hands open, sword on her right, guard at her chin height, pommel level with tip of her ears. Top right: same running past it in front of the blade, planted sword behind her, golden pommel seen just above her hair. Bottom left: same catch pose, but she grasps the lowered hilt right behind her at exactly her shoulder height with a bent arm, sword to her left. Bottom right: same pull pose as original, now partially extracted point visible just at her soles. Keep precisely one large blade for each full frame. Four cells absolutely separate. No text.",
+  "referenced_image_paths": [
+    "D:/Project/GitHub/yu/.godot/yu-motion/next/pass.png",
+    "D:/Project/GitHub/yu/.godot/yu-motion/next/plant.png",
+    "D:/Project/GitHub/yu/.godot/yu-motion/next/ready.png"
+  ],
+  "transparent_background": true,
+  "filename": "exec-ae848e62-f2ba-4b63-9085-1910d8a24ef6.png"
+}

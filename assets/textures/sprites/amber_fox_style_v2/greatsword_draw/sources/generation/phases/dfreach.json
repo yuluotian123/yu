@@ -1,0 +1,26 @@
+{
+  "name": "dfreach",
+  "crop": [
+    186,
+    235,
+    256,
+    256,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r0"
+    ],
+    [
+      21,
+      "T3"
+    ]
+  ],
+  "files": [
+    "yufb_dfreach_0.png",
+    "yufb_dfreach_21.png"
+  ],
+  "desc": "The character looks slightly down. Relaxed and gentle change of posture. Her hand on the viewer right drifts away from her waist then arcs up to reach for the round gold pommel just behind her ear, fingers close on the brown grip. Elbow bends and leads, posture naturally shifts, knees softly flex. She stays in the same spot. Small movement only, her other hand trails loosely at her side. The prop stays fixed against her back. Crisp lineless pixel art with large flat, airy shapes of solid colors, no outlines, no effects or marks. Lifelike slow motion. Continuous, face stays consistent and lively.",
+  "seed": 620317
+}

@@ -1,0 +1,26 @@
+{
+  "name": "dfguide",
+  "crop": [
+    134,
+    209,
+    320,
+    288,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "m0"
+    ],
+    [
+      21,
+      "T9"
+    ]
+  ],
+  "files": [
+    "yufb_dfguide_0.png",
+    "yufb_dfguide_21.png"
+  ],
+  "desc": "In very slow motion the relaxed hand at the left side waist is gently lifted, elbow bends, hand passes over the belly, floats up to the middle of her chest and touches the hilt by her collarbone. The steel blade tilts down at the left side of the picture to settle in front of her. Her hips turn and she shifts her weight by bending her rightmost knee a little. Her boot slides out slightly. Soft, continuous. No sudden swing, no full rotation. Slow continuous animation of one whole figure in light lineless flat pixel art, only a few broad solid shapes. No outlines, no sparkles, no effects.",
+  "seed": 800539
+}

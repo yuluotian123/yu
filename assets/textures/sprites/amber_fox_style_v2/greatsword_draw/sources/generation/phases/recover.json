@@ -1,0 +1,31 @@
+{
+  "name": "recover",
+  "crop": [
+    86,
+    238,
+    480,
+    272,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "D22"
+    ],
+    [
+      9,
+      "F9x"
+    ],
+    [
+      21,
+      "d0"
+    ]
+  ],
+  "files": [
+    "yufb_recover_0.png",
+    "yufb_recover_9.png",
+    "yufb_recover_21.png"
+  ],
+  "desc": "She rises slowly from kneeling and gathers the huge sword in a continuous low arc along the floor from right to left, into a relaxed wide standing pose. Tip drags along the ground. Keep the blade low. Her feet remain grounded.",
+  "seed": 517344
+}

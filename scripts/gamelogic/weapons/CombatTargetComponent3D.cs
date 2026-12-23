@@ -21,7 +21,7 @@ namespace GameLogic
         public CombatHitResult ReceiveHit(GameObject3D attacker, int damage, bool practice = false)
         {
             if (!IsActive || Health <= 0 || damage <= 0 || attacker == Owner) return CombatHitResult.Ignored;
-            var result = Owner.GetComponent<WeaponEquipmentComponent3D>()?.TryParry() == true
+            var result = Owner.GetComponent<WeaponEquipmentComponent3D>()?.TryParry(attacker) == true
                 ? CombatHitResult.Parried : CombatHitResult.Hit;
             if (result == CombatHitResult.Hit)
                 Health = Math.Max(practice ? 1 : 0, Health - damage);

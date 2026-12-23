@@ -1,0 +1,78 @@
+{
+  "name": "tforward",
+  "crop": [
+    188,
+    156,
+    384,
+    352,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "s_tforward_0"
+    ],
+    [
+      6,
+      "s_tforward_6"
+    ],
+    [
+      21,
+      "s_tforward_21"
+    ]
+  ],
+  "files": [
+    "yufb_tforward_0.png",
+    "yufb_tforward_6.png",
+    "yufb_tforward_21.png"
+  ],
+  "desc": "A powerful HORIZONTAL LUNGE to the RIGHT in side profile, pulled by the blade. The sword rapidly pivots clockwise through vertical, then points diagonally FORWARD, up to screen RIGHT. The huge flying sword suddenly pulls on her outstretched arms horizontally to the RIGHT. The two fists reach to the RIGHT far beyond her face at EYE HEIGHT. Her shoulders LUNGE FORWARD. The waist hangs well behind her shoulders. Her torso pitches forward toward a horizontal plank. Dragged by her hands, her boots trail loosely FAR BEHIND the hips on the LEFT. The leftmost boot tip skims the ground at first. Both feet sweep backward and upward ONLY AT THE END as she is pulled off the floor. Both legs drag behind, no upright posture, no high jump, no leg push or kick, no running. Low forward dive. Single long golden cape blowing back straight left. One coherent fast move in slow motion. Keep both hands firmly on the hilt at eyebrow height, blade diagonally tilted to the right. No downward dip. Her rear boot slides gently behind. One smooth forward extension.",
+  "seed": 733242,
+  "controls": [
+    {
+      "file": "yufb_tforward_0.png",
+      "sha256": "759e83b4d4d07dc8e300b7c22aeeffb6cb5f63d9c4cbab36865b3a8c66c16344",
+      "origin": "thook.9",
+      "offset_px": [
+        -6,
+        1
+      ],
+      "source": "ComfyUI",
+      "clip": "thook",
+      "prompt_id": "c1b7fec2-22b8-45c1-9506-0c6936ccff2b",
+      "source_frame": 9,
+      "rgba_sha256": "360a8468c81681790b260b2909267127c96b0a0197f49f075e69e6619b2410ca",
+      "raw_sha256": "32a55618fb31717f76d586842ea9a424a1ec6c7fc901a22b62b68f2504a2413b"
+    },
+    {
+      "file": "yufb_tforward_6.png",
+      "sha256": "4290190f14bb8dce7c46b47191a263ef7711c727950324a36d07da47a4319df8",
+      "origin": "tsurge.4",
+      "offset_px": [
+        0,
+        0
+      ],
+      "source": "ComfyUI",
+      "clip": "tsurge",
+      "prompt_id": "9e9ecd0b-aeb9-43e8-ae44-1ed88de17e92",
+      "source_frame": 4,
+      "rgba_sha256": "326b8318ad9097274b4debee253dba9220437e26e20373193f1def90b2f833da",
+      "raw_sha256": "96e7822976d631599bc99216adfbd96ab31bc20aefd3da69ca2202a8bc1f801c"
+    },
+    {
+      "file": "yufb_tforward_21.png",
+      "sha256": "3f1f402650ef0e8802074d8e99b3861e306849331bdc3a928064280afce5d339",
+      "origin": "tstretch.7",
+      "offset_px": [
+        -3,
+        -32
+      ],
+      "source": "ComfyUI",
+      "clip": "tstretch",
+      "prompt_id": "16833276-bc4c-4ccc-ad2b-27af23283191",
+      "source_frame": 7,
+      "rgba_sha256": "d787f2d5a6d6bcf60fa0247c1ce4b639875f98c1bd9230b798f1f671d27f9d5a",
+      "raw_sha256": "b182f1610753096fc1039e67a48cc57aaeab2c42dc51a150d8e7847d46eaebf7"
+    }
+  ]
+}

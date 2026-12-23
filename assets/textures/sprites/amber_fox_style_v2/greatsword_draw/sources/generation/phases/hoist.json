@@ -1,0 +1,26 @@
+{
+  "name": "hoist",
+  "crop": [
+    177,
+    282,
+    288,
+    224,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "X10"
+    ],
+    [
+      21,
+      "K5"
+    ]
+  ],
+  "files": [
+    "yufb_hoist_0.png",
+    "yufb_hoist_21.png"
+  ],
+  "desc": "Keep her rear hand on the long hilt at all times. One slow steady movement: She slowly turns her torso left as the front hand moves up to join the other hand on the grip behind her. She grips with both hands and tilts the handle diagonally up-right. The heavy blade stays rigid and tilts to the left; the point never leaves the ground. Feet planted. Use ONLY large flat connected color blocks with no outlines whatsoever.",
+  "seed": 813242
+}

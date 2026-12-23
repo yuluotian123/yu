@@ -1,0 +1,227 @@
+{
+  "92": {
+    "inputs": {
+      "filename_prefix": "yu-fullb/walkcarry",
+      "format": "mov",
+      "video": [
+        "105:91",
+        0
+      ],
+      "format.codec": "prores"
+    },
+    "class_type": "SaveVideo"
+  },
+  "114": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "yufb_walkcarry_0.png"
+    }
+  },
+  "115": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "yufb_walkcarry_38.png"
+    }
+  },
+  "105:11": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
+  "105:10": {
+    "inputs": {
+      "samples": [
+        "105:14",
+        0
+      ],
+      "vae": [
+        "105:11",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "105:17": {
+    "inputs": {
+      "sampler_name": "res_multistep"
+    },
+    "class_type": "KSamplerSelect"
+  },
+  "105:9": {
+    "inputs": {
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "105:122",
+        0
+      ],
+      "steps": [
+        "105:123",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler"
+  },
+  "105:14": {
+    "inputs": {
+      "noise": [
+        "105:15",
+        0
+      ],
+      "guider": [
+        "105:16",
+        0
+      ],
+      "sampler": [
+        "105:17",
+        0
+      ],
+      "sigmas": [
+        "105:9",
+        0
+      ],
+      "latent_image": [
+        "105:104",
+        1
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced"
+  },
+  "105:16": {
+    "inputs": {
+      "model": [
+        "105:122",
+        0
+      ],
+      "conditioning": [
+        "105:104",
+        0
+      ]
+    },
+    "class_type": "BasicGuider"
+  },
+  "105:6": {
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader"
+  },
+  "105:13": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader"
+  },
+  "105:15": {
+    "inputs": {
+      "noise_seed": 818021
+    },
+    "class_type": "RandomNoise"
+  },
+  "105:91": {
+    "inputs": {
+      "fps": 24,
+      "bit_depth": 10,
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "105:10",
+        0
+      ]
+    },
+    "class_type": "CreateVideo"
+  },
+  "105:104": {
+    "inputs": {
+      "prompt": "Locked side view of a single game sprite on perfectly uniform pure chroma green. No camera movement. One continuous action. One complete loop of light jogging toward screen RIGHT, running on a treadmill and staying precisely in place horizontally, two alternating SHORT natural running steps, the rear foot pushes off, goes past the other foot then each foot trades places. Lift knees in turn, heels come up behind her. Lean a little forward. Her torso is steady, free arm counter swings. Bouncy short easy strides. No sliding or long strides. Keep her head upright looking right.She carries a single huge broad greatsword ON her shoulder at all times, the same one raised hand on the grip by her right cheek. The silver blade rides almost horizontal above her shoulder, tip pointing slightly UP LEFT behind her ponytail, parallel to the horizon. The other arm swings freely. No grabbing or putting it away. No change of grip or angle. No outline at all, clear large blocks of flat pastel pixel colors with crisp stepped edges and no dark border. Keep her face and proportions, unbroken entire figure, green space on all sides. Always one identical slim fox-eared golden traveler looking right. Faithfully maintain her small amber eyes, short tied ponytail, dark-tipped ears, one pale-tipped gold tail, gold cape with ivory hem, loose cream sleeves, brown shorts, stockings, gold cuffed boots, and the same HUGE long and wide straight steel greatsword, one golden guard and one round pommel. Keep it rigid and aligned to the hilt. Intentional fluid weight shifts, natural anatomy. Hair and cape gently follow a beat later. Same scale. Crisp flat light-colored pixel art, warm colors, absolutely no outlines. No extra objects, no streaks, no sparks, no shadow, no blur, no effects, no particles, no text.",
+      "clip": [
+        "105:13",
+        0
+      ],
+      "vae": [
+        "105:11",
+        0
+      ],
+      "width": 960,
+      "height": 864,
+      "length": 39,
+      "first_frame": [
+        "114",
+        0
+      ],
+      "last_frame": [
+        "115",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo"
+  },
+  "105:121": {
+    "inputs": {
+      "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "strength_model": 1,
+      "model": [
+        "105:6",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly"
+  },
+  "105:122": {
+    "inputs": {
+      "switch": [
+        "105:126",
+        0
+      ],
+      "on_false": [
+        "105:6",
+        0
+      ],
+      "on_true": [
+        "105:121",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode"
+  },
+  "105:123": {
+    "inputs": {
+      "switch": [
+        "105:126",
+        0
+      ],
+      "on_false": [
+        "105:124",
+        0
+      ],
+      "on_true": [
+        "105:125",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode"
+  },
+  "105:124": {
+    "inputs": {
+      "value": 20
+    },
+    "class_type": "PrimitiveInt"
+  },
+  "105:125": {
+    "inputs": {
+      "value": 8
+    },
+    "class_type": "PrimitiveInt"
+  },
+  "105:126": {
+    "inputs": {
+      "value": true
+    },
+    "class_type": "PrimitiveBoolean"
+  }
+}

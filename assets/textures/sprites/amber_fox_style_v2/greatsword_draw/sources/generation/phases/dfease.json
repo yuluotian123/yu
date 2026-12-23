@@ -1,0 +1,31 @@
+{
+  "name": "dfease",
+  "crop": [
+    75,
+    222,
+    352,
+    288,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "T9"
+    ],
+    [
+      10,
+      "T14"
+    ],
+    [
+      21,
+      "d0"
+    ]
+  ],
+  "files": [
+    "yufb_dfease_0.png",
+    "yufb_dfease_10.png",
+    "yufb_dfease_21.png"
+  ],
+  "desc": "She calmly lowers the weight from chest height, dips slightly, then lets it pull her arm down and back, tip sliding along the ground very smoothly to the left. One hand releases and swings freely, she settles her feet and lifts her head a little. Relaxing out of a bend. Follow through of hair and clothing. Crisp lineless pixel art with large flat, airy shapes of solid colors, no outlines, no effects or marks. Lifelike slow motion. Continuous, face stays consistent and lively.",
+  "seed": 620322
+}

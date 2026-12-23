@@ -1,0 +1,26 @@
+{
+  "name": "catch",
+  "crop": [
+    283,
+    303,
+    288,
+    192,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "X4world"
+    ],
+    [
+      21,
+      "X10world"
+    ]
+  ],
+  "files": [
+    "yufb_catch_0.png",
+    "yufb_catch_21.png"
+  ],
+  "desc": "A fast running step and stop. She passes to the RIGHT of the fixed vertical sword, only now turning and reaching back to catch it with one hand. Come down heel first with the forward boot. Other hand opens. She lands in a wide lunge and her hair flows with the motion. Use ONLY large flat connected color blocks with no outlines whatsoever.",
+  "seed": 813241
+}

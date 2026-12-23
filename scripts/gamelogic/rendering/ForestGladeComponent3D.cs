@@ -146,8 +146,10 @@ public partial class ForestGladeComponent3D : Component3D
         if (!sprite.Transform.IsEqualApprox(_scaledPose))
         {
             _pose = sprite.Transform;
-            var profile = player.GetComponent<WeaponEquipmentComponent3D>()?.CurrentWeapon?.AnimationProfile;
-            float reference = profile == null ? 0 : profile.PixelSizeFor("idle_mid") * profile.VisualScale;
+            var weapon = player.GetComponent<WeaponEquipmentComponent3D>()?.CurrentWeapon;
+            var profile = weapon?.AnimationProfile;
+            string idle = weapon?.StanceIdleAnimations.TryGetValue(weapon.DefaultStance, out string name) == true ? name : "idle";
+            float reference = profile == null ? 0 : profile.PixelSizeFor(idle) * profile.VisualScale;
             float ratio = reference > 0 ? .0061f * Unit / reference : 1f;
             Vector3 foot = Vector3.Down * .468f;
             _scaledPose = new Transform3D(_pose.Basis.Scaled(Vector3.One * ratio),

@@ -1,0 +1,92 @@
+{
+  "name": "rstream",
+  "crop": [
+    82,
+    151,
+    352,
+    352,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_rstream_0"
+    ],
+    [
+      11,
+      "r_rstream_11"
+    ],
+    [
+      18,
+      "r_rstream_18"
+    ],
+    [
+      26,
+      "r_rstream_26"
+    ],
+    [
+      38,
+      "r_rstream_38"
+    ]
+  ],
+  "files": [
+    "yufb_rstream_0.png",
+    "yufb_rstream_11.png",
+    "yufb_rstream_18.png",
+    "yufb_rstream_26.png",
+    "yufb_rstream_38.png"
+  ],
+  "desc": "Very gentle smooth slow motion with both boots planted firmly, stance stable facing right. No spin. The blade points all the way to the LEFT at all times, the round gold pommel on the RIGHT, the same hands close on the grip through every frame. Keep blade LONG and full size, one golden guard attached to the grip, two gold cuffed cream sleeves. Keep body size and the same stance throughout. Holding the sword with both hands, one smooth continuous arc lifting the hilt a little, ducking her head underneath it, and lowering hands in front of her face down in front of the chest to embrace the sword at her waist. Her head dips slightly, cloak ripples gently, both feet stay perfectly still. The huge sword is pointing to frame left the entire time.",
+  "seed": 649719,
+  "controls": [
+    {
+      "file": "yufb_rstream_0.png",
+      "sha256": "577c23b2067d1dd94310b2ca321260c0dd4be393bb9c838d6f90da7e56414c50",
+      "origin": "rreach@15",
+      "source": "ComfyUI",
+      "clip": "rreach",
+      "prompt_id": "31623352-d85d-4f33-9810-3b19f4cd8b0d",
+      "source_frame": 15,
+      "rgba_sha256": "dd63a6ebf3e176178c547a46e94fb9fd0191bfae94ae36d026e1e45fa9715d9e"
+    },
+    {
+      "file": "yufb_rstream_11.png",
+      "sha256": "664082e100efde9f8c9d527e34f748c0b1b67ed87865cd04de59277a0df3e182",
+      "origin": "rcover@4",
+      "source": "ComfyUI",
+      "clip": "rcover",
+      "prompt_id": "abf0c8b6-1d51-478d-a3e0-f21490b2bbef",
+      "source_frame": 4,
+      "rgba_sha256": "2b0ce86e2bc6f1423d25f3844aab3b730d57d2a64deff095c9318e1150c84be0"
+    },
+    {
+      "file": "yufb_rstream_18.png",
+      "sha256": "67a90d66281427a1ef9dbf6395b188db5ec5703109c630b9a7b624978b0013f4",
+      "origin": "liftclear",
+      "source": "ImageGen",
+      "src": "overears",
+      "source_frame": 0,
+      "rgba_sha256": "26f8abf1fef26d8de1b51a7b8433c4296ea0537590f1de14017aa50bf1bd6ffa"
+    },
+    {
+      "file": "yufb_rstream_26.png",
+      "sha256": "e92dc206a9931767a93b12d742a5c7dfd76d67b1513b59510a2b94c6992b2f0f",
+      "origin": "rcatch@20",
+      "source": "ComfyUI",
+      "clip": "rcatch",
+      "prompt_id": "ab7671da-436d-42df-98a0-808079c9909f",
+      "source_frame": 20,
+      "rgba_sha256": "bef8333b753281f61cf971cbaddebb3d92acdffff7be5ec0cf6e10219ca68eb9"
+    },
+    {
+      "file": "yufb_rstream_38.png",
+      "sha256": "751167cd75a0ed116fc5de7d23f7db030720bb41a5ee95cfa0e07a02eb152648",
+      "origin": "rcatch@32",
+      "source": "ComfyUI",
+      "clip": "rcatch",
+      "prompt_id": "ab7671da-436d-42df-98a0-808079c9909f",
+      "source_frame": 32,
+      "rgba_sha256": "8d5e9cdc3483b6b432173e096cbb20e5d3e88b4835b2b66918c26e62b38e5f05"
+    }
+  ]
+}

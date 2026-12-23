@@ -1,0 +1,31 @@
+{
+  "name": "tohip",
+  "crop": [
+    153,
+    254,
+    256,
+    256,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "m0"
+    ],
+    [
+      10,
+      "T7"
+    ],
+    [
+      21,
+      "T11"
+    ]
+  ],
+  "files": [
+    "yufb_tohip_0.png",
+    "yufb_tohip_10.png",
+    "yufb_tohip_21.png"
+  ],
+  "desc": "Lower the hand that holds the handle. The long blade rests on her shoulder, its tip always far left. She rolls the blade smoothly down behind to the left, catching the hilt with both hands and lowering them to her hip. Feet remain flat.",
+  "seed": 451257
+}

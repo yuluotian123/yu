@@ -1,0 +1,26 @@
+{
+  "name": "returnloose",
+  "crop": [
+    141,
+    110,
+    416,
+    384,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "D22"
+    ],
+    [
+      38,
+      "m0"
+    ]
+  ],
+  "files": [
+    "yufb_returnloose_0.png",
+    "yufb_returnloose_38.png"
+  ],
+  "desc": "Game character recovery animation, already finished her action. One calm fluid motion bringing her back to her resting shoulder pose. Starting low on her knee, she rises steadily to stand, shifting weight back onto her feet. The large heavy silver sword follows one smooth continuous counterclockwise arc from the floor up across the sky and then behind her head to come to rest horizontally on her shoulder. She relaxes her free arm beside her. No additional attack, no spin of her body, both boots stay on the same ground. She faces RIGHT at all times, elbows bend naturally. Same size and position. Her hair and cape follow and ease to a stop. Absolutely no magic, no blur, no slashes of light. A single integral figure, amber eyes, crystal clear silhouette in large flat areas of pastel pixel color, no outline.",
+  "seed": 541174
+}

@@ -1,0 +1,26 @@
+{
+  "name": "knee",
+  "crop": [
+    149,
+    184,
+    256,
+    320,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "m0"
+    ],
+    [
+      21,
+      "D11"
+    ]
+  ],
+  "files": [
+    "yufb_knee_0.png",
+    "yufb_knee_21.png"
+  ],
+  "desc": "Extremely slow elegant pose transition. Her hand moves straight up just above her shoulder. The long bar resting on her shoulder lifts just slightly, always extending far LEFT behind her, the tip rises just a little. Her other hand joins at the hilt. She brings the front knee up in a smooth elegant motion and pauses. Keep the tip always to the LEFT. No swinging or rotation. Her stance straightens, balancing on her back foot.",
+  "seed": 451213
+}

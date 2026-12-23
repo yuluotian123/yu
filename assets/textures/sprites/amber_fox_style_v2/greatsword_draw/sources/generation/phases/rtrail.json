@@ -1,0 +1,62 @@
+{
+  "name": "rtrail",
+  "crop": [
+    70,
+    258,
+    352,
+    256,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_rtrail_0"
+    ],
+    [
+      10,
+      "r_rtrail_10"
+    ],
+    [
+      21,
+      "r_rtrail_21"
+    ]
+  ],
+  "files": [
+    "yufb_rtrail_0.png",
+    "yufb_rtrail_10.png",
+    "yufb_rtrail_21.png"
+  ],
+  "desc": "Recover from a deep crouch in ONE slow grounded fluid motion. Boots firmly planted in place, body stays low, no attacks. Rise slowly, hips glide backwards. BOTH hands stay DOWN below the belt. The tip of the long blade drags HEAVILY across the floor in a low semicircle from screen right TOWARDS THE CAMERA and then out to screen left, visibly foreshortened when pointing directly at viewer between boots. Sword stays in the foreground in front of her legs with guard low in front of knees; sword NEVER lifts, always pointing down. Near hand stays on the hilt by guard, far hand slowly opens as she eases into her final pose, her eyes always looking right. One smooth change of perspective, no flash. Starting with the heavy blade facing into the camera, rotate COUNTERCLOCKWISE on the ground, tip slides to the left. Broadside of the blade is visible as she comes to stand. Never step with either foot.",
+  "seed": 637242,
+  "controls": [
+    {
+      "file": "yufb_rtrail_0.png",
+      "sha256": "b48b6f6c6b639e409bbaa8ede81e368026735d5e31fb3fc3a29650a4caba96eb",
+      "origin": "lowC",
+      "source": "ImageGen",
+      "src": "skirtarc",
+      "source_frame": 2,
+      "rgba_sha256": "2af304908f04c98571ec38e0003ba58cff8adc21fa703a77a3372d95f2a8b9e8"
+    },
+    {
+      "file": "yufb_rtrail_10.png",
+      "sha256": "354d7be277177e0339c7cda4bb3222a5a56d524c53fe4f2c91babb7c3173b00a",
+      "origin": "rdrag@26",
+      "source": "ComfyUI",
+      "clip": "rdrag",
+      "prompt_id": "0bf5975d-5889-4098-8228-f2fbebaa28d3",
+      "source_frame": 26,
+      "rgba_sha256": "9b144340bfaac39550a27d7587042722c30e3962d5f8d9b9b6343a2fafc7e31e"
+    },
+    {
+      "file": "yufb_rtrail_21.png",
+      "sha256": "e758a602931e0ec18292bdedb639647c8a4875b8edaf3bc86c1d07dc58fe37ad",
+      "origin": "rhome@11",
+      "source": "ComfyUI",
+      "clip": "rhome",
+      "prompt_id": "37a1835c-5bf6-4644-b64f-91169109d34e",
+      "source_frame": 11,
+      "rgba_sha256": "cb89722c36d5482a1fd54b100524df1f3fcecf1a049555846a93a7ca7c891b13"
+    }
+  ]
+}

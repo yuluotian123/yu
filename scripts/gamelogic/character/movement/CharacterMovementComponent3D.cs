@@ -163,7 +163,7 @@ namespace GameLogic
             CharacterCommand3D command = ConsumeCommand();
             RawMoveInputX = command.MoveAxisX;
 
-            ResolveControlLocks(out bool movementLocked, out bool jumpLocked);
+            ResolveControlLocks(out bool movementLocked, out bool jumpLocked, out bool stopAndFaceInput);
             MovementLocked = StartDisabled || movementLocked;
             JumpLocked = StartDisabled || MovementLocked || jumpLocked;
 
@@ -180,7 +180,14 @@ namespace GameLogic
                 _hasVelocityOverride = false;
             }
 
-            UpdateFacing();
+            // An attack can arrive in the same tick as a direction change. Read the
+            // complete command once, before the movement lock hides the input.
+            if (stopAndFaceInput && !StartDisabled)
+            {
+                UpdateFacing(command.MoveAxisX, MovementSpace == CharacterMovementSpace.SideView ? 0f : command.MoveAxisZ);
+                Velocity = new Vector3(0f, Velocity.Y, 0f);
+            }
+            else UpdateFacing(MoveInputX, MoveInputZ);
             UpdateHorizontalVelocity(dt);
             UpdateJump(command, dt);
             UpdateGravity(dt);
@@ -296,11 +303,15 @@ namespace GameLogic
             string key,
             bool blocksMovement,
             bool blocksJump,
-            int priority = 0)
+            int priority = 0,
+            bool stopAndFaceInputOnStart = false)
         {
             if (string.IsNullOrWhiteSpace(key))
                 return;
-            _controlLocks[key.Trim()] = new ControlLock(blocksMovement, blocksJump, priority);
+            _controlLocks[key.Trim()] = new ControlLock(blocksMovement, blocksJump, priority)
+            {
+                StopAndFaceInput = blocksMovement && stopAndFaceInputOnStart
+            };
         }
 
         public void ClearControlLock(string key)
@@ -488,11 +499,11 @@ namespace GameLogic
             Velocity = velocity;
         }
 
-        private void UpdateFacing()
+        private void UpdateFacing(float axisX, float axisZ)
         {
-            Vector3 direction = new(MoveInputX, 0f, MoveInputZ);
+            Vector3 direction = new(axisX, 0f, axisZ);
             if (direction.LengthSquared() > 0.0001f) FacingDirection = direction.Normalized();
-            if (Mathf.Abs(MoveInputX) > 0.01f) Facing = MoveInputX < 0f ? -1 : 1;
+            if (Mathf.Abs(axisX) > 0.01f) Facing = axisX < 0f ? -1 : 1;
             ApplyFacing();
         }
 
@@ -557,14 +568,17 @@ namespace GameLogic
             return true;
         }
 
-        private void ResolveControlLocks(out bool blocksMovement, out bool blocksJump)
+        private void ResolveControlLocks(out bool blocksMovement, out bool blocksJump, out bool stopAndFaceInput)
         {
             blocksMovement = false;
             blocksJump = false;
+            stopAndFaceInput = false;
             foreach (ControlLock controlLock in _controlLocks.Values)
             {
                 blocksMovement |= controlLock.BlocksMovement;
                 blocksJump |= controlLock.BlocksJump;
+                stopAndFaceInput |= controlLock.StopAndFaceInput;
+                controlLock.StopAndFaceInput = false;
             }
         }
 
@@ -574,7 +588,7 @@ namespace GameLogic
             _velocityOverride = default;
         }
 
-        private readonly struct ControlLock
+        private sealed class ControlLock
         {
             public ControlLock(bool blocksMovement, bool blocksJump, int priority)
             {
@@ -585,6 +599,7 @@ namespace GameLogic
 
             public bool BlocksMovement { get; }
             public bool BlocksJump { get; }
+            public bool StopAndFaceInput { get; set; }
             public int Priority { get; }
         }
     }

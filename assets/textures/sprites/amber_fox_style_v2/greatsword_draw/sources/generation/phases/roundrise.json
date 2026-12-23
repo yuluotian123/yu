@@ -1,0 +1,70 @@
+{
+  "name": "roundrise",
+  "crop": [
+    121,
+    118,
+    432,
+    384,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "J8"
+    ],
+    [
+      6,
+      "MJ10"
+    ],
+    [
+      10,
+      "MJ12"
+    ],
+    [
+      21,
+      "J14"
+    ]
+  ],
+  "files": [
+    "yufb_roundrise_0.png",
+    "yufb_roundrise_6.png",
+    "yufb_roundrise_10.png",
+    "yufb_roundrise_21.png"
+  ],
+  "desc": "A smooth rising arc. The tip of her large rigid straight silver blade travels counterclockwise over her head toward upper left. Her weight rises slightly, she bends her knees and sits back, the blade stretches far behind her toward the left. Arms move continuously in one clean smooth arc over her head, with the rest of her body leaning the other way as a counterweight. Boots stay planted. Her face turns a little but always looks right. Solid green background. No effects of any description.",
+  "seed": 541878,
+  "controls": [
+    {
+      "file": "yufb_roundrise_0.png",
+      "sha256": "4d7a61922839d4e80a424b000f9db9980416bbf05d6ec3b0cce9255d1c751803",
+      "origin": "J8",
+      "source_frame": 0,
+      "rgba_sha256": "b25a47a3dd459bb89c41003c160a5842f4ae9ef47d47b1610e1fc7c72503251d"
+    },
+    {
+      "file": "yufb_roundrise_6.png",
+      "sha256": "aa62736f60add126ad02712b491d386335413affc88d759bb511bfab2ec590aa",
+      "origin": "J10",
+      "clip": "curl",
+      "prompt_id": "d0fac1de-cacf-4787-95a2-88011ac87436",
+      "source_frame": 7,
+      "rgba_sha256": "700ca5005f5d41b7aa24e337d5041676b3971295fa24b7139e6a5d3bc6b291f3"
+    },
+    {
+      "file": "yufb_roundrise_10.png",
+      "sha256": "a5b3e4c0d79a7c2da0b8fa7bf8f8ac29c710dfd9c08b3b1e9ffc0720ecc59da1",
+      "origin": "J12",
+      "clip": "pickup",
+      "prompt_id": "d1439ff4-b726-4937-82ae-fd159b506e9c",
+      "source_frame": 12,
+      "rgba_sha256": "f2509f3d05fe96ecc3617a2f93fcb2d5b552ee48c1a6a8d990226fe1c049a4dd"
+    },
+    {
+      "file": "yufb_roundrise_21.png",
+      "sha256": "05b1df2320db88c8c0406ed582cc11ce98d10eaa999eb843ffb213215eecc696",
+      "origin": "J14",
+      "source_frame": 0,
+      "rgba_sha256": "838d6d55a7c2152f4555a676f77eabb3ba96fcd88cd7a736c5157c5bb128f84b"
+    }
+  ]
+}

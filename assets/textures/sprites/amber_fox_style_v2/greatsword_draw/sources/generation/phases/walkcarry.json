@@ -1,0 +1,26 @@
+{
+  "name": "walkcarry",
+  "crop": [
+    111,
+    230,
+    320,
+    288,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "m0"
+    ],
+    [
+      38,
+      "m0"
+    ]
+  ],
+  "files": [
+    "yufb_walkcarry_0.png",
+    "yufb_walkcarry_38.png"
+  ],
+  "desc": "One complete loop of light jogging toward screen RIGHT, running on a treadmill and staying precisely in place horizontally, two alternating SHORT natural running steps, the rear foot pushes off, goes past the other foot then each foot trades places. Lift knees in turn, heels come up behind her. Lean a little forward. Her torso is steady, free arm counter swings. Bouncy short easy strides. No sliding or long strides. Keep her head upright looking right.She carries a single huge broad greatsword ON her shoulder at all times, the same one raised hand on the grip by her right cheek. The silver blade rides almost horizontal above her shoulder, tip pointing slightly UP LEFT behind her ponytail, parallel to the horizon. The other arm swings freely. No grabbing or putting it away. No change of grip or angle. No outline at all, clear large blocks of flat pastel pixel colors with crisp stepped edges and no dark border. Keep her face and proportions, unbroken entire figure, green space on all sides.",
+  "seed": 818021
+}

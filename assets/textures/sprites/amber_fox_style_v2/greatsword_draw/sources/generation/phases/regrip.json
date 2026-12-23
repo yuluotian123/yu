@@ -1,0 +1,31 @@
+{
+  "name": "regrip",
+  "crop": [
+    156,
+    279,
+    256,
+    224,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "T7"
+    ],
+    [
+      10,
+      "T9"
+    ],
+    [
+      21,
+      "T11"
+    ]
+  ],
+  "files": [
+    "yufb_regrip_0.png",
+    "yufb_regrip_10.png",
+    "yufb_regrip_21.png"
+  ],
+  "desc": "The girl keeps BOTH hands on the handle. She slowly lowers her hands diagonally down from her right shoulder across the front to her waist, settling to her left hip. Keep handle on a short straight path, body bends slightly forward. Blade points down left the entire time, feet still, slight twist of the torso. Use only large flat connected pixel blocks and absolutely no outlines. Smooth restrained motion in slow motion. No effects at all.",
+  "seed": 184016
+}

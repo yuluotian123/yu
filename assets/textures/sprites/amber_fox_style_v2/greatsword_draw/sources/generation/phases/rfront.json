@@ -1,0 +1,47 @@
+{
+  "name": "rfront",
+  "crop": [
+    79,
+    193,
+    352,
+    320,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_rfront_0"
+    ],
+    [
+      21,
+      "r_rfront_21"
+    ]
+  ],
+  "files": [
+    "yufb_rfront_0.png",
+    "yufb_rfront_21.png"
+  ],
+  "desc": "Very gentle smooth slow motion with both boots planted firmly, stance stable facing right. No spin. The blade points all the way to the LEFT at all times, the round gold pommel on the RIGHT, the same hands close on the grip through every frame. Keep blade LONG and full size, one golden guard attached to the grip, two gold cuffed cream sleeves. Keep body size and the same stance throughout. The horizontal sword is in front of her, nearest the viewer. Slowly bring the hilt straight down from just over her head to just in front of her nose. Both fists move smoothly and slowly down IN FRONT of the face, covering it. The long straight silver blade is parallel with the ground, pointing slightly up to frame left. Her expression is determined, keep her face proportion, no recoil or bounce. Lower only a short distance.",
+  "seed": 649712,
+  "controls": [
+    {
+      "file": "yufb_rfront_0.png",
+      "sha256": "b76e5fb6e0e4b6e86da31dd4a304195fd812b9dfd6a1a9c9ad9f0eabd06d5960",
+      "origin": "liftclear",
+      "source": "ImageGen",
+      "src": "overears",
+      "source_frame": 0,
+      "rgba_sha256": "26f8abf1fef26d8de1b51a7b8433c4296ea0537590f1de14017aa50bf1bd6ffa"
+    },
+    {
+      "file": "yufb_rfront_21.png",
+      "sha256": "841599facf64a2019f0436b861726ded27ef1d7b311b1ac96be8d07f3e1f308d",
+      "origin": "rcatch@20",
+      "source": "ComfyUI",
+      "clip": "rcatch",
+      "prompt_id": "ab7671da-436d-42df-98a0-808079c9909f",
+      "source_frame": 20,
+      "rgba_sha256": "bef8333b753281f61cf971cbaddebb3d92acdffff7be5ec0cf6e10219ca68eb9"
+    }
+  ]
+}

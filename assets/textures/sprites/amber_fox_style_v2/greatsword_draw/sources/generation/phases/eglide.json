@@ -1,0 +1,63 @@
+{
+  "name": "eglide",
+  "crop": [
+    71,
+    174,
+    352,
+    320,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_eglide_0"
+    ],
+    [
+      9,
+      "r_eglide_9"
+    ],
+    [
+      21,
+      "r_eglide_21"
+    ]
+  ],
+  "files": [
+    "yufb_eglide_0.png",
+    "yufb_eglide_9.png",
+    "yufb_eglide_21.png"
+  ],
+  "desc": "Extra slow motion. One subtle smooth shift with two feet staying exactly planted, two separate hands locked onto the same brown grip, gold guard at the left of her hands and gold round pommel at the right. The great broad silver blade extends fully out towards the LEFT for the WHOLE shot, tip always on the far LEFT. Sword moves in a continuous slow arc with no pause, no backtracking. From this high position just over both ears her two arms reach forward and lower the sword very slowly and smoothly DOWN in front of her face, as the head comes back up. The grip passes down in front of her forehead, covering her eyes and nose, then chin. The blade goes in FRONT of her ponytail. The tip slowly glides DOWN and to the left at the same time, always pointing LEFT, just a little higher than the hands. Soft cape and hair trail a little behind and hang down. No spin, no flourish. ",
+  "seed": 771627,
+  "controls": [
+    {
+      "file": "yufb_eglide_0.png",
+      "sha256": "d7169e88d0689996540f7b1df10b6401dfe06cc4325bb0cc0131f14093714251",
+      "origin": "rstream@13",
+      "source": "ComfyUI",
+      "clip": "rstream",
+      "prompt_id": "a3195a6e-55bb-48b9-9733-3847eaddb00c",
+      "source_frame": 13,
+      "rgba_sha256": "09917e98118c3e1192c4cedadba8afa60629482f4941b26e1978399af92df4c0"
+    },
+    {
+      "file": "yufb_eglide_9.png",
+      "sha256": "bb763eff668dbf5451a618f5947e506a2908cf997152aa27c79994520e4117eb",
+      "origin": "rfront@4",
+      "source": "ComfyUI",
+      "clip": "rfront",
+      "prompt_id": "d31bfcf0-a3fe-401e-b103-833ae67579a2",
+      "source_frame": 4,
+      "rgba_sha256": "24e051508919d49c3153ad8f473048691479e5e36f4efd6c2b7111040e42c8d9"
+    },
+    {
+      "file": "yufb_eglide_21.png",
+      "sha256": "0cc9ccddb20bbafd00d65430e46a1ec04eed292cac0c2fd0ff18446446658ec1",
+      "origin": "rcatch@24",
+      "source": "ComfyUI",
+      "clip": "rcatch",
+      "prompt_id": "ab7671da-436d-42df-98a0-808079c9909f",
+      "source_frame": 24,
+      "rgba_sha256": "07c9d7b3e27f235c85622a7900da31d591cb67b179302827cfbe8ed19da7ec9f"
+    }
+  ]
+}

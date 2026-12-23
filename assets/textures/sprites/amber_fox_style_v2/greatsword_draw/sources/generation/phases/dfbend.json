@@ -1,0 +1,26 @@
+{
+  "name": "dfbend",
+  "crop": [
+    116,
+    197,
+    320,
+    320,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "m0"
+    ],
+    [
+      21,
+      "T3"
+    ]
+  ],
+  "files": [
+    "yufb_dfbend_0.png",
+    "yufb_dfbend_21.png"
+  ],
+  "desc": "Slowly roll the shoulder to let the massive sword on the shoulder pivot back and down behind her a little, leaving it pointing diagonally down towards the left. She draws her feet a little closer, elbow leads the upward movement on the right side of frame. The object simply pivots at the shoulder. Relaxed natural body movement. No attacks. Very smooth deliberate motion, easing. Airy flat pixel art using a few large color patches. Absolutely zero outline, no ink. No effects, or shadows.",
+  "seed": 715265
+}

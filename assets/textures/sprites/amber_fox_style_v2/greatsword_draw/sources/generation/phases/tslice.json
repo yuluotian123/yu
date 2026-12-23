@@ -1,0 +1,78 @@
+{
+  "name": "tslice",
+  "crop": [
+    213,
+    158,
+    384,
+    288,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_tslice_0"
+    ],
+    [
+      8,
+      "r_tslice_8"
+    ],
+    [
+      14,
+      "r_tslice_14"
+    ],
+    [
+      21,
+      "r_tslice_21"
+    ]
+  ],
+  "files": [
+    "yufb_tslice_0.png",
+    "yufb_tslice_8.png",
+    "yufb_tslice_14.png",
+    "yufb_tslice_21.png"
+  ],
+  "desc": "Falling forward with momentum. Both arms straight and both hands attached to ONE hilt. The long heavy broadsword swings from upper right in one smooth clockwise downward arc, through horizontal and then down-right to the ground at the very end. The single long bright blade is rigid, equally long all the way, over one character-height. Her chest and face chase her hands down. Her legs hang high behind. Hair and cape thrown upward by the falling motion. Suspended in the air all the way, no foot touches the ground. Absolutely no duplicate sword, no speed lines or smear. This is the last part, from a small angle upward to horizontal and finally a small angle downward. The long silver steel blade remains exactly as long with one tip. The cape whips up from underneath.",
+  "seed": 728847,
+  "controls": [
+    {
+      "file": "yufb_tslice_0.png",
+      "sha256": "034e0bfb4f2accef8ddaba283b599ab2f31e04a61932e35b7bf6d7a30df10051",
+      "origin": "tstrike@0",
+      "source": "ComfyUI",
+      "clip": "tstrike",
+      "prompt_id": "4f88ab07-bc21-4bad-a2e6-426748f04a4b",
+      "source_frame": 0,
+      "rgba_sha256": "dca4ec35f27ca35d850473cd5e938a5aae30ed22d5c46716a8539d3d07c26c4b"
+    },
+    {
+      "file": "yufb_tslice_8.png",
+      "sha256": "f40b06948bf1563b0c839d5d3fd7196e6df841c54f5bfa2d166e6d50d3af6070",
+      "origin": "tcut@9",
+      "source": "ComfyUI",
+      "clip": "tcut",
+      "prompt_id": "4da2d810-5b74-493d-952d-531321139e46",
+      "source_frame": 9,
+      "rgba_sha256": "0a0bf27ab0752da4ceae618d382c2aa760f3c3f2dd8e80308b846584e941cc8a"
+    },
+    {
+      "file": "yufb_tslice_14.png",
+      "sha256": "36fb3656864e1ecdb303d489aab3c44a4c3208ca01d261b591c91ac57bafed18",
+      "origin": "tcut@11",
+      "source": "ComfyUI",
+      "clip": "tcut",
+      "prompt_id": "4da2d810-5b74-493d-952d-531321139e46",
+      "source_frame": 11,
+      "rgba_sha256": "2595f9714056aa09d17c4982c86849e8fdb165353c5794a73ad182d7f79b7b59"
+    },
+    {
+      "file": "yufb_tslice_21.png",
+      "sha256": "99caf708ca2ac3d519ede3c7da57852c384aa25a941d95fa24ff4ef33a4c88fc",
+      "origin": "tstrike@8",
+      "source": "ComfyUI",
+      "clip": "tstrike",
+      "prompt_id": "4f88ab07-bc21-4bad-a2e6-426748f04a4b",
+      "source_frame": 8,
+      "rgba_sha256": "0815ebdb342ac12b1fddfd824bfa09c4a890d9d2618b2f2d9440f88f3aca0ff4"
+    }
+  ]
+}

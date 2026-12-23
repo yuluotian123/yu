@@ -1,0 +1,31 @@
+{
+  "name": "pickup",
+  "crop": [
+    166,
+    94,
+    400,
+    400,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "J8"
+    ],
+    [
+      10,
+      "D16"
+    ],
+    [
+      21,
+      "J15"
+    ]
+  ],
+  "files": [
+    "yufb_pickup_0.png",
+    "yufb_pickup_10.png",
+    "yufb_pickup_21.png"
+  ],
+  "desc": "She gathers the weight in a sweeping continuous arc from above her knees on the right to high above her head in one motion. Her legs remain bent in a wide crouch. Use only large flat connected pixel blocks and absolutely no outlines. Smooth restrained motion in slow motion. No effects at all.",
+  "seed": 184020
+}

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="WeaponAnimationProfile" format=3]
+
+[ext_resource type="Script" uid="uid://jnv4s2cqtvpj" path="res://scripts/gamelogic/weapons/WeaponAnimationProfile.cs" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_draw/sprite_frames.tres" id="3_draw"]
+
+[ext_resource type="SpriteFrames" path="res://assets/resources/sprites/amber_fox_style_v2/greatsword_draw/entry_frames.tres" id="4_entry"]
+
+[resource]
+script = ExtResource("1_script")
+RequiredAnimations = PackedStringArray("idle_rest", "idle_ready", "idle_shoulder", "idle_special", "run_rest", "jump_prepare_rest", "jumpup_rest", "inair_rest", "isfalling_rest", "land_rest", "run_ready", "jump_prepare_ready", "jumpup_ready", "inair_ready", "isfalling_ready", "land_ready", "run_shoulder", "jump_prepare_shoulder", "jumpup_shoulder", "inair_shoulder", "isfalling_shoulder", "land_shoulder", "run_special", "jump_prepare_special", "jumpup_special", "inair_special", "isfalling_special", "land_special", "draw", "stow", "stow_shoulder", "stow_special", "attack_ready", "attack_special", "attack_down", "attack_jump", "recover_rise", "recover_down", "enter_special")
+Frames = ExtResource("3_draw")
+AttackBreathEntries = ExtResource("4_entry")
+AttackEntryIdles = Dictionary[StringName, StringName]({
+&"draw": &"idle_rest",
+&"stow": &"idle_ready",
+&"stow_shoulder": &"idle_shoulder",
+&"stow_special": &"idle_special",
+&"attack_ready": &"idle_ready",
+&"attack_down": &"idle_shoulder",
+&"attack_special": &"idle_special"
+})
+FrameSize = Vector2i(640, 640)
+FootAnchor = Vector2i(320, 475)
+PixelSize = 0.0035776
+GroundContactTracks = Dictionary[StringName, PackedVector2Array]({
+&"enter_special": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 8, 1, 24, 1, 46, 1, 70, 1, 91, 1, 105, 1, 112, 1, 112, 1, 112, 1, 112, 1, 112, 1, 112, 1, 112, 1, 112, 1, 112, 0.8, 112, 0.6, 112, 0.4, 112, 0.2, 112, 0, 112, 0, 112, 0, 112, 0, 112, 0, 112, 0, 112, 0, 112, 0, 0, 0)
+})

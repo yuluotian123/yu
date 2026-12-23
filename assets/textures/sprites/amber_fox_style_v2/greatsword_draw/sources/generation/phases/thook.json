@@ -1,0 +1,62 @@
+{
+  "name": "thook",
+  "crop": [
+    135,
+    48,
+    320,
+    448,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_thook_0"
+    ],
+    [
+      10,
+      "r_thook_10"
+    ],
+    [
+      21,
+      "r_thook_21"
+    ]
+  ],
+  "files": [
+    "yufb_thook_0.png",
+    "yufb_thook_10.png",
+    "yufb_thook_21.png"
+  ],
+  "desc": "Held aloft BY her massive flying greatsword. The WEAPON ITSELF pivots and accelerates up and toward screen RIGHT, sweeping from upper LEFT toward vertical in ONE clean continuous clockwise arc. The hilt yanks both fists out ahead of her. Her extended arms pull her shoulders UP AND FORWARD while she is still in a very deep squat, knees bent, pelvis STILL DOWN. Only then her boots are peeled off the ground. She is being picked up by her sword, suspended at arms length. Her body trails diagonally behind her hands. Both knees remain loose and bent, legs swept helplessly BEHIND toward screen left. No stepping, no leg drive, no jump, no leg straightening. Cape and hair stream far back.",
+  "seed": 756616,
+  "controls": [
+    {
+      "file": "yufb_thook_0.png",
+      "sha256": "8f2d777a6b77d4dfb2cbcddeb018635ca83020e36243370855ab7538b2f99b37",
+      "origin": "spring@6",
+      "source": "ComfyUI",
+      "clip": "spring",
+      "prompt_id": "d6160f54-8abe-4a66-a415-d1b735a09316",
+      "source_frame": 6,
+      "rgba_sha256": "395106ffebff0a068c6be71cef4d1a86d2878260ef5d931242ff7221533e434d"
+    },
+    {
+      "file": "yufb_thook_10.png",
+      "sha256": "5dcea258f00d73446815e5b5a1eb2a015f63b3239ae43eb5f576a84a5efd056e",
+      "origin": "spring@14",
+      "source": "ComfyUI",
+      "clip": "spring",
+      "prompt_id": "d6160f54-8abe-4a66-a415-d1b735a09316",
+      "source_frame": 14,
+      "rgba_sha256": "bfea3d66a1d3562d5f11580d246e4f659ccf77f2e33ce0044d388b900e77cbde"
+    },
+    {
+      "file": "yufb_thook_21.png",
+      "sha256": "9ab6927cdce60634ff76f6e32f63e62e8c5f51e9b798ca26bf10f905bbca68d6",
+      "origin": "reachpeak",
+      "source": "ImageGen",
+      "src": "hangtime",
+      "source_frame": 0,
+      "rgba_sha256": "34b6e284d0ff13fde348542721e0d0c26c4ee811ca39d14cb7aeafe164899624"
+    }
+  ]
+}

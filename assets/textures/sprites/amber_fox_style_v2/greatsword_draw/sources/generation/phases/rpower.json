@@ -1,0 +1,63 @@
+{
+  "name": "rpower",
+  "crop": [
+    97,
+    63,
+    320,
+    448,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_rpower_0"
+    ],
+    [
+      9,
+      "r_rpower_9"
+    ],
+    [
+      21,
+      "r_rpower_21"
+    ]
+  ],
+  "files": [
+    "yufb_rpower_0.png",
+    "yufb_rpower_9.png",
+    "yufb_rpower_21.png"
+  ],
+  "desc": "She is sweeping upward through the air, a dynamic rising arc seen in smooth slow motion. The huge heavy blade drags her two hands up FIRST, extending her entire torso second, then her heels peel off the ground LAST. Body curves back like a bow. Her knees fold under her as she ascends high into the air. She hangs an instant at the top, suspended from her extended arms, both shoulders pulled UP, elbows reaching out, then starts to curl forward. From pointing behind her to high above her, the huge long steel blade describes one continuous clockwise arc up above her ears, length even greater than her height. Keep perspective side-on, looking right. Both hands gripping the same hilt. No leg kick, no floating flat chest. Long arm extension as feet trail along. Keep hair tied and cloak streaming. No change of direction.",
+  "seed": 634268,
+  "controls": [
+    {
+      "file": "yufb_rpower_0.png",
+      "sha256": "163385634168471ec53605e97d3db739eef5eaaee982335130337d0470cf9a50",
+      "origin": "rhang@4",
+      "source": "ComfyUI",
+      "clip": "rhang",
+      "prompt_id": "de140544-23a5-4782-a4d8-66e127d1d2b5",
+      "source_frame": 4,
+      "rgba_sha256": "42fcfafbbae15896e04aa4ae421af3ef080683466a2de0cd5b70a7bff5b869cf"
+    },
+    {
+      "file": "yufb_rpower_9.png",
+      "sha256": "3bca160f6ac8065c64a6da894a31b01ea8f90f255d50fb4e1f6139c23246105c",
+      "origin": "rhang@8",
+      "source": "ComfyUI",
+      "clip": "rhang",
+      "prompt_id": "de140544-23a5-4782-a4d8-66e127d1d2b5",
+      "source_frame": 8,
+      "rgba_sha256": "de324dfeec4c8042ad4b1adf9c3cc3ed5729379536417bca9a906ce8dee9e673"
+    },
+    {
+      "file": "yufb_rpower_21.png",
+      "sha256": "4a4392ed62a2cea4d8d7a32026ffa5b05395d1ca2807707ce4ccb157066282f2",
+      "origin": "rarc@9",
+      "source": "ComfyUI",
+      "clip": "rarc",
+      "prompt_id": "c7122b41-219d-4035-9e5b-3a4828c61288",
+      "source_frame": 9,
+      "rgba_sha256": "c8edc5ccad01f38113567beb5a130378207bd7c15805c0895bfd9b1c02870042"
+    }
+  ]
+}

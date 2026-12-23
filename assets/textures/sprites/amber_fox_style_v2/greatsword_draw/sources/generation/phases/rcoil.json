@@ -1,0 +1,104 @@
+{
+  "name": "rcoil",
+  "crop": [
+    123,
+    101,
+    448,
+    400,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "r_rcoil_0"
+    ],
+    [
+      8,
+      "r_rcoil_8"
+    ],
+    [
+      14,
+      "r_rcoil_14"
+    ],
+    [
+      18,
+      "r_rcoil_18"
+    ],
+    [
+      31,
+      "r_rcoil_31"
+    ],
+    [
+      38,
+      "r_rcoil_38"
+    ]
+  ],
+  "files": [
+    "yufb_rcoil_0.png",
+    "yufb_rcoil_8.png",
+    "yufb_rcoil_14.png",
+    "yufb_rcoil_18.png",
+    "yufb_rcoil_31.png",
+    "yufb_rcoil_38.png"
+  ],
+  "desc": "She is kneeling. She coils down like a spring. First bring the hilt toward her body, pelvis pressing backward and both knees bent. With both hands together all the time, the long wide blade arcs smoothly from the ground up around the front, up over her head, swings far back behind her with a low crouch. Slow in, fast in the middle, then slow as her hips dip under the weight. Flowing and weighty as the cape follows. Feet are firmly planted, same right-facing profile. Finish in the crouch beginning to lift the heavy weight, blade angled back over her head. Smooth natural anticipation for a leap.",
+  "seed": 836479,
+  "controls": [
+    {
+      "file": "yufb_rcoil_0.png",
+      "sha256": "168ac1b04cec16b823ba982e91784cff1d2d9b696b29c0aecc8a11c999fece09",
+      "origin": "D22",
+      "source": "ImageGen",
+      "src": "down",
+      "source_frame": 3,
+      "rgba_sha256": "48a82b7a719bc5b180678c6d5bf475de3fb8fa3ca22f3379228872650a91471e"
+    },
+    {
+      "file": "yufb_rcoil_8.png",
+      "sha256": "39fbb92a6f543798115f79ba075ca5f406f7bbb9903dde978760c2b6ed1a95d0",
+      "origin": "J8",
+      "source": "ImageGen",
+      "src": "air",
+      "source_frame": 0,
+      "rgba_sha256": "b25a47a3dd459bb89c41003c160a5842f4ae9ef47d47b1610e1fc7c72503251d"
+    },
+    {
+      "file": "yufb_rcoil_14.png",
+      "sha256": "ea8e9ef9414d98a7282654d1b2b7589f0dd34498a21d82691cdb7e3446289fe3",
+      "origin": "J10",
+      "source": "ComfyUI",
+      "clip": "curl",
+      "prompt_id": "d0fac1de-cacf-4787-95a2-88011ac87436",
+      "source_frame": 7,
+      "rgba_sha256": "700ca5005f5d41b7aa24e337d5041676b3971295fa24b7139e6a5d3bc6b291f3"
+    },
+    {
+      "file": "yufb_rcoil_18.png",
+      "sha256": "dc823df3029cacadc9d2c23ad88072ab5693a1fe1e83d30bf9065e726d1ffad4",
+      "origin": "J12",
+      "source": "ComfyUI",
+      "clip": "pickup",
+      "prompt_id": "d1439ff4-b726-4937-82ae-fd159b506e9c",
+      "source_frame": 12,
+      "rgba_sha256": "f2509f3d05fe96ecc3617a2f93fcb2d5b552ee48c1a6a8d990226fe1c049a4dd"
+    },
+    {
+      "file": "yufb_rcoil_31.png",
+      "sha256": "57f5c83152b8f78d39dadebd0bf87e3aa51d693333d42e2d1d76aed964d64029",
+      "origin": "J14",
+      "source": "ImageGen",
+      "src": "lead",
+      "source_frame": 0,
+      "rgba_sha256": "838d6d55a7c2152f4555a676f77eabb3ba96fcd88cd7a736c5157c5bb128f84b"
+    },
+    {
+      "file": "yufb_rcoil_38.png",
+      "sha256": "557c28a714c45289b737c0eb67dc526b610991c92482f9bac1c0d2280e33d531",
+      "origin": "J16",
+      "source": "ImageGen",
+      "src": "lead",
+      "source_frame": 1,
+      "rgba_sha256": "4c0d55d6105d5a722845569154d975b75c06df76aed2f0c27a7a205e2470ecbd"
+    }
+  ]
+}

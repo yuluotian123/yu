@@ -1,0 +1,78 @@
+{
+  "name": "tclasp",
+  "crop": [
+    192,
+    157,
+    384,
+    352,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "s_tclasp_0"
+    ],
+    [
+      8,
+      "s_tclasp_8"
+    ],
+    [
+      21,
+      "s_tclasp_21"
+    ]
+  ],
+  "files": [
+    "yufb_tclasp_0.png",
+    "yufb_tclasp_8.png",
+    "yufb_tclasp_21.png"
+  ],
+  "desc": "The huge sword leads her BY THE HANDS in a low forward flying lunge to the right. Both hands stay clamped to one solid hilt. Pulling her off the ground her blade tips smoothly clockwise from diagonally up right toward a more horizontal position STRAIGHT AHEAD on the right. Her shoulders and head move forward before her hips follow. Both arms straighten to the right, chest lurches forward, body flattens out, legs swept back, boots dragged on the ground then both feet lift and stretch behind toward screen left. Airborne forward and horizontal. Cloth floats. Smooth slow continuous movement, perfectly pure GREEN background remains identical. No stepping, no standing up. Pulled into a forward airy glide, her arms stay at the SAME HEIGHT as her eyes, while her waist and knees trail after. Blade tips forward only. No dropping the arms. Slow motion.",
+  "seed": 733243,
+  "controls": [
+    {
+      "file": "yufb_tclasp_0.png",
+      "sha256": "624dc4f7b4f1f3234ae44cb2aa53c3d6e5aee565b3573b723fbaf568265d1a33",
+      "origin": "treach.13",
+      "offset_px": [
+        -9,
+        1
+      ],
+      "source": "ComfyUI",
+      "clip": "treach",
+      "prompt_id": "94b2d67a-cd57-4309-b9da-521ca8540dc2",
+      "source_frame": 13,
+      "rgba_sha256": "d0d3733cacd22ab455a463e579a6a2ed91568175cf02430fc742734770a52443",
+      "raw_sha256": "b0fff16105f0dbc6c00a660cf7b8ee3ed743997218ede45a3b6dd17d185840ad"
+    },
+    {
+      "file": "yufb_tclasp_8.png",
+      "sha256": "ece4285bc77d86e376b0214ef3125bee507d68dda50fa7fafed97c935a78de3c",
+      "origin": "tsurge.4",
+      "offset_px": [
+        4,
+        -6
+      ],
+      "source": "ComfyUI",
+      "clip": "tsurge",
+      "prompt_id": "9e9ecd0b-aeb9-43e8-ae44-1ed88de17e92",
+      "source_frame": 4,
+      "rgba_sha256": "d39df77c910a61aa1db9ad1c3856d57bcda20c7d06f931d382bf6775bde1dc66",
+      "raw_sha256": "96e7822976d631599bc99216adfbd96ab31bc20aefd3da69ca2202a8bc1f801c"
+    },
+    {
+      "file": "yufb_tclasp_21.png",
+      "sha256": "dcb888024a65edf3904a28e20c677beeea5ab99d6af21361c2e20ce156e253a6",
+      "origin": "tstreak.10",
+      "offset_px": [
+        -2,
+        0
+      ],
+      "source": "ComfyUI",
+      "clip": "tstreak",
+      "prompt_id": "5c94b395-dd15-4dd0-ac17-cbda5c429560",
+      "source_frame": 10,
+      "rgba_sha256": "b548bddfc35039b6bf34fd441347d7c04252e36b776bd7c6727a3f33ba780c58",
+      "raw_sha256": "be916a22badedf0f75250284c7550be2bb776a1581366f99f8bc42e28673d42b"
+    }
+  ]
+}

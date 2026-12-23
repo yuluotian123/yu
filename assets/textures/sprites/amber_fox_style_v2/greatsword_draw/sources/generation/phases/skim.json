@@ -1,0 +1,36 @@
+{
+  "name": "skim",
+  "crop": [
+    65,
+    229,
+    544,
+    288,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "F7"
+    ],
+    [
+      6,
+      "F7"
+    ],
+    [
+      17,
+      "D18"
+    ],
+    [
+      21,
+      "F12"
+    ]
+  ],
+  "files": [
+    "yufb_skim_0.png",
+    "yufb_skim_6.png",
+    "yufb_skim_17.png",
+    "yufb_skim_21.png"
+  ],
+  "desc": "Slowly pivot her hips, shift weight and slide the low sword from left across her boots to the right, keeping the full blade visible as she turns to face right. The blade stays just above the floor. Arms swing forward heavily then lift only a little bit. Feet do not leave the floor. Very deep crouch. Lineless light-toned pixel art, ONLY large flat fields of color. No drawing lines or outlines anywhere, no edging on the silhouette. No special effects.",
+  "seed": 988515
+}

@@ -1,0 +1,47 @@
+{
+  "name": "rarc",
+  "crop": [
+    91,
+    24,
+    336,
+    496,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "r_rarc_0"
+    ],
+    [
+      21,
+      "r_rarc_21"
+    ]
+  ],
+  "files": [
+    "yufb_rarc_0.png",
+    "yufb_rarc_21.png"
+  ],
+  "desc": "She is sweeping upward through the air, a dynamic rising arc seen in smooth slow motion. The huge heavy blade drags her two hands up FIRST, extending her entire torso second, then her heels peel off the ground LAST. Body curves back like a bow. Her knees fold under her as she ascends high into the air. She hangs an instant at the top, suspended from her extended arms, both shoulders pulled UP, elbows reaching out, then starts to curl forward. From pointing behind her to high above her, the huge long steel blade describes one continuous clockwise arc up above her ears, length even greater than her height. Keep perspective side-on, looking right. Both hands gripping the same hilt. No leg kick, no floating flat chest. Huge long solid blade overhead, slow motion.",
+  "seed": 777144,
+  "controls": [
+    {
+      "file": "yufb_rarc_0.png",
+      "sha256": "c575e27ad8a36778d6a01100d2dda1fd0b1ae79ea703b06a9f4b9c042a816cb6",
+      "origin": "rcoil@27",
+      "source": "ComfyUI",
+      "clip": "rcoil",
+      "prompt_id": "8414129b-6a80-49b4-a9af-d846ed4ab791",
+      "source_frame": 27,
+      "rgba_sha256": "bef47c06ba0438d08b6feb21331fb3e16ba448ce0081010e56d0fdbccf1cfb16"
+    },
+    {
+      "file": "yufb_rarc_21.png",
+      "sha256": "766f6d4f50c1ba36cf57eabfef9e0308b919dd7752e5170c1a9ee65f1fa9850d",
+      "origin": "reachpeak",
+      "source": "ImageGen",
+      "src": "hangtime",
+      "source_frame": 0,
+      "rgba_sha256": "34b6e284d0ff13fde348542721e0d0c26c4ee811ca39d14cb7aeafe164899624"
+    }
+  ]
+}

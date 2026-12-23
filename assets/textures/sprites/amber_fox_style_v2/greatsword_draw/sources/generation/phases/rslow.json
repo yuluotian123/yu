@@ -1,0 +1,48 @@
+{
+  "name": "rslow",
+  "crop": [
+    72,
+    259,
+    352,
+    256,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_rslow_0"
+    ],
+    [
+      21,
+      "r_rslow_21"
+    ]
+  ],
+  "files": [
+    "yufb_rslow_0.png",
+    "yufb_rslow_21.png"
+  ],
+  "desc": "An extremely slow almost still moment. Her wide boots remain planted on exactly the same spots. As her knees slowly straighten her chest rises a few pixels and turns slightly towards the right. Her hips slide back. The golden sword guard glides slowly DOWN LOW from between her two thighs across the near thigh to the screen LEFT hip, in front of her legs throughout. The entire broad steel blade is ALWAYS pointing DOWN and LEFT, both the blade and tip slide smoothly LEFT along the ground revealing more of the broad side, becoming less foreshortened. One continuous subtle rotation. The tip is the heaviest point, never leaving the ground. No lifting, never reverse direction. No steps, no bounce. Her hands travel very slowly as one, low from the pelvis to the screen left thigh. Both fists stay TOGETHER on the handle. Both elbows close to body. No detaching. Head turns just slightly to the right.",
+  "seed": 801376,
+  "controls": [
+    {
+      "file": "yufb_rslow_0.png",
+      "sha256": "fedbd3968162af8d3ed255b1282b09f97e7fa0ed79bd015c32bd9aab8410f403",
+      "origin": "rtrail@8",
+      "source": "ComfyUI",
+      "clip": "rtrail",
+      "prompt_id": "8e46ea21-4b22-4bcb-9a51-7575005a2e0e",
+      "source_frame": 8,
+      "rgba_sha256": "1e7983145d4d3dff13875f5d2f14571869e58a68d217f6f66aa2671cef3a54b7"
+    },
+    {
+      "file": "yufb_rslow_21.png",
+      "sha256": "a9bf3b3d9e3d8d21a02d277bb3c58fe43029d42b0cc77a5b31390f50aa31babb",
+      "origin": "rtrail@12",
+      "source": "ComfyUI",
+      "clip": "rtrail",
+      "prompt_id": "8e46ea21-4b22-4bcb-9a51-7575005a2e0e",
+      "source_frame": 12,
+      "rgba_sha256": "d810500ad3c59c04e4df69925d64eb2d33bf8806893e4eb68b4c1b125569091f"
+    }
+  ]
+}

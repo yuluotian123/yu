@@ -1,0 +1,339 @@
+{
+  "92": {
+    "inputs": {
+      "filename_prefix": "yu-fullb/fly",
+      "format": "mov",
+      "video": [
+        "105:91",
+        0
+      ],
+      "format.codec": "prores"
+    },
+    "class_type": "SaveVideo"
+  },
+  "114": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "yufb_fly_0.png"
+    }
+  },
+  "115": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "yufb_fly_38.png"
+    }
+  },
+  "181": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "yufb_fly_8.png"
+    }
+  },
+  "182": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "yufb_fly_16.png"
+    }
+  },
+  "183": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "yufb_fly_23.png"
+    }
+  },
+  "184": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "yufb_fly_30.png"
+    }
+  },
+  "261": {
+    "class_type": "MiniMaxH3AddGuide",
+    "inputs": {
+      "positive": [
+        "105:104",
+        0
+      ],
+      "latent": [
+        "105:104",
+        1
+      ],
+      "vae": [
+        "105:11",
+        0
+      ],
+      "frame_idx": 8,
+      "image": [
+        "181",
+        0
+      ]
+    }
+  },
+  "262": {
+    "class_type": "MiniMaxH3AddGuide",
+    "inputs": {
+      "positive": [
+        "261",
+        0
+      ],
+      "latent": [
+        "105:104",
+        1
+      ],
+      "vae": [
+        "105:11",
+        0
+      ],
+      "frame_idx": 16,
+      "image": [
+        "182",
+        0
+      ]
+    }
+  },
+  "263": {
+    "class_type": "MiniMaxH3AddGuide",
+    "inputs": {
+      "positive": [
+        "262",
+        0
+      ],
+      "latent": [
+        "105:104",
+        1
+      ],
+      "vae": [
+        "105:11",
+        0
+      ],
+      "frame_idx": 23,
+      "image": [
+        "183",
+        0
+      ]
+    }
+  },
+  "264": {
+    "class_type": "MiniMaxH3AddGuide",
+    "inputs": {
+      "positive": [
+        "263",
+        0
+      ],
+      "latent": [
+        "105:104",
+        1
+      ],
+      "vae": [
+        "105:11",
+        0
+      ],
+      "frame_idx": 30,
+      "image": [
+        "184",
+        0
+      ]
+    }
+  },
+  "105:11": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
+  "105:10": {
+    "inputs": {
+      "samples": [
+        "105:14",
+        0
+      ],
+      "vae": [
+        "105:11",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "105:17": {
+    "inputs": {
+      "sampler_name": "res_multistep"
+    },
+    "class_type": "KSamplerSelect"
+  },
+  "105:9": {
+    "inputs": {
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "105:122",
+        0
+      ],
+      "steps": [
+        "105:123",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler"
+  },
+  "105:14": {
+    "inputs": {
+      "noise": [
+        "105:15",
+        0
+      ],
+      "guider": [
+        "105:16",
+        0
+      ],
+      "sampler": [
+        "105:17",
+        0
+      ],
+      "sigmas": [
+        "105:9",
+        0
+      ],
+      "latent_image": [
+        "105:104",
+        1
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced"
+  },
+  "105:16": {
+    "inputs": {
+      "model": [
+        "105:122",
+        0
+      ],
+      "conditioning": [
+        "264",
+        0
+      ]
+    },
+    "class_type": "BasicGuider"
+  },
+  "105:6": {
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader"
+  },
+  "105:13": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader"
+  },
+  "105:15": {
+    "inputs": {
+      "noise_seed": 517321
+    },
+    "class_type": "RandomNoise"
+  },
+  "105:91": {
+    "inputs": {
+      "fps": 24,
+      "bit_depth": 10,
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "105:10",
+        0
+      ]
+    },
+    "class_type": "CreateVideo"
+  },
+  "105:104": {
+    "inputs": {
+      "prompt": "Locked side view of a single game sprite on perfectly uniform pure chroma green. No camera movement. One continuous action. One low forward swooping slash and a very heavy landing. She pulls the heavy blade off the floor up and over her head, back to the left while still crouched. Swing forward, pulled into the air by the momentum of her hands as they swing clockwise low over her head to the right. Her shoulders lead and her feet trail behind. She brings it down to the floor in front of her on the right BEFORE her feet land. Finish in a very low crouch. No flip, no running. Always one identical slim fox-eared golden traveler looking right. Faithfully maintain her small amber eyes, short tied ponytail, dark-tipped ears, one pale-tipped gold tail, gold cape with ivory hem, loose cream sleeves, brown shorts, stockings, gold cuffed boots, and the same HUGE long and wide straight steel greatsword, one golden guard and one round pommel. Keep it rigid and aligned to the hilt. Intentional fluid weight shifts, natural anatomy. Hair and cape gently follow a beat later. Same scale. Crisp flat light-colored pixel art, warm colors, absolutely no outlines. No extra objects, no streaks, no sparks, no shadow, no blur, no effects, no particles, no text.",
+      "clip": [
+        "105:13",
+        0
+      ],
+      "vae": [
+        "105:11",
+        0
+      ],
+      "width": 896,
+      "height": 864,
+      "length": 39,
+      "first_frame": [
+        "114",
+        0
+      ],
+      "last_frame": [
+        "115",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo"
+  },
+  "105:121": {
+    "inputs": {
+      "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "strength_model": 1,
+      "model": [
+        "105:6",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly"
+  },
+  "105:122": {
+    "inputs": {
+      "switch": [
+        "105:126",
+        0
+      ],
+      "on_false": [
+        "105:6",
+        0
+      ],
+      "on_true": [
+        "105:121",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode"
+  },
+  "105:123": {
+    "inputs": {
+      "switch": [
+        "105:126",
+        0
+      ],
+      "on_false": [
+        "105:124",
+        0
+      ],
+      "on_true": [
+        "105:125",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode"
+  },
+  "105:124": {
+    "inputs": {
+      "value": 20
+    },
+    "class_type": "PrimitiveInt"
+  },
+  "105:125": {
+    "inputs": {
+      "value": 8
+    },
+    "class_type": "PrimitiveInt"
+  },
+  "105:126": {
+    "inputs": {
+      "value": true
+    },
+    "class_type": "PrimitiveBoolean"
+  }
+}

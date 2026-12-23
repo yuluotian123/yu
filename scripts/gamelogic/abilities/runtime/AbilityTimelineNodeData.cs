@@ -5,6 +5,12 @@ namespace GameLogic
 {
     public class AbilityTimelineNodeData : FlowTimelineNodeData
     {
+        // Two mutually exclusive paths may start the same timeline at time zero.
+        // Each port keeps its single incoming connection.
+        public string AlternateEntryName { get; set; } = string.Empty;
+        public override int GetInputCount() => string.IsNullOrWhiteSpace(AlternateEntryName) ? 1 : 2;
+        public override string GetInputPortName(int port) => port == 1 ? AlternateEntryName : "In";
+
         public override List<string> GetGraphTypes() => new() { AbilityFlowGraphAsset.AbilityGraphTypeName };
         public override string GetMenuName() => "Ability Timeline";
         public override bool CanBePrime() => true;

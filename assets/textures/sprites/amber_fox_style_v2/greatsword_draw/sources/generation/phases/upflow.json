@@ -1,0 +1,46 @@
+{
+  "name": "upflow",
+  "crop": [
+    154,
+    49,
+    448,
+    448,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "move5"
+    ],
+    [
+      21,
+      "move10"
+    ]
+  ],
+  "files": [
+    "yufb_upflow_0.png",
+    "yufb_upflow_21.png"
+  ],
+  "desc": "Extreme slow motion inbetween frames for a continuous counterclockwise turn of a single large broad sword. The silver tip rotates UP from horizontal at right towards vertical above her head. The blade maintains its exact fixed length, width and solid shape. The golden handle stays in her two closed hands. Arms swing up together without breaking grip. Legs stay in place, slight change of weight. Short golden cape follows. Follow the reference positions closely. Show the complete motion in one fluid sweep. Single sprite. Perfectly plain green background, no effects at all.",
+  "seed": 542016,
+  "controls": [
+    {
+      "file": "yufb_upflow_0.png",
+      "sha256": "62fe8431bd7a894b3793c0e0bc1db5e9182abb66690b7f8e621953c949aca89e",
+      "origin": "trailshift",
+      "clip": "trailshift",
+      "prompt_id": "2b3d5c48-2a14-4578-9dd4-3242c3698d66",
+      "source_frame": 5,
+      "rgba_sha256": "dd48c207c307451dbd282793d16625285aa2febf299a14d69f43d1b25901b546"
+    },
+    {
+      "file": "yufb_upflow_21.png",
+      "sha256": "ba991a445934f55ff55b352f7564c4df17f417244384bc997716a14274826d17",
+      "origin": "trailshift",
+      "clip": "trailshift",
+      "prompt_id": "2b3d5c48-2a14-4578-9dd4-3242c3698d66",
+      "source_frame": 10,
+      "rgba_sha256": "35633a737518b60f5aacbc31f2fc831a93e6633142b440ab082a2c55e1882081"
+    }
+  ]
+}

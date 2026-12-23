@@ -1,0 +1,47 @@
+{
+  "name": "rcover",
+  "crop": [
+    115,
+    171,
+    288,
+    352,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_rcover_0"
+    ],
+    [
+      21,
+      "r_rcover_21"
+    ]
+  ],
+  "files": [
+    "yufb_rcover_0.png",
+    "yufb_rcover_21.png"
+  ],
+  "desc": "Fluid, very slow motion, one smooth natural movement. Transfer the weight of the greatsword from her far hand to both hands as she raises the handle up and over her forehead to bring it from her shoulder to the front, both arms move together on a natural curve. Her near hand reaches up in front of her chest to catch the hilt at her temple, and she lifts the gold guard upwards to clear the ears. Feet still on ground. Blade always points to upper left, thick and very long, rigid with hilt. Smooth natural action. The blade rises with both hands lifting up above her head, while she bends her knees and ducks a little. Maintain the two fists on the brown handle together and a single golden crossguard. Clear gap between the blade and her head. Show her face. Silver tip always points up left.",
+  "seed": 612251,
+  "controls": [
+    {
+      "file": "yufb_rcover_0.png",
+      "sha256": "5c67a812ad14087cd8a137016897fb689e1b8800795a8384ba8b1921487eec81",
+      "origin": "rreach@18",
+      "source": "ComfyUI",
+      "clip": "rreach",
+      "prompt_id": "31623352-d85d-4f33-9810-3b19f4cd8b0d",
+      "source_frame": 18,
+      "rgba_sha256": "c7ce07df4d3cb156e7be92c7822e3fad4ce26f901bec3fcce4742419f32546db"
+    },
+    {
+      "file": "yufb_rcover_21.png",
+      "sha256": "ad30ae066c61c5116ab8a4d53ad2f4fe2d347a0ea75ed2c3abc47887e7e82806",
+      "origin": "liftclear",
+      "source": "ImageGen",
+      "src": "overears",
+      "source_frame": 0,
+      "rgba_sha256": "26f8abf1fef26d8de1b51a7b8433c4296ea0537590f1de14017aa50bf1bd6ffa"
+    }
+  ]
+}

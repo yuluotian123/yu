@@ -6,6 +6,7 @@ render_mode cull_disabled, ambient_light_disabled, specular_disabled, fog_disabl
 uniform sampler2D fox : filter_nearest, repeat_disable;
 uniform sampler2D patterns : filter_linear, repeat_enable;
 uniform vec4 frameUV;
+uniform float sweep_pivot = 0.;
 uniform bool interior = false;
 uniform float day = 1.;
 uniform float dusk = 0.;
@@ -108,6 +109,18 @@ void fragment(){
  px.x*=sign(dFdx(UV.x));
  vec4 texel=textureLod(fox,UV,0.);
  if(texel.a<.49)discard;
+ // Project only the part below the feet onto the lane along the view ray.
+ // One centimetre of clearance covers the uneven paving. Keep the original
+ // silhouette and let nearer scenery occlude it normally.
+ DEPTH=FRAGCOORD.z;
+ float contact_y=NODE_POSITION_WORLD.y-sweep_pivot+.012;
+ if(sweep_pivot>0. && !IN_SHADOW_PASS && PROJECTION_MATRIX[3][3]==0.
+     && wp.y<contact_y && CAMERA_POSITION_WORLD.y>contact_y+.1){
+  float t=(contact_y-wp.y)/(CAMERA_POSITION_WORLD.y-wp.y);
+  vec3 contact=mix(wp,CAMERA_POSITION_WORLD,t);
+  vec4 clip=PROJECTION_MATRIX*VIEW_MATRIX*vec4(contact,1.);
+  DEPTH=(clip.z/clip.w-CLIP_SPACE_FAR)/(1.-CLIP_SPACE_FAR);
+ }
  vec2 slope=contour(UV,px*3.)*.64+contour(UV,px*9.)*.36;
  vec3 front=cross(right,vec3(0.,1.,0.));
  vec3 n=normalize(front*.64+right*slope.x+vec3(0.,slope.y+.169,0.));

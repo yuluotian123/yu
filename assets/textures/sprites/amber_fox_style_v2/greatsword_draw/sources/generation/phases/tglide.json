@@ -1,0 +1,63 @@
+{
+  "name": "tglide",
+  "crop": [
+    222,
+    279,
+    352,
+    224,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_tglide_0"
+    ],
+    [
+      10,
+      "r_tglide_10"
+    ],
+    [
+      21,
+      "r_tglide_21"
+    ]
+  ],
+  "files": [
+    "yufb_tglide_0.png",
+    "yufb_tglide_10.png",
+    "yufb_tglide_21.png"
+  ],
+  "desc": "The woman in a deep landing crouch is catching her weight on her front leg. First her knees fold and her arms go down slightly. At the same time, her hands are already drawing the enormous heavy sword back to the left along the ground in one continuous motion, toward her knees. The sword tip scrapes the ground at the FAR RIGHT the entire time. While still sinking, shift the hips back to screen left, elbows bend. Knees uncurl very slightly at end. Her hair and cape fall over her back after impact. Keep both boots exactly fixed on the ground, her head low, her fists together. No waiting, no second dip, no step, no bounce. One blade only. The guard goes steadily left with both hands on it, the blade begins turning towards us and visibly foreshortens. A very subtle weight shift, the tip always trails behind.",
+  "seed": 753435,
+  "controls": [
+    {
+      "file": "yufb_tglide_0.png",
+      "sha256": "ff8f51c65ab51a3e1edb19fac1215edd6f3b8a374d4dea8d279e6add226b5295",
+      "origin": "rsink@10",
+      "source": "ComfyUI",
+      "clip": "rsink",
+      "prompt_id": "1b49abc0-271c-4328-ba1a-e4f628dce489",
+      "source_frame": 10,
+      "rgba_sha256": "9d3bcdf185577f8092500a35850ad6573cbb915bc62ed74d81281d175f05631a"
+    },
+    {
+      "file": "yufb_tglide_10.png",
+      "sha256": "2b558459fe52c409f37d86a8688d63f9b40fe552b138c53175a7636d029a1373",
+      "origin": "rhaul@4",
+      "source": "ComfyUI",
+      "clip": "rhaul",
+      "prompt_id": "cff7b464-f365-4440-bd09-5345d1613756",
+      "source_frame": 4,
+      "rgba_sha256": "d2b6ef59c6c115a9b80a04b832dbfea2828abf0daadde460906562f3bbcdf024"
+    },
+    {
+      "file": "yufb_tglide_21.png",
+      "sha256": "0be76f58fea0699aa2c051ea3d2d5b17d1c82e663c71abe7002e3e0aa3d92a4a",
+      "origin": "rhaul@9",
+      "source": "ComfyUI",
+      "clip": "rhaul",
+      "prompt_id": "cff7b464-f365-4440-bd09-5345d1613756",
+      "source_frame": 9,
+      "rgba_sha256": "7eefd316acb23be03cc0074b8f4c12f7ed0f2491da2c1ec7ac3bbb7b2b5d1bd5"
+    }
+  ]
+}

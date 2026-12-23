@@ -1,0 +1,41 @@
+{
+  "name": "crossing",
+  "crop": [
+    245,
+    284,
+    320,
+    224,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "P17"
+    ],
+    [
+      11,
+      "P26"
+    ],
+    [
+      19,
+      "X4world"
+    ],
+    [
+      28,
+      "X10world"
+    ],
+    [
+      38,
+      "X10world"
+    ]
+  ],
+  "files": [
+    "yufb_crossing_0.png",
+    "yufb_crossing_11.png",
+    "yufb_crossing_19.png",
+    "yufb_crossing_28.png",
+    "yufb_crossing_38.png"
+  ],
+  "desc": "Camera and the huge vertical silver post with its golden hilt are perfectly static. The post stays at the same exact spot and same height on screen. The girl releases the hilt, ducks then darts right past the post in a swift low running step. She passes in FRONT of the post from left to right, reaches back with her left arm and grabs the hilt behind her head without turning around. She steadies. The post is motionless. Movement to the right only.",
+  "seed": 451235
+}

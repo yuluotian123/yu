@@ -90,7 +90,14 @@ internal sealed class VillageCharacterLighting
         var frame = sprite.SpriteFrames?.GetFrameTexture(sprite.Animation, sprite.Frame);
         if (frame == null) return false;
         var region = new Rect2(Vector2.Zero, frame.GetSize());
-        if (frame is AtlasTexture sheet) { region = sheet.Region; frame = sheet.Atlas; }
+        var center = region.Size * .5f;
+        if (frame is AtlasTexture sheet)
+        {
+            // Atlas margins store the transparent area trimmed from the sprite.
+            center -= sheet.Margin.Position;
+            region = sheet.Region;
+            frame = sheet.Atlas;
+        }
         if (frame == null) return false;
 
         Actor actor = null;
@@ -118,9 +125,15 @@ internal sealed class VillageCharacterLighting
         // The foot pivot and frame dimensions change between poses.
         var size = region.Size * sprite.PixelSize;
         size *= new Vector2(sprite.Basis.X.Length(), sprite.Basis.Y.Length());
-        var pivot = new Vector2(sprite.Position.X, sprite.Position.Y + .468f);
+        var pivot = new Vector2(sprite.Position.X + sprite.Offset.X * sprite.PixelSize * sprite.Basis.X.Length(),
+            sprite.Position.Y + .468f);
+        // The returning blade passes in front of the boots. Its lower pixels
+        // represent distance towards the viewer, unlike the planted stance.
+        bool groundSweep = !_interior && (sprite.Animation == "attack_jump" || sprite.Animation == "stow")
+            && (region.Size.Y - center.Y) * (size.Y / region.Size.Y) > pivot.Y;
+        actor.Paint.SetShaderParameter("sweep_pivot", groundSweep ? pivot.Y : 0f);
         var axes = new Vector2(sprite.FlipH ? -1f : 1f, -1f) / size;
-        var origin = Vector2.One * .5f - axes * pivot;
+        var origin = center / region.Size - axes * pivot;
         if (!_interior) axes *= ForestGladeComponent3D.Unit;
         _floor.SetShaderParameter("shadow_uv", new Vector4(origin.X, origin.Y, axes.X, axes.Y));
         return true;

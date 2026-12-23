@@ -1,32 +1,13 @@
 # 武器与行囊系统
 
-主角当前仅使用大剑，初始物品和装备均只有大剑，第二个装备槽为空。左键触发大剑普攻，玩家不再绑定武器切换操作。人物设定和动作预览统一见[主角人物档案](../characters/protagonist.md)。
-
-默认中段。按住 Shift 配合滚轮上、左键或滚轮下，分别选择上、中、下段。两次切段开始至少相隔 0.50 秒。[架势操作与练习木桩](combat-stances.md)记录了续招窗口和弹反判定。
-
-| 架势 | 能力 ID | 技能图 |
-| --- | --- | --- |
-| 上段 | `greatsword_attack_high` | [上段重劈](../../assets/resources/weapons/greatsword_attack_high_timeline.tres) |
-| 中段 | `greatsword_attack` | [中段重斩](../../assets/resources/weapons/greatsword_attack_timeline.tres) |
-| 下段 | `greatsword_attack_low` | [下段贯刺](../../assets/resources/weapons/greatsword_attack_low_timeline.tres) |
-
-普通左键起招。按住只会出第一击，两个续招窗口各需一次独立点击。三击分别造成 1、1、2 点伤害。错过窗口时角色完成当前一击的收势。各段的触点、曝光和分支见[九击动画清单](../../assets/resources/sprites/amber_fox_style_v2/greatsword_stance_attack/manifest.json)。
+主角初始斜背大剑，第二装备槽为空。R 取剑或背回，左键起招和续击，第二击触地时按住右键进入下段派生。旧 Shift 组合键已停用。详见[操作与时序](combat-stances.md)和[主角动作预览](../characters/protagonist.md)。
 
 ## 资源与组件
 
-- [大剑定义](../../assets/resources/weapons/greatsword.tres)引用攻击能力和动画配置。`WeaponDefinition` 为共享只读配置；`WeaponAnimationProfile` 保存 SpriteFrames、画布、脚底锚点和像素比例。
-- `StanceMoveAnimations` 将各段映射为 `run_high/mid/low`；配置非空时必须覆盖全部架势且引用循环动画，留空则继续使用基础 `run`。`ActionFrames` 保存独立动作集，与基础、待机和过渡资源按装备实例合成。切换时同时更新 `idle` 和 `run` 的别名，再刷新一次播放。
-- `WeaponEquipmentComponent3D : Component3D` 在动画组件初始化后、持久化注册前初始化。实例独立维护两个固定槽位、当前槽位、架势、换势动作和待切换请求；通用装备 API 保留，当前玩家只配置大剑。
-- CharacterGraph 用一个注册节点引用武器配置，展开三套普攻；移动、跳跃和架势切换保留原来的输入与组件调用节点，架势切换不注册为能力。每个攻击技能图的 `AbilityInputNodeData` 监听 `player_attack`，排除 `player_stance_mid`，并用 `AbilityCurrentWeaponAttackCondition` 选择当前武器、当前已完成架势的技能。玩家不绑定武器切换和冲刺。
-- `StancePrimaryAttacks` 为各段配置独立 AbilityResource，初始化及装备时一次授予；`CurrentPrimaryAttack` 按当前已完成的架势选择技能。未配置该映射的武器回退到 `PrimaryAttack`，映射非空时须覆盖全部架势。中段保留旧 ID `greatsword_attack` 兼容存档。
-- 当前玩家通过一个 `CharacterRegisterAbilityNodeData` 的 `SourcePath` 引用大剑定义，统一注册其普攻；装备初始化的授予操作幂等，继续支持非玩家入口。`AttackFrames` 提供三套共九击。切换架势不重建能力实例或刷新冷却，攻击期间预输入的换势等待收招。
-- 当前动画和显示规格以[主角人物档案](../characters/protagonist.md)及[大剑动画配置](../../assets/resources/weapons/greatsword_animation.tres)为准。
-
-### 表现
-
-三段移动共用移动物理，步幅和循环时长见[持剑移动参考](../art/greatsword-movement-references.md)。刀光与人物按同一技能时间轴采样。完整实机效果见[森林三连击与六向切段](../characters/media/protagonist/stance-v8-forest.mp4)。
-
-换势仍由武器组件实际开始过渡时播放 [StanceEffectGraph](../../assets/resources/weapons/greatsword_stance_effect.tres)，其中 `AbilityParticleSceneAction` Timeline 片段控制周身粒子。这张图没有输入节点和 Ability 注册，不参与普攻的运行状态或冷却。
+- [大剑定义](../../assets/resources/weapons/greatsword.tres)使用 `rest`、`ready` 和 `special`。装备组件只接受背剑与拖剑之间的切换，以及下段背回。下段由技能分支完成事件或已保存的状态恢复。旧存档的 high、mid、low 回退到背剑。
+- 玩家图注册大剑的[普攻](../../assets/resources/weapons/greatsword_draw_attack.tres)，装备组件授予同一能力。攻击实例在取放剑时保持不变。其他武器可继续用 `StancePrimaryAttacks` 配置多套技能。
+- [动画配置](../../assets/resources/weapons/greatsword_draw_animation.tres)按装备实例组合备用帧和大剑动作集。装备组件同步待机、移动、跳跃和首击的动画别名。当前帧的像素尺寸、脚底锚点和图集边距共同决定角色及地面阴影的位置。取放剑和上挑根据当前待机呼吸阶段选择起手帧。派生越剑期间，接地补偿使剑身留在场景内的同一位置。
+- 取剑和背回没有格挡。下段派生的 `AbilityGuardWindowAction` 开启一次正面短挡，插地由同一技能图单独查询接触。火星与刀光留给技能特效。
 
 ## 物品所有权与行囊
 
@@ -44,4 +25,4 @@
 
 ## 验证
 
-运行[武器与架势验证场景](../../scripts/tools/gameplay/validate_weapon_stances.tscn)，覆盖单击、续招、移动锁释放、换势排队、存取和角色实例隔离。附加 `-- --training-check` 检查触点、伤害与弹反。完整存档格式见[存档系统](saves.md)。
+[连段验证](../../assets/scenes/tests/draw_combo.tscn)检查按键、触点采样、格挡消耗、多目标插地、收势、派生优先级和旧存档回退。追加 `-- --motion-check` 验证左右位移和反向起手。[跳跃验证](../../assets/scenes/tests/protagonist_jump.tscn)检查三种姿态下的移动、落地和空中排队取剑。存档格式见[存档系统](saves.md)。

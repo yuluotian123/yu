@@ -1,0 +1,88 @@
+{
+  "name": "rdrag",
+  "crop": [
+    76,
+    245,
+    480,
+    288,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_rdrag_0"
+    ],
+    [
+      13,
+      "r_rdrag_13"
+    ],
+    [
+      20,
+      "r_rdrag_20"
+    ],
+    [
+      28,
+      "r_rdrag_28"
+    ],
+    [
+      38,
+      "r_rdrag_38"
+    ]
+  ],
+  "files": [
+    "yufb_rdrag_0.png",
+    "yufb_rdrag_13.png",
+    "yufb_rdrag_20.png",
+    "yufb_rdrag_28.png",
+    "yufb_rdrag_38.png"
+  ],
+  "desc": "Recover from a deep crouch in ONE slow grounded fluid motion. Boots firmly planted in place, body stays low, no attacks. Rise slowly, hips glide backwards. BOTH hands stay DOWN below the belt. The tip of the long blade drags HEAVILY across the floor in a low semicircle from screen right TOWARDS THE CAMERA and then out to screen left, visibly foreshortened when pointing directly at viewer between boots. Sword stays in the foreground in front of her legs with guard low in front of knees; sword NEVER lifts, always pointing down. Near hand stays on the hilt by guard, far hand slowly opens as she eases into her final pose, her eyes always looking right. One smooth change of perspective, no flash.",
+  "seed": 918629,
+  "controls": [
+    {
+      "file": "yufb_rdrag_0.png",
+      "sha256": "157b1d95690ee686ab2b8092c10c1ba91963a7faf143436b9df69e60f7937c24",
+      "origin": "D22",
+      "source": "ImageGen",
+      "src": "down",
+      "source_frame": 3,
+      "rgba_sha256": "48a82b7a719bc5b180678c6d5bf475de3fb8fa3ca22f3379228872650a91471e"
+    },
+    {
+      "file": "yufb_rdrag_13.png",
+      "sha256": "6647d5e18f2c278058acff9dc5fa61889a4f2c693ef083fd011751b4b23ba27a",
+      "origin": "lowB",
+      "source": "ImageGen",
+      "src": "skirtarc",
+      "source_frame": 1,
+      "rgba_sha256": "613aef89b1497fe9e75e05f530a5ca5abfbbec6d7dd6584f980d95d8b7994bd4"
+    },
+    {
+      "file": "yufb_rdrag_20.png",
+      "sha256": "e34a78cfdd119026897e20fde916d55c7fdf27965015b43e47fab0a9cd6b6245",
+      "origin": "lowC",
+      "source": "ImageGen",
+      "src": "skirtarc",
+      "source_frame": 2,
+      "rgba_sha256": "2af304908f04c98571ec38e0003ba58cff8adc21fa703a77a3372d95f2a8b9e8"
+    },
+    {
+      "file": "yufb_rdrag_28.png",
+      "sha256": "8bd10f1313f400ee795b1a093a9e7dce091155853df9f2e3137639d93bd2c702",
+      "origin": "lowD",
+      "source": "ImageGen",
+      "src": "skirtarc",
+      "source_frame": 3,
+      "rgba_sha256": "eeb4e2a5ca08c084a99f7ec3716c01860b7a34f11790dbc2d35905ddd90caaa6"
+    },
+    {
+      "file": "yufb_rdrag_38.png",
+      "sha256": "37a6c3a545867aab097f04d91c2de2a6b96b578b9ad327682f7256f2ed62d25c",
+      "origin": "d0",
+      "source": "ImageGen",
+      "src": "ready",
+      "source_frame": 0,
+      "rgba_sha256": "c88f8cea41b267e4f3dbcd3be84910c6e0f73189c2c9b1c3df461b109c23b2c6"
+    }
+  ]
+}

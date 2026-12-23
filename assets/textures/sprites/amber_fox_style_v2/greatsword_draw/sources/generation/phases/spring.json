@@ -1,0 +1,36 @@
+{
+  "name": "spring",
+  "crop": [
+    120,
+    80,
+    432,
+    416,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "J14"
+    ],
+    [
+      7,
+      "J16"
+    ],
+    [
+      14,
+      "J19"
+    ],
+    [
+      21,
+      "J21"
+    ]
+  ],
+  "files": [
+    "yufb_spring_0.png",
+    "yufb_spring_7.png",
+    "yufb_spring_14.png",
+    "yufb_spring_21.png"
+  ],
+  "desc": "Heavy hands swing straight up to the sky from the left. The sword tips forward over her head and drags her arms and shoulders forward to the right. Her feet hang behind, toes just grazing the floor before lifting at the very end. A low smooth sweeping movement. Do not push off or jump. Use ONLY large flat connected color blocks with no outlines whatsoever.",
+  "seed": 813245
+}

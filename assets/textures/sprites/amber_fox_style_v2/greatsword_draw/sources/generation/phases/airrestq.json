@@ -1,0 +1,26 @@
+{
+  "name": "airrestq",
+  "crop": [
+    110,
+    130,
+    352,
+    384,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r0"
+    ],
+    [
+      38,
+      "r0"
+    ]
+  ],
+  "files": [
+    "yufb_airrestq_0.png",
+    "yufb_airrestq_38.png"
+  ],
+  "desc": "Just one low, compact hop with gentle air time, floating briefly and landing, facing to screen right IN PLACE, from standing to a slight squat bending both knees, lift, a small airborne tuck of both knees and relaxed dangling toes, feet coming down beneath hips, soft bent knee landing then standing. The same character faces screen RIGHT the entire time, hair, cape and tail lift slightly, then gently settle. No turn, no spin, no running.Both arms free, the oversized silver sword is securely strapped diagonally across the back with the golden pommel high over her right ear. Both hands are empty, relaxed, swinging a little with the movement. No outline at all, clear large blocks of flat pastel pixel colors with crisp stepped edges and no dark border. Keep her face and proportions, unbroken entire figure, green space on all sides. One smooth movement with natural weight, clean clear amber eyes and simple planes of warm color.",
+  "seed": 917707
+}

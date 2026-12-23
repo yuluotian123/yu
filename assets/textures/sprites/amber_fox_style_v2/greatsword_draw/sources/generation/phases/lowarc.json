@@ -1,0 +1,26 @@
+{
+  "name": "lowarc",
+  "crop": [
+    90,
+    142,
+    448,
+    352,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "D22"
+    ],
+    [
+      38,
+      "d0"
+    ]
+  ],
+  "files": [
+    "yufb_lowarc_0.png",
+    "yufb_lowarc_38.png"
+  ],
+  "desc": "A complete single graceful follow-through and recovery animation after landing. Her torso is still bent, golden hair and cape keep drifting and settle. She slowly pushes herself back to standing. The tip of her long silver blade initially lags behind on the floor, then sweeps in one continuous counterclockwise arc from low right up over her head, behind on the left and all the way down to trail along the ground at far left. Her near arm drops down by her hip as she eases back to the final relaxed idle stance. Keep that large sword visible throughout. No second swing. No spinning, no stepping forward. Boots anchored on one floor line.",
+  "seed": 541862
+}

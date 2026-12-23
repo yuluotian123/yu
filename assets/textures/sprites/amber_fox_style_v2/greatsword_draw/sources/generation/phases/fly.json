@@ -1,0 +1,46 @@
+{
+  "name": "fly",
+  "crop": [
+    142,
+    66,
+    448,
+    432,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "D22"
+    ],
+    [
+      8,
+      "J8"
+    ],
+    [
+      16,
+      "J15"
+    ],
+    [
+      23,
+      "J23"
+    ],
+    [
+      30,
+      "J28"
+    ],
+    [
+      38,
+      "D22"
+    ]
+  ],
+  "files": [
+    "yufb_fly_0.png",
+    "yufb_fly_8.png",
+    "yufb_fly_16.png",
+    "yufb_fly_23.png",
+    "yufb_fly_30.png",
+    "yufb_fly_38.png"
+  ],
+  "desc": "One low forward swooping slash and a very heavy landing. She pulls the heavy blade off the floor up and over her head, back to the left while still crouched. Swing forward, pulled into the air by the momentum of her hands as they swing clockwise low over her head to the right. Her shoulders lead and her feet trail behind. She brings it down to the floor in front of her on the right BEFORE her feet land. Finish in a very low crouch. No flip, no running.",
+  "seed": 517321
+}

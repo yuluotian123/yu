@@ -1,0 +1,47 @@
+{
+  "name": "rreach",
+  "crop": [
+    81,
+    142,
+    352,
+    384,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_rreach_0"
+    ],
+    [
+      21,
+      "r_rreach_21"
+    ]
+  ],
+  "files": [
+    "yufb_rreach_0.png",
+    "yufb_rreach_21.png"
+  ],
+  "desc": "Fluid, very slow motion, one smooth natural movement. Transfer the weight of the greatsword from her far hand to both hands as she raises the handle up and over her forehead to bring it from her shoulder to the front, both arms move together on a natural curve. Her near hand reaches up in front of her chest to catch the hilt at her temple, and she lifts the gold guard upwards to clear the ears. Feet still on ground. Blade always points to upper left, thick and very long, rigid with hilt. Smooth natural action.",
+  "seed": 918630,
+  "controls": [
+    {
+      "file": "yufb_rreach_0.png",
+      "sha256": "43846d0b02eff5f5727acc442b7d3d4b65506f032b54d422ff03b40f77aea309",
+      "origin": "m0",
+      "source": "ImageGen",
+      "src": "stances",
+      "source_frame": 2,
+      "rgba_sha256": "3f189e923a66bc80ddfd075c57676c7ae8bedffd8cf5722bfac38d629d04a83a"
+    },
+    {
+      "file": "yufb_rreach_21.png",
+      "sha256": "2e0914c882613461464233c0cc6f4f6a939f4477717f3a586486c74cee9752a8",
+      "origin": "rhand@7",
+      "source": "ComfyUI",
+      "clip": "rhand",
+      "prompt_id": "38883f5e-a7f1-480a-9337-4bdc7b1675e1",
+      "source_frame": 7,
+      "rgba_sha256": "46133c60bf4190c7e3f9285e8a5066c9f5bfa4cd5590c7e597509ecd3e417956"
+    }
+  ]
+}

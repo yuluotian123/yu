@@ -1,0 +1,26 @@
+{
+  "name": "settle",
+  "crop": [
+    214,
+    276,
+    352,
+    224,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "J28"
+    ],
+    [
+      21,
+      "D22"
+    ]
+  ],
+  "files": [
+    "yufb_settle_0.png",
+    "yufb_settle_21.png"
+  ],
+  "desc": "Her airborne body settles on the floor very quickly and smoothly. She lands on her boots and folds low at the hips, sinking down and bringing her rear knee to the ground. The point remains fixed on the floor to the RIGHT. Quiet movement of hair and cape. Use ONLY large flat connected color blocks with no outlines whatsoever.",
+  "seed": 813246
+}

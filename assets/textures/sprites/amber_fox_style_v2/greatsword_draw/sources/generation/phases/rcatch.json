@@ -1,0 +1,77 @@
+{
+  "name": "rcatch",
+  "crop": [
+    52,
+    142,
+    384,
+    384,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_rcatch_0"
+    ],
+    [
+      11,
+      "r_rcatch_11"
+    ],
+    [
+      26,
+      "r_rcatch_26"
+    ],
+    [
+      38,
+      "r_rcatch_38"
+    ]
+  ],
+  "files": [
+    "yufb_rcatch_0.png",
+    "yufb_rcatch_11.png",
+    "yufb_rcatch_26.png",
+    "yufb_rcatch_38.png"
+  ],
+  "desc": "Her hands are high and she is lowering a massive heavy sword in one smooth broad arc. Blade points LEFT at all times. Seen on the near side of the body, sword clearly passes IN FRONT of the ponytail, cloak and clothes. Both hands stay together around hilt. Natural arms holding sword in the foreground. Step into her hips as knees soften and hands sink down past chest and belt to a rest near hip, weighty graceful followthrough, feet planted. Keep blade full length and rigid.",
+  "seed": 918631,
+  "controls": [
+    {
+      "file": "yufb_rcatch_0.png",
+      "sha256": "b1aeb6f5ef9dae670eb1a217a5e86db692158cd314350037239f0c145216bab6",
+      "origin": "rhand@7",
+      "source": "ComfyUI",
+      "clip": "rhand",
+      "prompt_id": "38883f5e-a7f1-480a-9337-4bdc7b1675e1",
+      "source_frame": 7,
+      "rgba_sha256": "46133c60bf4190c7e3f9285e8a5066c9f5bfa4cd5590c7e597509ecd3e417956"
+    },
+    {
+      "file": "yufb_rcatch_11.png",
+      "sha256": "4d753115cb1eedea84ac7fe751b22810279e64a0390439d282918255ab051f9f",
+      "origin": "E8",
+      "source": "ComfyUI",
+      "clip": "trailshift",
+      "prompt_id": "2b3d5c48-2a14-4578-9dd4-3242c3698d66",
+      "source_frame": 16,
+      "rgba_sha256": "13f5d847b6af8dcd0725e4b9289f6fe43180f2948d66447ec4fd8a40cde7a4fd"
+    },
+    {
+      "file": "yufb_rcatch_26.png",
+      "sha256": "c0909e880e084eea0621849a508201ee016125f24c04ac1063d4d20184abda5e",
+      "origin": "rduck@16",
+      "source": "ComfyUI",
+      "clip": "rduck",
+      "prompt_id": "19897654-80de-4c81-a1c6-389215ad7beb",
+      "source_frame": 16,
+      "rgba_sha256": "26af51df17c67914901549c9eb7bb62a02f64c808fe6aef5273de9537736127f"
+    },
+    {
+      "file": "yufb_rcatch_38.png",
+      "sha256": "7c51ff43b6deec105fab45e1965e0142700249bce060aec7d65e2c3494fb4ae3",
+      "origin": "T11",
+      "source": "ImageGen",
+      "src": "transfer",
+      "source_frame": 2,
+      "rgba_sha256": "33e0d6eb7d952c8e754d59a3dfc2ba11622c18973c7fa6443697d9c8784fd1f4"
+    }
+  ]
+}

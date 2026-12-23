@@ -1,0 +1,26 @@
+{
+  "name": "airspecialq",
+  "crop": [
+    110,
+    130,
+    352,
+    384,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "l0"
+    ],
+    [
+      38,
+      "l0"
+    ]
+  ],
+  "files": [
+    "yufb_airspecialq_0.png",
+    "yufb_airspecialq_38.png"
+  ],
+  "desc": "Just one low, compact hop with gentle air time, floating briefly and landing, facing to screen right IN PLACE, from standing to a slight squat bending both knees, lift, a small airborne tuck of both knees and relaxed dangling toes, feet coming down beneath hips, soft bent knee landing then standing. The same character faces screen RIGHT the entire time, hair, cape and tail lift slightly, then gently settle. No turn, no spin, no running.One arm reaches forward to screen RIGHT at chest level, the bare handle with the golden pommel projects far outwards and upward the whole time. The long silver blade trails diagonally down-left BEHIND the cape. Keep the hand outstretched in front and grip high throughout. Same grip even in mid-air. No outline at all, clear large blocks of flat pastel pixel colors with crisp stepped edges and no dark border. Keep her face and proportions, unbroken entire figure, green space on all sides. One smooth movement with natural weight, clean clear amber eyes and simple planes of warm color.",
+  "seed": 917706
+}

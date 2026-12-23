@@ -1,0 +1,36 @@
+{
+  "name": "returning",
+  "crop": [
+    72,
+    224,
+    512,
+    288,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "D22"
+    ],
+    [
+      6,
+      "D18"
+    ],
+    [
+      15,
+      "F7"
+    ],
+    [
+      21,
+      "d0"
+    ]
+  ],
+  "files": [
+    "yufb_returning_0.png",
+    "yufb_returning_6.png",
+    "yufb_returning_15.png",
+    "yufb_returning_21.png"
+  ],
+  "desc": "She stands up gradually from the lowest crouch, turning her hips fluidly to pull the blade behind her in a wide level sweep from screen right to screen left with the tip close to the ground, then relaxes and straightens her back. A heavy bar, the tip hangs just ABOVE her feet throughout the motion. Lineless light-toned pixel art, ONLY large flat fields of color. No drawing lines or outlines anywhere, no edging on the silhouette. No special effects.",
+  "seed": 988512
+}

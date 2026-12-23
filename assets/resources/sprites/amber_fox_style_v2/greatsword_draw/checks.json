@@ -1,0 +1,1195 @@
+{
+  "version": "2026-12-20",
+  "style": "无描边，大色块像素风格。低手拖剑 B。",
+  "manifest_sha256": "c6651ebf1714d5859ce22486217f88138f10533b1086b4644a33d49d37fcd748",
+  "engine": "4.8-beta (custom_build)",
+  "cells": 564,
+  "unique_rgba": 564,
+  "clips": 39,
+  "main_cells": 560,
+  "exposures": 613,
+  "entry_variants": 5,
+  "entry_exposures": 12,
+  "additional_entry_cells": 4,
+  "atlas_pages": 15,
+  "verified_full_atlas_cells": 564,
+  "review_poses": 564,
+  "review_routes": 44,
+  "review_version": "0171ff68ba",
+  "origin": {
+    "imagegen_cells": 17,
+    "imagegen_sheets": 8,
+    "comfy_cells": 547,
+    "comfy_movies": 36,
+    "paired_cells": 150,
+    "verify": "assets/textures/sprites/amber_fox_style_v2/greatsword_draw/sources/generation/README.md"
+  },
+  "sampling": "原片 RGB24 按整帧取样，二值透明。六个动作 160 个帧位与 Godot 导入像素及曝光均一致。",
+  "pin": {
+    "poses": 25,
+    "reference_px": 394,
+    "min_px": 393.6,
+    "max_px": 394.5,
+    "range_px": 0.9,
+    "note": "在每张图靠近地面的 y=456–472 取灰蓝剑身像素，取最宽五行的横向中心均值，加角色前移量。遮挡和色彩会影响估值。"
+  },
+  "downstroke": {
+    "duration_ms": 1050,
+    "hit_ms": 765,
+    "advance_ms": [
+      627,
+      825
+    ],
+    "queue_ms": [
+      627,
+      1050
+    ],
+    "recovery_ms": 700
+  },
+  "gameplay": [
+    "DRAW_SOURCE PASS clips=39 cels=564",
+    "DRAW_ENTRIES PASS samples=228",
+    "DRAW_LOCOMOTION PASS stances=4 clips=28 unique_art=292",
+    "DRAW_RECOVERY PASS recover_down=D22..m0 attack_jump=D22..d0",
+    "DRAW_TIMING PASS guard_ms=208..362 plant_ms=509 reach=0.48 dash_ms=799..966 duration_ms=1558",
+    "DRAW_SHOULDER PASS loops=2 delayed_down save_load jump direct_stow queued_stow",
+    "DRAW_DOWN PASS combo_and_standalone_repeat shoulder_recovery jump_returns_ready",
+    "DRAW_PLANT PASS mirror=False contacts=1 damage=1",
+    "DRAW_SPECIAL PASS buffered_left repeated_left save_load jump direct_stow",
+    "DRAW_PLANT PASS mirror=True contacts=1 damage=1",
+    "DRAW_GUARD PASS cancel_frame=12 during_dash=False from=ready",
+    "DRAW_GUARD PASS cancel_frame=11 during_dash=False from=ready",
+    "DRAW_GUARD PASS cancel_frame=30 during_dash=True from=ready",
+    "DRAW_QUEUE PASS stow_before_landing from=ready via=shoulder",
+    "DRAW_GUARD PASS cancel_frame=12 during_dash=False from=shoulder",
+    "DRAW_GUARD PASS cancel_frame=11 during_dash=False from=shoulder",
+    "DRAW_GUARD PASS cancel_frame=30 during_dash=True from=shoulder",
+    "DRAW_QUEUE PASS stow_before_landing from=shoulder via=shoulder",
+    "DRAW_COMBO PASS"
+  ],
+  "travel": [
+    "DRAW_TRAVEL PASS pairs=36 round_trip=0.0000318"
+  ],
+  "jump": [
+    "JUMP_GAMEPLAY: PASS"
+  ],
+  "forest": {
+    "fps": 60,
+    "right": {
+      "mode": "right",
+      "fps": 60,
+      "frames": 1508,
+      "seconds": 25.133333333333333,
+      "end": "idle_rest",
+      "sections": [
+        {
+          "id": "walk",
+          "at": 0,
+          "end": 151
+        },
+        {
+          "id": "draw",
+          "at": 151,
+          "end": 371
+        },
+        {
+          "id": "shoulder",
+          "at": 371,
+          "end": 602
+        },
+        {
+          "id": "special",
+          "at": 602,
+          "end": 1033
+        },
+        {
+          "id": "finisher",
+          "at": 1033,
+          "end": 1403
+        },
+        {
+          "id": "return",
+          "at": 1403,
+          "end": 1508
+        }
+      ],
+      "atlas": {
+        "frames": 160,
+        "checked_visible_pixels": 2113726,
+        "max_rgb_difference": 0,
+        "runtime_hash": "9ead1a669066170249e2a1bd9105914d7a5cd4c0e5da271b69d92a06f1a5a62a"
+      },
+      "stats": {
+        "run_rest": {
+          "frames": 12,
+          "ms": 376,
+          "seen": 12,
+          "directions": [
+            -1,
+            1
+          ],
+          "missing": []
+        },
+        "draw": {
+          "frames": 39,
+          "ms": 996,
+          "seen": 39,
+          "directions": [
+            1,
+            -1
+          ],
+          "missing": []
+        },
+        "stow": {
+          "frames": 25,
+          "ms": 996,
+          "seen": 25,
+          "directions": [
+            1
+          ],
+          "missing": []
+        },
+        "stow_shoulder": {
+          "frames": 15,
+          "ms": 505,
+          "seen": 15,
+          "directions": [
+            -1
+          ],
+          "missing": []
+        },
+        "stow_special": {
+          "frames": 19,
+          "ms": 778,
+          "seen": 19,
+          "directions": [
+            -1
+          ],
+          "missing": []
+        },
+        "attack_jump": {
+          "frames": 50,
+          "ms": 2100,
+          "seen": 50,
+          "directions": [
+            1
+          ],
+          "missing": []
+        }
+      },
+      "starts": [
+        {
+          "clip": "draw",
+          "tick": 185,
+          "idle": "idle_rest",
+          "frame": 13,
+          "variant": "peak_draw"
+        },
+        {
+          "clip": "stow",
+          "tick": 294,
+          "idle": "idle_ready",
+          "frame": 13,
+          "variant": "peak_stow"
+        },
+        {
+          "clip": "draw",
+          "tick": 371,
+          "idle": "idle_rest",
+          "frame": 4,
+          "variant": null
+        },
+        {
+          "clip": "stow_shoulder",
+          "tick": 552,
+          "idle": "idle_shoulder",
+          "frame": 5,
+          "variant": null
+        },
+        {
+          "clip": "draw",
+          "tick": 602,
+          "idle": "idle_rest",
+          "frame": 5,
+          "variant": null
+        },
+        {
+          "clip": "stow_special",
+          "tick": 966,
+          "idle": "idle_special",
+          "frame": 13,
+          "variant": "peak_stow_special"
+        },
+        {
+          "clip": "draw",
+          "tick": 1033,
+          "idle": "idle_rest",
+          "frame": 5,
+          "variant": null
+        },
+        {
+          "clip": "stow",
+          "tick": 1403,
+          "idle": "idle_ready",
+          "frame": 5,
+          "variant": null
+        }
+      ],
+      "poses": [
+        [
+          "idle_rest",
+          0,
+          29
+        ],
+        [
+          "run_rest",
+          29,
+          45
+        ],
+        [
+          "idle_rest",
+          74,
+          16
+        ],
+        [
+          "run_rest",
+          90,
+          45
+        ],
+        [
+          "idle_rest",
+          135,
+          50
+        ],
+        [
+          "draw",
+          185,
+          59
+        ],
+        [
+          "idle_ready",
+          244,
+          50
+        ],
+        [
+          "stow",
+          294,
+          59
+        ],
+        [
+          "idle_rest",
+          353,
+          18
+        ],
+        [
+          "draw",
+          371,
+          59
+        ],
+        [
+          "idle_ready",
+          430,
+          20
+        ],
+        [
+          "attack_ready",
+          450,
+          79
+        ],
+        [
+          "idle_shoulder",
+          529,
+          23
+        ],
+        [
+          "stow_shoulder",
+          552,
+          30
+        ],
+        [
+          "idle_rest",
+          582,
+          20
+        ],
+        [
+          "draw",
+          602,
+          59
+        ],
+        [
+          "idle_ready",
+          661,
+          19
+        ],
+        [
+          "attack_ready",
+          680,
+          79
+        ],
+        [
+          "attack_down",
+          759,
+          63
+        ],
+        [
+          "enter_special",
+          822,
+          94
+        ],
+        [
+          "idle_special",
+          916,
+          50
+        ],
+        [
+          "stow_special",
+          966,
+          46
+        ],
+        [
+          "idle_rest",
+          1012,
+          21
+        ],
+        [
+          "draw",
+          1033,
+          59
+        ],
+        [
+          "idle_ready",
+          1092,
+          20
+        ],
+        [
+          "attack_ready",
+          1112,
+          79
+        ],
+        [
+          "attack_down",
+          1191,
+          63
+        ],
+        [
+          "attack_jump",
+          1254,
+          126
+        ],
+        [
+          "idle_ready",
+          1380,
+          23
+        ],
+        [
+          "stow",
+          1403,
+          59
+        ],
+        [
+          "idle_rest",
+          1462,
+          46
+        ]
+      ],
+      "attack": {
+        "tick": 1254,
+        "ticks": 126,
+        "delta_m": 0.62000000476837,
+        "impact_tick": 1325,
+        "impact_frame_1": 22,
+        "impact_ms": 1170,
+        "held_ticks": 2,
+        "damage_events": 0,
+        "feedback": null
+      },
+      "crop": {
+        "minimum_margin_px": 33.4212646484375,
+        "tick": 220,
+        "clip": "draw"
+      },
+      "walk": [
+        {
+          "ticks": 45,
+          "mirror": 1,
+          "speed_m_s": -1.9999991444980412,
+          "loop_starts": [
+            0,
+            23
+          ]
+        },
+        {
+          "ticks": 45,
+          "mirror": 0,
+          "speed_m_s": 1.9999992496827,
+          "loop_starts": [
+            0,
+            23
+          ]
+        }
+      ]
+    },
+    "left": {
+      "mode": "left",
+      "fps": 60,
+      "frames": 1508,
+      "seconds": 25.133333333333333,
+      "end": "idle_rest",
+      "sections": [
+        {
+          "id": "walk",
+          "at": 0,
+          "end": 151
+        },
+        {
+          "id": "draw",
+          "at": 151,
+          "end": 371
+        },
+        {
+          "id": "shoulder",
+          "at": 371,
+          "end": 629
+        },
+        {
+          "id": "special",
+          "at": 629,
+          "end": 1033
+        },
+        {
+          "id": "finisher",
+          "at": 1033,
+          "end": 1403
+        },
+        {
+          "id": "return",
+          "at": 1403,
+          "end": 1508
+        }
+      ],
+      "atlas": {
+        "frames": 160,
+        "checked_visible_pixels": 2113726,
+        "max_rgb_difference": 0,
+        "runtime_hash": "9ead1a669066170249e2a1bd9105914d7a5cd4c0e5da271b69d92a06f1a5a62a"
+      },
+      "stats": {
+        "run_rest": {
+          "frames": 12,
+          "ms": 376,
+          "seen": 12,
+          "directions": [
+            1,
+            -1
+          ],
+          "missing": []
+        },
+        "draw": {
+          "frames": 39,
+          "ms": 996,
+          "seen": 39,
+          "directions": [
+            -1,
+            1
+          ],
+          "missing": []
+        },
+        "stow": {
+          "frames": 25,
+          "ms": 996,
+          "seen": 25,
+          "directions": [
+            -1
+          ],
+          "missing": []
+        },
+        "stow_shoulder": {
+          "frames": 15,
+          "ms": 505,
+          "seen": 15,
+          "directions": [
+            1
+          ],
+          "missing": []
+        },
+        "stow_special": {
+          "frames": 19,
+          "ms": 778,
+          "seen": 19,
+          "directions": [
+            1
+          ],
+          "missing": []
+        },
+        "attack_jump": {
+          "frames": 50,
+          "ms": 2100,
+          "seen": 50,
+          "directions": [
+            -1
+          ],
+          "missing": []
+        }
+      },
+      "starts": [
+        {
+          "clip": "draw",
+          "tick": 185,
+          "idle": "idle_rest",
+          "frame": 13,
+          "variant": "peak_draw"
+        },
+        {
+          "clip": "stow",
+          "tick": 294,
+          "idle": "idle_ready",
+          "frame": 13,
+          "variant": "peak_stow"
+        },
+        {
+          "clip": "draw",
+          "tick": 371,
+          "idle": "idle_rest",
+          "frame": 4,
+          "variant": null
+        },
+        {
+          "clip": "stow_shoulder",
+          "tick": 579,
+          "idle": "idle_shoulder",
+          "frame": 13,
+          "variant": null
+        },
+        {
+          "clip": "draw",
+          "tick": 629,
+          "idle": "idle_rest",
+          "frame": 5,
+          "variant": null
+        },
+        {
+          "clip": "stow_special",
+          "tick": 966,
+          "idle": "idle_special",
+          "frame": 5,
+          "variant": null
+        },
+        {
+          "clip": "draw",
+          "tick": 1033,
+          "idle": "idle_rest",
+          "frame": 5,
+          "variant": null
+        },
+        {
+          "clip": "stow",
+          "tick": 1403,
+          "idle": "idle_ready",
+          "frame": 5,
+          "variant": null
+        }
+      ],
+      "poses": [
+        [
+          "idle_rest",
+          0,
+          29
+        ],
+        [
+          "run_rest",
+          29,
+          45
+        ],
+        [
+          "idle_rest",
+          74,
+          16
+        ],
+        [
+          "run_rest",
+          90,
+          45
+        ],
+        [
+          "idle_rest",
+          135,
+          50
+        ],
+        [
+          "draw",
+          185,
+          59
+        ],
+        [
+          "idle_ready",
+          244,
+          50
+        ],
+        [
+          "stow",
+          294,
+          59
+        ],
+        [
+          "idle_rest",
+          353,
+          18
+        ],
+        [
+          "draw",
+          371,
+          59
+        ],
+        [
+          "idle_ready",
+          430,
+          20
+        ],
+        [
+          "attack_ready",
+          450,
+          79
+        ],
+        [
+          "idle_shoulder",
+          529,
+          50
+        ],
+        [
+          "stow_shoulder",
+          579,
+          30
+        ],
+        [
+          "idle_rest",
+          609,
+          20
+        ],
+        [
+          "draw",
+          629,
+          59
+        ],
+        [
+          "idle_ready",
+          688,
+          19
+        ],
+        [
+          "attack_ready",
+          707,
+          79
+        ],
+        [
+          "attack_down",
+          786,
+          63
+        ],
+        [
+          "enter_special",
+          849,
+          94
+        ],
+        [
+          "idle_special",
+          943,
+          23
+        ],
+        [
+          "stow_special",
+          966,
+          46
+        ],
+        [
+          "idle_rest",
+          1012,
+          21
+        ],
+        [
+          "draw",
+          1033,
+          59
+        ],
+        [
+          "idle_ready",
+          1092,
+          20
+        ],
+        [
+          "attack_ready",
+          1112,
+          79
+        ],
+        [
+          "attack_down",
+          1191,
+          63
+        ],
+        [
+          "attack_jump",
+          1254,
+          126
+        ],
+        [
+          "idle_ready",
+          1380,
+          23
+        ],
+        [
+          "stow",
+          1403,
+          59
+        ],
+        [
+          "idle_rest",
+          1462,
+          46
+        ]
+      ],
+      "attack": {
+        "tick": 1254,
+        "ticks": 126,
+        "delta_m": -0.62000000476837,
+        "impact_tick": 1325,
+        "impact_frame_1": 22,
+        "impact_ms": 1170,
+        "held_ticks": 2,
+        "damage_events": 0,
+        "feedback": null
+      },
+      "crop": {
+        "minimum_margin_px": 33.4212646484375,
+        "tick": 220,
+        "clip": "draw"
+      },
+      "walk": [
+        {
+          "ticks": 45,
+          "mirror": 0,
+          "speed_m_s": 1.9999983030207,
+          "loop_starts": [
+            0,
+            23
+          ]
+        },
+        {
+          "ticks": 45,
+          "mirror": 1,
+          "speed_m_s": -1.9999980926513647,
+          "loop_starts": [
+            0,
+            23
+          ]
+        }
+      ]
+    },
+    "target": {
+      "mode": "target",
+      "fps": 60,
+      "frames": 407,
+      "seconds": 6.783333333333333,
+      "end": "idle_ready",
+      "sections": [
+        {
+          "id": "target",
+          "at": 0,
+          "end": 407
+        }
+      ],
+      "atlas": {
+        "frames": 160,
+        "checked_visible_pixels": 2113726,
+        "max_rgb_difference": 0,
+        "runtime_hash": "9ead1a669066170249e2a1bd9105914d7a5cd4c0e5da271b69d92a06f1a5a62a"
+      },
+      "stats": {
+        "draw": {
+          "frames": 39,
+          "ms": 996,
+          "seen": 39,
+          "directions": [
+            1
+          ],
+          "missing": []
+        },
+        "attack_jump": {
+          "frames": 50,
+          "ms": 2100,
+          "seen": 50,
+          "directions": [
+            1
+          ],
+          "missing": []
+        }
+      },
+      "starts": [
+        {
+          "clip": "draw",
+          "tick": 25,
+          "idle": "idle_rest",
+          "frame": 29,
+          "variant": null
+        }
+      ],
+      "poses": [
+        [
+          "idle_rest",
+          0,
+          25
+        ],
+        [
+          "draw",
+          25,
+          59
+        ],
+        [
+          "idle_ready",
+          84,
+          20
+        ],
+        [
+          "attack_ready",
+          104,
+          79
+        ],
+        [
+          "attack_down",
+          183,
+          63
+        ],
+        [
+          "attack_jump",
+          246,
+          131
+        ],
+        [
+          "idle_ready",
+          377,
+          30
+        ]
+      ],
+      "attack": {
+        "tick": 246,
+        "ticks": 131,
+        "delta_m": 0.61999976634979,
+        "impact_tick": 317,
+        "impact_frame_1": 22,
+        "impact_ms": 1170,
+        "held_ticks": 7,
+        "damage_events": 1,
+        "feedback": "LIVE_TARGET n=317 action=attack_jump pose=22 scale=0.0599999986589 result=命中　3/5 / 命中 1　弹反 0　漏防 0"
+      },
+      "crop": {
+        "minimum_margin_px": 115.390441894531,
+        "tick": 317,
+        "clip": "attack_jump"
+      }
+    },
+    "idle_entries": {
+      "equalFields": [
+        "texture",
+        "l",
+        "t",
+        "w",
+        "h",
+        "ox",
+        "oy",
+        "x",
+        "y",
+        "z",
+        "body_x",
+        "mirror",
+        "pixel_m"
+      ],
+      "transitions": [
+        {
+          "mode": "right",
+          "from": "draw",
+          "to": "idle_ready",
+          "sourceFrame": 39,
+          "idleFrame": 1,
+          "sourceTick": 243,
+          "idleTick": 244,
+          "cameraPixels": 0.00006103515698896445
+        },
+        {
+          "mode": "right",
+          "from": "stow",
+          "to": "idle_rest",
+          "sourceFrame": 25,
+          "idleFrame": 1,
+          "sourceTick": 352,
+          "idleTick": 353,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "right",
+          "from": "draw",
+          "to": "idle_ready",
+          "sourceFrame": 39,
+          "idleFrame": 1,
+          "sourceTick": 429,
+          "idleTick": 430,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "right",
+          "from": "stow_shoulder",
+          "to": "idle_rest",
+          "sourceFrame": 15,
+          "idleFrame": 1,
+          "sourceTick": 581,
+          "idleTick": 582,
+          "cameraPixels": 0.00006103515698896445
+        },
+        {
+          "mode": "right",
+          "from": "draw",
+          "to": "idle_ready",
+          "sourceFrame": 39,
+          "idleFrame": 1,
+          "sourceTick": 660,
+          "idleTick": 661,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "right",
+          "from": "stow_special",
+          "to": "idle_rest",
+          "sourceFrame": 19,
+          "idleFrame": 1,
+          "sourceTick": 1011,
+          "idleTick": 1012,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "right",
+          "from": "draw",
+          "to": "idle_ready",
+          "sourceFrame": 39,
+          "idleFrame": 1,
+          "sourceTick": 1091,
+          "idleTick": 1092,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "right",
+          "from": "attack_jump",
+          "to": "idle_ready",
+          "sourceFrame": 50,
+          "idleFrame": 1,
+          "sourceTick": 1379,
+          "idleTick": 1380,
+          "cameraPixels": 0.006164550780965783
+        },
+        {
+          "mode": "right",
+          "from": "stow",
+          "to": "idle_rest",
+          "sourceFrame": 25,
+          "idleFrame": 1,
+          "sourceTick": 1461,
+          "idleTick": 1462,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "left",
+          "from": "draw",
+          "to": "idle_ready",
+          "sourceFrame": 39,
+          "idleFrame": 1,
+          "sourceTick": 243,
+          "idleTick": 244,
+          "cameraPixels": 0.00006103515698896445
+        },
+        {
+          "mode": "left",
+          "from": "stow",
+          "to": "idle_rest",
+          "sourceFrame": 25,
+          "idleFrame": 1,
+          "sourceTick": 352,
+          "idleTick": 353,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "left",
+          "from": "draw",
+          "to": "idle_ready",
+          "sourceFrame": 39,
+          "idleFrame": 1,
+          "sourceTick": 429,
+          "idleTick": 430,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "left",
+          "from": "stow_shoulder",
+          "to": "idle_rest",
+          "sourceFrame": 15,
+          "idleFrame": 1,
+          "sourceTick": 608,
+          "idleTick": 609,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "left",
+          "from": "draw",
+          "to": "idle_ready",
+          "sourceFrame": 39,
+          "idleFrame": 1,
+          "sourceTick": 687,
+          "idleTick": 688,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "left",
+          "from": "stow_special",
+          "to": "idle_rest",
+          "sourceFrame": 19,
+          "idleFrame": 1,
+          "sourceTick": 1011,
+          "idleTick": 1012,
+          "cameraPixels": 0.000061035156022626325
+        },
+        {
+          "mode": "left",
+          "from": "draw",
+          "to": "idle_ready",
+          "sourceFrame": 39,
+          "idleFrame": 1,
+          "sourceTick": 1091,
+          "idleTick": 1092,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "left",
+          "from": "attack_jump",
+          "to": "idle_ready",
+          "sourceFrame": 50,
+          "idleFrame": 1,
+          "sourceTick": 1379,
+          "idleTick": 1380,
+          "cameraPixels": 0.006164550780965783
+        },
+        {
+          "mode": "left",
+          "from": "stow",
+          "to": "idle_rest",
+          "sourceFrame": 25,
+          "idleFrame": 1,
+          "sourceTick": 1461,
+          "idleTick": 1462,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "target",
+          "from": "draw",
+          "to": "idle_ready",
+          "sourceFrame": 39,
+          "idleFrame": 1,
+          "sourceTick": 83,
+          "idleTick": 84,
+          "cameraPixels": 0
+        },
+        {
+          "mode": "target",
+          "from": "attack_jump",
+          "to": "idle_ready",
+          "sourceFrame": 50,
+          "idleFrame": 1,
+          "sourceTick": 376,
+          "idleTick": 377,
+          "cameraPixels": 0.005920410156022626
+        }
+      ],
+      "rightContactTicks": {
+        "draw": [
+          240,
+          242,
+          243,
+          244
+        ],
+        "stow": [
+          348,
+          350,
+          352,
+          353
+        ],
+        "stow_shoulder": [
+          577,
+          579,
+          581,
+          582
+        ],
+        "stow_special": [
+          1006,
+          1009,
+          1011,
+          1012
+        ],
+        "attack_jump": [
+          1377,
+          1378,
+          1379,
+          1380
+        ]
+      }
+    }
+  },
+  "short_movies": {
+    "chain": 613,
+    "stow": 60,
+    "special": 581,
+    "combo": 1254
+  },
+  "media_sha256": {
+    "greatsword-draw-chain.mp4": "012245853abbe195e9c7f1923bf7614312b98aae0bea4a1fd107dbee1f4f399b",
+    "greatsword-draw-chain.webp": "9f350022800b8af6695b3f427a5ea4b95a5d2d8b3729e247b34b36dd72e4f770",
+    "greatsword-draw-combo.mp4": "864fe310a6d3871aa1c06e94f04d4117e7494a9c5bb49a638b02fd2429bb3b52",
+    "greatsword-draw-finisher-game.mp4": "f4bc33b2c41d314187bd9f80a08eed03aa9a939f973b64561466e34c33e7acca",
+    "greatsword-draw-forest.mp4": "3ca93e9cd4f51148ba7b9a3b9036efa71ad90593e76ec731c52a962e882a7048",
+    "greatsword-draw-keyframes.png": "518a70852a3760d817fbf5c16408964771c031e204c95a93bc5f571e35e9e872",
+    "greatsword-draw-locomotion.mp4": "f39aaa6386d1f149b55cf40e3dd1052d2db973b82fd5f116257e63275d41101f",
+    "greatsword-draw-locomotion.webp": "0b41ed9a92bc1ae1f852d22355e6bf9e1bdce2c6e994a262ff1930942b65fa77",
+    "greatsword-draw-poses.png": "e8ce3798395ebf0e7b52185f311876303a02c2dce8acf3f928eb2c27f3ebde80",
+    "greatsword-draw-review.html": "7114201edba0c7bbddaf25860193644a52b3b0ce9f6d5bdfc9775b20ebfae95f",
+    "greatsword-draw-review.png": "de57c3004b923ff8486a3ba65e3ed01917cc2e4ef4b3c4e1a5e79347663af9bd",
+    "greatsword-draw-shoulder.webp": "721c0f35c85502fb38bd25637870847f8f5c508b94c23392b1aa3d3d61ba870a",
+    "greatsword-draw-special.mp4": "0f12baef6291e674e1e1854a197f107dd92e57c0183921b56390911b6717ea19",
+    "greatsword-draw-special.webp": "9283bb6795b8e976d762b1214baa01f9708fbfb481552e31d542af8c8e4a87c9",
+    "greatsword-draw-target-game.mp4": "327d54bbe4205f392be4ff8ab6383f7a4c02f3007637ebee24e270837dd1355c",
+    "greatsword-draw-turns.webp": "52d306f140a21ed218608029df97356f6a5723173924a53de1e61e953ae82b21"
+  },
+  "notes": [
+    "重劈第 22 帧命中，1.17 秒，前移 0.62 米。第 24 帧双脚落地，1.245 秒。",
+    "飞身重劈第 32 至 49 帧取自本机 H3。五个动作共检查 20 次接回待机，切换时贴图区、偏移、朝向及角色位置均相同。",
+    "拖剑收剑第 7、8 帧与飞身回拖均在村庄材质上使用剑尖深度处理。",
+    "编辑器导入时 WorldAuthoringPlugin.Prepare 仍报告资源类型转换错误。村庄双向、练习木桩、位移、连段及跳跃测试均通过。"
+  ],
+  "idle_transition_pixels": {
+    "metric": "640×640 画布中透明与不透明发生切换的像素个数。对比动作倒数第二张与最后一张，以及最后一张与相应待机第一张。",
+    "clips": {
+      "attack_jump": {
+        "penultimate_to_last": 790,
+        "last_to_idle": 0
+      },
+      "draw": {
+        "penultimate_to_last": 759,
+        "last_to_idle": 0
+      },
+      "stow": {
+        "penultimate_to_last": 522,
+        "last_to_idle": 0
+      },
+      "stow_special": {
+        "penultimate_to_last": 541,
+        "last_to_idle": 0
+      },
+      "stow_shoulder": {
+        "penultimate_to_last": 510,
+        "last_to_idle": 0
+      }
+    }
+  }
+}

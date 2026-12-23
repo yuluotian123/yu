@@ -1,0 +1,78 @@
+{
+  "name": "tcoil",
+  "crop": [
+    128,
+    147,
+    416,
+    352,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_tcoil_0"
+    ],
+    [
+      8,
+      "r_tcoil_8"
+    ],
+    [
+      15,
+      "r_tcoil_15"
+    ],
+    [
+      21,
+      "r_tcoil_21"
+    ]
+  ],
+  "files": [
+    "yufb_tcoil_0.png",
+    "yufb_tcoil_8.png",
+    "yufb_tcoil_15.png",
+    "yufb_tcoil_21.png"
+  ],
+  "desc": "As she remains KNEELING DOWN with both feet firmly planted, the massive sword swings cleanly up in front of her face, passes vertically UP and continues back over her ears to the LEFT, sweeping in a single counterclockwise arc. Her arms stretch, shoulders roll and head ducks, hips stay very low, front knee remains bent. Both hands are always holding one single brown hilt. Enormous rigid steel blade longer than her height. A very smooth heavy swing which fuels a much larger move. No jump, no step.",
+  "seed": 751585,
+  "controls": [
+    {
+      "file": "yufb_tcoil_0.png",
+      "sha256": "dbc61cfc9e09252cb6c038835bc4c8306dbc7ffa762a630078dc8028b16d6011",
+      "origin": "curl@5",
+      "source": "ComfyUI",
+      "clip": "curl",
+      "prompt_id": "d0fac1de-cacf-4787-95a2-88011ac87436",
+      "source_frame": 5,
+      "rgba_sha256": "e2d202a4a133fd5fb91036613a1b3db8d34fa54499cfc1292f282aba80e66d35"
+    },
+    {
+      "file": "yufb_tcoil_8.png",
+      "sha256": "c9feed6c452dc43b20588cb9dfe1c8c7d9cb33cfb5505c085a04c55003e6b640",
+      "origin": "curl@8",
+      "source": "ComfyUI",
+      "clip": "curl",
+      "prompt_id": "d0fac1de-cacf-4787-95a2-88011ac87436",
+      "source_frame": 8,
+      "rgba_sha256": "0d3533377b791f1e6e51c47db1f688b62401c22fa54115d17483d6813396ccf8"
+    },
+    {
+      "file": "yufb_tcoil_15.png",
+      "sha256": "62abb9cff49604b8cd9ba9d5eacc414d3a097cf5eeb71258449b42a4f2cd9bad",
+      "origin": "curl@11",
+      "source": "ComfyUI",
+      "clip": "curl",
+      "prompt_id": "d0fac1de-cacf-4787-95a2-88011ac87436",
+      "source_frame": 11,
+      "rgba_sha256": "64c932cada9aff9494b5a2fb7bfd05ad6e01a240b2104e5ced242f9dc05c8667"
+    },
+    {
+      "file": "yufb_tcoil_21.png",
+      "sha256": "97a7c68176b94ce39c38867775aea827050653f79c0ca9252bcbc5c4d5ce72e5",
+      "origin": "curl@14",
+      "source": "ComfyUI",
+      "clip": "curl",
+      "prompt_id": "d0fac1de-cacf-4787-95a2-88011ac87436",
+      "source_frame": 14,
+      "rgba_sha256": "1e53a0b19407c84fdb175a6a203f8a2d333a912ea7244123909b4c834755eb9f"
+    }
+  ]
+}

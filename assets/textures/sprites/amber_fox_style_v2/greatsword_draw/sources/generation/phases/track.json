@@ -1,0 +1,48 @@
+{
+  "name": "track",
+  "crop": [
+    226,
+    270,
+    320,
+    256,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_track_0"
+    ],
+    [
+      21,
+      "r_track_21"
+    ]
+  ],
+  "files": [
+    "yufb_track_0.png",
+    "yufb_track_21.png"
+  ],
+  "desc": "The enormous very heavy sword blade glides steadily TOWARD THE VIEWER around her feet while the heavy tip drags on the ground. As the blade turns toward the camera it becomes shorter, broad and foreshortened, a very smooth and slow rotation. Both fists and grip stay very low together between her knees. Standing with wide feet fixed firmly on floor she rises very slowly only by a few pixels. Cape and tail blowing screen left. Both eyes looking right at all times.",
+  "seed": 754436,
+  "controls": [
+    {
+      "file": "yufb_track_0.png",
+      "sha256": "cff5c1fcbbce151072705b9169ea4fd3790a7c89e2b7ab31f1017a4c286922b5",
+      "origin": "rhaul@8",
+      "source": "ComfyUI",
+      "clip": "rhaul",
+      "prompt_id": "cff7b464-f365-4440-bd09-5345d1613756",
+      "source_frame": 8,
+      "rgba_sha256": "5afd9b678a4be3669421104f030391061911e911c3609f8868098bf754991f24"
+    },
+    {
+      "file": "yufb_track_21.png",
+      "sha256": "38817496f1a8cc13279adaab9e07a82793a95c9b615417c898cd2c410ab9f5bf",
+      "origin": "rhaul@14",
+      "source": "ComfyUI",
+      "clip": "rhaul",
+      "prompt_id": "cff7b464-f365-4440-bd09-5345d1613756",
+      "source_frame": 14,
+      "rgba_sha256": "24e6d1548dfb0962f84018ba1da46749f609d26d0b98c13b53c3a3bb76b29450"
+    }
+  ]
+}

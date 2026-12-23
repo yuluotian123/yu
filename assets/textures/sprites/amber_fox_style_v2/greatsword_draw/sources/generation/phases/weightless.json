@@ -1,0 +1,41 @@
+{
+  "name": "weightless",
+  "crop": [
+    130,
+    146,
+    448,
+    352,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "J14"
+    ],
+    [
+      8,
+      "J16"
+    ],
+    [
+      16,
+      "J19"
+    ],
+    [
+      26,
+      "J23"
+    ],
+    [
+      38,
+      "J28"
+    ]
+  ],
+  "files": [
+    "yufb_weightless_0.png",
+    "yufb_weightless_8.png",
+    "yufb_weightless_16.png",
+    "yufb_weightless_26.png",
+    "yufb_weightless_38.png"
+  ],
+  "desc": "One fluid airborne game action. Her weight shifts, a low coil, then her arms extend into a long graceful curving reach, her torso following into a leaping dive toward upper right. Her boots leave the ground and trail behind, knees bending as she floats. Stay airborne, at the highest point she arcs the tip of the huge blade from high right down to the ground far right in a single broad sweeping clockwise curve. Changes smoothly in tilt and orientation in each frame. Her loose garment and ponytail lag, then whip forward on the downswing. The tip touches ground before her boots do. The camera tracks her body perfectly horizontally, she stays centered.",
+  "seed": 541856
+}

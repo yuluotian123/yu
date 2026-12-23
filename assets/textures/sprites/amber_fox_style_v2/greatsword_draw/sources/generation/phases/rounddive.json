@@ -1,0 +1,70 @@
+{
+  "name": "rounddive",
+  "crop": [
+    190,
+    140,
+    432,
+    368,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "J23"
+    ],
+    [
+      8,
+      "MJ25"
+    ],
+    [
+      16,
+      "MJ26"
+    ],
+    [
+      21,
+      "J28"
+    ]
+  ],
+  "files": [
+    "yufb_rounddive_0.png",
+    "yufb_rounddive_8.png",
+    "yufb_rounddive_16.png",
+    "yufb_rounddive_21.png"
+  ],
+  "desc": "One continuous slow motion change of pose, in midair the entire time. Suspended in the air with legs trailing behind, her arms stretch forward and down. The large rigid straight silver blade at an upward angle rotates clockwise in a smooth even arc into a perfectly horizontal position and then tilts downwards reaching the floor only at the very end. Her cloak ripples high, hair and tail swept back as she tilts over. Her gaze follows the tip. Absolutely NO trails of any kind, the background stays plain solid chroma green, no impact, no effects at all.",
+  "seed": 541876,
+  "controls": [
+    {
+      "file": "yufb_rounddive_0.png",
+      "sha256": "181432f9ea39ca22eec199041d502331bae22cde1f25362761b40386c08e9e2f",
+      "origin": "J23",
+      "source_frame": 2,
+      "rgba_sha256": "e942587b927e524a18cc820da634d92929afb80caa4e61fc056cbad9bb690b4a"
+    },
+    {
+      "file": "yufb_rounddive_8.png",
+      "sha256": "571a39896a524d670071b62275745a478db38f8636a6dde264dbc46fe0489a6c",
+      "origin": "J25",
+      "clip": "diving",
+      "prompt_id": "ddc035ad-30cf-4d92-9f43-060daeb1f903",
+      "source_frame": 10,
+      "rgba_sha256": "b0fdcbbd42694b56afa09f7e525421c9655d229b6f52175b20b4fb0ccbb41f73"
+    },
+    {
+      "file": "yufb_rounddive_16.png",
+      "sha256": "b9c497b911745a1d455350a2c44fe855db709bb8163b62b65c575bdbd0b72ef4",
+      "origin": "J26",
+      "clip": "fly",
+      "prompt_id": "85e69e40-56ef-47f0-a0a3-d1d8dd8c9f81",
+      "source_frame": 26,
+      "rgba_sha256": "18261f1198a97d7b7c37142f7d1df416c560836098adbd69edfb5586058e3a12"
+    },
+    {
+      "file": "yufb_rounddive_21.png",
+      "sha256": "0393e702da1a34d7ba6e018e49ae7cf3f9d3d2d72dd2e267770eab667a54f4bd",
+      "origin": "J28",
+      "source_frame": 3,
+      "rgba_sha256": "3bebe496f289adf2ae9e762416e99b71ef31b3cc07a50aeb0c17567130071ebe"
+    }
+  ]
+}

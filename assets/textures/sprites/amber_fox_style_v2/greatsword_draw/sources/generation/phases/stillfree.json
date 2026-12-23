@@ -1,0 +1,26 @@
+{
+  "name": "stillfree",
+  "crop": [
+    208,
+    263,
+    192,
+    224,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r0"
+    ],
+    [
+      38,
+      "r0"
+    ]
+  ],
+  "files": [
+    "yufb_stillfree_0.png",
+    "yufb_stillfree_38.png"
+  ],
+  "desc": "An almost motionless quiet character idle. She stands upright still, BOTH RELAXED ARMS HANG STRAIGHT DOWN FLUSH AGAINST HER SIDES WITH BOTH HANDS TOUCHING HER SHORTS, exactly at the side seams of the shorts, long ivory sleeves drape vertically. The fingertips always touching her thighs. No arm lift, no arm movement, no reaching out, no gestures. Sword stays strapped to her back. Motion is limited to one slow subtle breath and gentle sway of hair tips and the tip of her tail in a loop. Feet glued to their exact starting pixels. Do not turn, do not move the camera. No outlines, large flat pastel color blocks and crisp stair-step pixels. Face stays serene and clear.",
+  "seed": 427903
+}

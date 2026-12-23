@@ -1,0 +1,26 @@
+{
+  "name": "curl",
+  "crop": [
+    120,
+    124,
+    432,
+    368,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "J8"
+    ],
+    [
+      21,
+      "J14"
+    ]
+  ],
+  "files": [
+    "yufb_curl_0.png",
+    "yufb_curl_21.png"
+  ],
+  "desc": "The wide rigid steel bar is lifted slowly over her head, its point rises from right to left in a long smooth arc. Slow gentle ease, bent knees the entire time, always in a very LOW squat. Cover the full arc in the air above her head. Bare blade, plain green background. Absolutely zero visual effects. Use ONLY large flat connected color blocks with no outlines whatsoever.",
+  "seed": 813244
+}

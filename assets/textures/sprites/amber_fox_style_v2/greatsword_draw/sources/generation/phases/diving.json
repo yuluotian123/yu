@@ -1,0 +1,36 @@
+{
+  "name": "diving",
+  "crop": [
+    173,
+    142,
+    416,
+    368,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "J21"
+    ],
+    [
+      6,
+      "J23"
+    ],
+    [
+      17,
+      "J28"
+    ],
+    [
+      21,
+      "J28"
+    ]
+  ],
+  "files": [
+    "yufb_diving_0.png",
+    "yufb_diving_6.png",
+    "yufb_diving_17.png",
+    "yufb_diving_21.png"
+  ],
+  "desc": "She continues moving through the air without stepping. Her hands guide the heavy sword down a little at a time along a clockwise quarter-circle to the RIGHT, from pointing up to level then down. She tips forward gracefully all in one piece as if gliding. Her feet are in the air BEHIND her the entire time. No streaks, rigid blade. The sword comes to rest before the boots touch, hold there. Lineless light-toned pixel art, ONLY large flat fields of color. No drawing lines or outlines anywhere, no edging on the silhouette. No special effects.",
+  "seed": 988514
+}

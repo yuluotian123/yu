@@ -1,0 +1,74 @@
+{
+  "name": "rsink",
+  "crop": [
+    184,
+    202,
+    384,
+    320,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_rsink_0"
+    ],
+    [
+      7,
+      "r_rsink_7"
+    ],
+    [
+      15,
+      "r_rsink_15"
+    ],
+    [
+      21,
+      "r_rsink_21"
+    ]
+  ],
+  "files": [
+    "yufb_rsink_0.png",
+    "yufb_rsink_7.png",
+    "yufb_rsink_15.png",
+    "yufb_rsink_21.png"
+  ],
+  "desc": "Airborne, falling down and suddenly coming to rest in a deep crouch on the ground. Her giant silver sword touches the floor first, its tip STAYS there while her arms and shoulders lower, front foot immediately lands, then she collapses to one knee. Torso compresses. Her ponytail and cape shoot up with momentum, then fall down over her back, only the cloth and hair overlap and settle. Sword and hands stay very low, blade flat along ground pointing to the right. Both hands firmly gripping.",
+  "seed": 918648,
+  "controls": [
+    {
+      "file": "yufb_rsink_0.png",
+      "sha256": "4bae8098d97d53ec04b371a16159d93b62b43918ca01028456408b36ef62f676",
+      "origin": "hangD",
+      "source": "ImageGen",
+      "src": "vault",
+      "source_frame": 3,
+      "rgba_sha256": "79098a10b36c323af355b1a20effd0d95174aa830d6ac098b45666b3eed33278"
+    },
+    {
+      "file": "yufb_rsink_7.png",
+      "sha256": "d79db99f70de10fc98514bdd2d0c53262c6ec19db389b68af24fae53a5e5ea71",
+      "origin": "J28",
+      "source": "ImageGen",
+      "src": "air",
+      "source_frame": 3,
+      "rgba_sha256": "3bebe496f289adf2ae9e762416e99b71ef31b3cc07a50aeb0c17567130071ebe"
+    },
+    {
+      "file": "yufb_rsink_15.png",
+      "sha256": "fd288d40dc200c376938d93764d471368c1035e5e447336d1dc2b68b76aa066c",
+      "origin": "D22",
+      "source": "ImageGen",
+      "src": "down",
+      "source_frame": 3,
+      "rgba_sha256": "48a82b7a719bc5b180678c6d5bf475de3fb8fa3ca22f3379228872650a91471e"
+    },
+    {
+      "file": "yufb_rsink_21.png",
+      "sha256": "123e057c9d37e48261f6c8a4aa14cfb69efccf53910f3a6cfbf79ffcab5134b2",
+      "origin": "lowA",
+      "source": "ImageGen",
+      "src": "skirtarc",
+      "source_frame": 0,
+      "rgba_sha256": "b54e87833262e47c23e56eb3d2dd684f65ba2c59f475f4d7f6d964a473767b95"
+    }
+  ]
+}

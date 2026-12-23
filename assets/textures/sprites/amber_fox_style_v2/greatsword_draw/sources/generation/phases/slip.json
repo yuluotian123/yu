@@ -1,0 +1,26 @@
+{
+  "name": "slip",
+  "crop": [
+    233,
+    308,
+    256,
+    192,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "P26"
+    ],
+    [
+      21,
+      "X4world"
+    ]
+  ],
+  "files": [
+    "yufb_slip_0.png",
+    "yufb_slip_21.png"
+  ],
+  "desc": "Fast low run from left to right, girl passes in front of the rigid upright post. Both arms swing freely and elbows bend. She moves smoothly from crouching on the LEFT to running across the front of the sword. No touching the post, it remains completely still. Use ONLY large flat connected color blocks with no outlines whatsoever.",
+  "seed": 813240
+}

@@ -1,0 +1,60 @@
+{
+  "name": "upwind",
+  "crop": [
+    154,
+    49,
+    448,
+    448,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "move4"
+    ],
+    [
+      10,
+      "move8"
+    ],
+    [
+      21,
+      "move12"
+    ]
+  ],
+  "files": [
+    "yufb_upwind_0.png",
+    "yufb_upwind_10.png",
+    "yufb_upwind_21.png"
+  ],
+  "desc": "Extreme slow motion inbetween frames for a continuous counterclockwise turn of a single large broad sword. The silver tip rotates UP from horizontal at right towards vertical above her head. The blade maintains its exact fixed length, width and solid shape. The golden handle stays in her two closed hands. Arms swing up together without breaking grip. Legs stay in place, slight change of weight. Short golden cape follows. Follow the reference positions closely. Show the complete motion in one fluid sweep. Single sprite. Perfectly plain green background, no effects at all.",
+  "seed": 541979,
+  "controls": [
+    {
+      "file": "yufb_upwind_0.png",
+      "sha256": "d2ee798ba3449cce0b0e78f501dbfcfb196ab45d434527503a884c33e77652cc",
+      "origin": "trailshift",
+      "clip": "trailshift",
+      "prompt_id": "2b3d5c48-2a14-4578-9dd4-3242c3698d66",
+      "source_frame": 4,
+      "rgba_sha256": "7605e892caeef0de4cd99fc35e3893ce4ceac3fc0c11da18b0f3dafce9e39fa9"
+    },
+    {
+      "file": "yufb_upwind_10.png",
+      "sha256": "f28dd83dd57637fe5555591c3de8e79b3e02710d8a50e039f0c83c0302ff2a56",
+      "origin": "trailshift",
+      "clip": "trailshift",
+      "prompt_id": "2b3d5c48-2a14-4578-9dd4-3242c3698d66",
+      "source_frame": 8,
+      "rgba_sha256": "e1e468874f7e31ed6f77ad96b79bf610088a8bda29689e56fefd0f6654bf982d"
+    },
+    {
+      "file": "yufb_upwind_21.png",
+      "sha256": "06bd92c264972c18b5d58d77ec20899fc95147fa93a8dd16b40e19bc7b86d28e",
+      "origin": "trailshift",
+      "clip": "trailshift",
+      "prompt_id": "2b3d5c48-2a14-4578-9dd4-3242c3698d66",
+      "source_frame": 12,
+      "rgba_sha256": "40e1013250bb8db34296e04a00da20e73c3435006f6e392d0ecc24d4c35cc5f6"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "name": "trailshift",
+  "crop": [
+    58,
+    53,
+    544,
+    448,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "arc12"
+    ],
+    [
+      13,
+      "arc18"
+    ],
+    [
+      21,
+      "arc21"
+    ],
+    [
+      27,
+      "arc23"
+    ],
+    [
+      38,
+      "arc25"
+    ]
+  ],
+  "files": [
+    "yufb_trailshift_0.png",
+    "yufb_trailshift_13.png",
+    "yufb_trailshift_21.png",
+    "yufb_trailshift_27.png",
+    "yufb_trailshift_38.png"
+  ],
+  "desc": "A single smooth counterclockwise recovery sweep in deliberate slow motion. Follow the reference poses closely. She is standing up, bringing a wide, straight, rigid silver blade from the lower right into an arc up over her head, then lets its weight carry her arms along past her left shoulder and down to the floor at left, easing to rest lightly at her hip. Focus on the continuous rotation and fluid follow through. The silver blade coasts through the whole arc naturally, a single solid shape with no holes or cutouts. Her sleeve and short golden cape follow her change of direction. Stable position of her boots on the ground. Keep her facing right. No light streak or energy effects. No shadows, no extra shapes.",
+  "seed": 541919,
+  "controls": [
+    {
+      "file": "yufb_trailshift_0.png",
+      "sha256": "83defc2836936bfc68d2f22cae8a1355ed2dba2d84bc3146008cc32ea50b77f0",
+      "origin": "arc12",
+      "clip": "lowarc",
+      "prompt_id": "0da83e26-d887-4146-8686-807474de1c44",
+      "source_frame": 12,
+      "rgba_sha256": "594e671aac45baee553f93e05186b70d0f38dbf4d59da348bfa6b0640b6950a7"
+    },
+    {
+      "file": "yufb_trailshift_13.png",
+      "sha256": "b29b3f4b89e7f0eb86dc017247e16fee5dea651d46f0310509d9a0801ae394e3",
+      "origin": "arc18",
+      "clip": "lowarc",
+      "prompt_id": "0da83e26-d887-4146-8686-807474de1c44",
+      "source_frame": 18,
+      "rgba_sha256": "e8b7af1ff79e83f3767dee1da40f6bc63981607b997ca66a8262cf11fce0d115"
+    },
+    {
+      "file": "yufb_trailshift_21.png",
+      "sha256": "8e68e9d451da37fd4a008243630bcc9396f8777900c8bd785b5b1cd2bb86aeb2",
+      "origin": "arc21",
+      "clip": "lowarc",
+      "prompt_id": "0da83e26-d887-4146-8686-807474de1c44",
+      "source_frame": 21,
+      "rgba_sha256": "52d515e9dc44a0093d1f4e5150aa589d4173cad53a6cae7419e46c593977adf2"
+    },
+    {
+      "file": "yufb_trailshift_27.png",
+      "sha256": "04c4c0c88e0133a9d4daae0d0b71f0f9be4c4affae8be021720a10a4edcbe9ae",
+      "origin": "arc23",
+      "clip": "lowarc",
+      "prompt_id": "0da83e26-d887-4146-8686-807474de1c44",
+      "source_frame": 23,
+      "rgba_sha256": "f75f599666a1b6ca511ed0f0f19581a7fd53664e7ebac373f44936ee2a011dd1"
+    },
+    {
+      "file": "yufb_trailshift_38.png",
+      "sha256": "c1257a5990eff97d84d3d0f1d985abc1e9aa17e8423fbf63761965fc7d2ff9f7",
+      "origin": "arc25",
+      "clip": "lowarc",
+      "prompt_id": "0da83e26-d887-4146-8686-807474de1c44",
+      "source_frame": 25,
+      "rgba_sha256": "00444dfd3e704c50d68f07c1ade0dcf2072b420f748b2eb91cc6e4c4e7958c7f"
+    }
+  ]
+}

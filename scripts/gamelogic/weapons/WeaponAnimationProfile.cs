@@ -5,7 +5,9 @@ namespace GameLogic
     [Tool, GlobalClass]
     public partial class WeaponAnimationProfile : Resource
     {
-        private static readonly string[] RequiredAnimations =
+        // Older profiles use generic clip names. A standalone animation set can
+        // declare its own required names without importing a legacy fallback atlas.
+        [Export] public string[] RequiredAnimations { get; set; } = new[]
             { "run", "attack", "jumpup", "inair", "isfalling", "land", "dash", "hurt", "death" };
 
         [Export] public SpriteFrames Frames { get; set; }
@@ -23,6 +25,9 @@ namespace GameLogic
         [Export] public float VisualScale { get; set; } = 1.3f;
         [Export] public Godot.Collections.Dictionary<StringName, float> AnimationPixelSizes { get; set; } = new();
         [Export] public Godot.Collections.Dictionary<StringName, Vector2I> AnimationFootAnchors { get; set; } = new();
+        // Each sample stores the horizontal root distance in artwork pixels and
+        // the weight of the ground contact. Only clips with a planted prop need it.
+        [Export] public Godot.Collections.Dictionary<StringName, Vector2[]> GroundContactTracks { get; set; } = new();
 
         public float PixelSizeFor(StringName animation) => AnimationPixelSizes.TryGetValue(animation, out float value) ? value : PixelSize;
         public Vector2I FootAnchorFor(StringName animation) => AnimationFootAnchors.TryGetValue(animation, out Vector2I value) ? value : FootAnchor;
@@ -79,6 +84,7 @@ namespace GameLogic
         internal void PrepareAttackEntry(AnimatedSprite3D sprite, string clip)
         {
             if (!AttackEntryIdles.TryGetValue(clip, out StringName idle)) return;
+            SpriteFrames master = FramesFor(clip);
             SpriteFrames playback = sprite.SpriteFrames;
             bool fromIdle = sprite.Animation == idle;
             int phase = sprite.Frame;
@@ -89,16 +95,17 @@ namespace GameLogic
             {
                 Texture2D texture = i == 0 && fromIdle ? playback.GetFrameTexture(idle, phase) :
                     i > 0 && extended ? AttackBreathEntries.GetFrameTexture(clip, i - 1) :
-                    AttackFrames.GetFrameTexture(clip, i);
+                    master.GetFrameTexture(clip, i);
                 if (playback.GetFrameTexture(clip, i) != texture)
-                    playback.SetFrame(clip, i, texture, AttackFrames.GetFrameDuration(clip, i));
+                    playback.SetFrame(clip, i, texture, master.GetFrameDuration(clip, i));
             }
         }
 
         // Compose per equipment instance; never mutate the shared art resources.
         public SpriteFrames CreatePlaybackFrames()
         {
-            if (AdditionalFrames == null && TransitionFrames == null && ActionFrames == null && AttackFrames == null && JumpFrames == null) return Frames;
+            if (AdditionalFrames == null && TransitionFrames == null && ActionFrames == null &&
+                AttackFrames == null && JumpFrames == null && AttackEntryIdles.Count == 0) return Frames;
             var combined = (SpriteFrames)Frames.Duplicate();
             foreach (SpriteFrames source in new[] { AdditionalFrames, ActionFrames, AttackFrames, JumpFrames, TransitionFrames })
             {
@@ -122,17 +129,26 @@ namespace GameLogic
                 !float.IsFinite(VisualScale) || VisualScale <= 0f || FrameSize.X <= 0 || FrameSize.Y <= 0 ||
                 FootAnchor.X < 0 || FootAnchor.Y < 0 || FootAnchor.X >= FrameSize.X || FootAnchor.Y >= FrameSize.Y)
                 return false;
+            if (RequiredAnimations == null || RequiredAnimations.Length == 0) return false;
             foreach (string name in RequiredAnimations)
-                if (!HasAnimation(name))
+                if (string.IsNullOrWhiteSpace(name) || !HasAnimation(name))
                     return false;
             foreach (var pair in AttackEntryIdles)
             {
-                if (AttackFrames?.HasAnimation(pair.Key) != true || !IsOneShot(pair.Key) || !IsLoop(pair.Value) ||
+                if (!IsOneShot(pair.Key) || !IsLoop(pair.Value) ||
                     PixelSizeFor(pair.Key) != PixelSizeFor(pair.Value) ||
                     FrameSizeFor(pair.Key) / 2 - FootAnchorFor(pair.Key) != FrameSizeFor(pair.Value) / 2 - FootAnchorFor(pair.Value))
                     return false;
                 if (AttackBreathEntries?.HasAnimation(pair.Key) == true &&
-                    AttackBreathEntries.GetFrameCount(pair.Key) >= AttackFrames.GetFrameCount(pair.Key)) return false;
+                    AttackBreathEntries.GetFrameCount(pair.Key) >= FramesFor(pair.Key).GetFrameCount(pair.Key)) return false;
+            }
+            foreach (var track in GroundContactTracks)
+            {
+                if (!IsOneShot(track.Key) || track.Value == null ||
+                    FramesFor(track.Key).GetFrameCount(track.Key) != track.Value.Length)
+                    return false;
+                foreach (Vector2 sample in track.Value)
+                    if (!sample.IsFinite() || sample.Y < 0f || sample.Y > 1f) return false;
             }
             foreach (var entry in AnimationPixelSizes)
                 if (!HasAnimation(entry.Key) || !float.IsFinite(entry.Value) || entry.Value <= 0f)

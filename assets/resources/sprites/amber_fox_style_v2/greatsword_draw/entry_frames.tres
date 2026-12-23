@@ -1,0 +1,145 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/sprites/amber_fox_style_v2/greatsword_draw/flow-0.png" id="p0"]
+[ext_resource type="Texture2D" path="res://assets/textures/sprites/amber_fox_style_v2/greatsword_draw/flow-1.png" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/textures/sprites/amber_fox_style_v2/greatsword_draw/flow-3.png" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/textures/sprites/amber_fox_style_v2/greatsword_draw/flow-6.png" id="p6"]
+[ext_resource type="Texture2D" path="res://assets/textures/sprites/amber_fox_style_v2/greatsword_draw/flow-7.png" id="p7"]
+[ext_resource type="Texture2D" path="res://assets/textures/sprites/amber_fox_style_v2/greatsword_draw/flow-8.png" id="p8"]
+[ext_resource type="Texture2D" path="res://assets/textures/sprites/amber_fox_style_v2/greatsword_draw/flow-14.png" id="p14"]
+
+[sub_resource type="AtlasTexture" id="frame_27"]
+atlas = ExtResource("p0")
+region = Rect2(444, 766, 142, 188)
+margin = Rect2(249, 288, 498, 452)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_60"]
+atlas = ExtResource("p1")
+region = Rect2(2, 580, 416, 188)
+margin = Rect2(112, 288, 224, 452)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_134"]
+atlas = ExtResource("p3")
+region = Rect2(434, 195, 212, 189)
+margin = Rect2(214, 287, 428, 451)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_136"]
+atlas = ExtResource("p3")
+region = Rect2(866, 195, 214, 189)
+margin = Rect2(213, 287, 426, 451)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_259"]
+atlas = ExtResource("p6")
+region = Rect2(144, 190, 140, 189)
+margin = Rect2(250, 288, 500, 451)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_322"]
+atlas = ExtResource("p7")
+region = Rect2(976, 835, 428, 187)
+margin = Rect2(106, 290, 212, 453)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_386"]
+atlas = ExtResource("p8")
+region = Rect2(1808, 991, 190, 188)
+margin = Rect2(225, 289, 450, 452)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_387"]
+atlas = ExtResource("p8")
+region = Rect2(2, 1184, 190, 188)
+margin = Rect2(225, 289, 450, 452)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_560"]
+atlas = ExtResource("p14")
+region = Rect2(2, 2, 416, 188)
+margin = Rect2(112, 288, 224, 452)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_561"]
+atlas = ExtResource("p14")
+region = Rect2(422, 2, 448, 180)
+margin = Rect2(96, 296, 192, 460)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_562"]
+atlas = ExtResource("p14")
+region = Rect2(874, 2, 234, 187)
+margin = Rect2(203, 289, 406, 453)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_563"]
+atlas = ExtResource("p14")
+region = Rect2(1112, 2, 234, 184)
+margin = Rect2(203, 292, 406, 456)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.464,
+"texture": SubResource("frame_27")
+}, {
+"duration": 0.480,
+"texture": SubResource("frame_259")
+}],
+"loop": 0,
+"name": &"draw",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 0.656,
+"texture": SubResource("frame_60")
+}, {
+"duration": 0.672,
+"texture": SubResource("frame_322")
+}],
+"loop": 0,
+"name": &"stow",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 0.864,
+"texture": SubResource("frame_560")
+}, {
+"duration": 0.960,
+"texture": SubResource("frame_561")
+}],
+"loop": 0,
+"name": &"attack_ready",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 0.672,
+"texture": SubResource("frame_136")
+}, {
+"duration": 0.688,
+"texture": SubResource("frame_386")
+}, {
+"duration": 0.672,
+"texture": SubResource("frame_387")
+}],
+"loop": 0,
+"name": &"stow_special",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 0.656,
+"texture": SubResource("frame_134")
+}, {
+"duration": 0.528,
+"texture": SubResource("frame_562")
+}, {
+"duration": 0.480,
+"texture": SubResource("frame_563")
+}],
+"loop": 0,
+"name": &"attack_special",
+"speed": 16.0
+}]

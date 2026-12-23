@@ -1,0 +1,31 @@
+{
+  "name": "lift",
+  "crop": [
+    181,
+    255,
+    224,
+    256,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "K5"
+    ],
+    [
+      10,
+      "K7guide"
+    ],
+    [
+      21,
+      "l0"
+    ]
+  ],
+  "files": [
+    "yufb_lift_0.png",
+    "yufb_lift_10.png",
+    "yufb_lift_21.png"
+  ],
+  "desc": "Holding her hands close behind her head, the girl rises up from a deep lunge, drawing her upper hand up to the right and opening her arms gracefully. Keep the blade pointing DOWN LEFT behind her for the entire movement. Hair bounces slightly. Natural gentle ease out. Use only large flat connected pixel blocks and absolutely no outlines. Smooth restrained motion in slow motion. No effects at all.",
+  "seed": 184017
+}

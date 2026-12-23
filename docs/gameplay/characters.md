@@ -27,7 +27,7 @@ CharacterGraphComponent3D (90)
         |-- Move Axis1D ----------> AddMovementInput ---------+
         |-- Jump Press -----------> RequestJumpStart          |
         |-- Jump Release ---------> SetJumpSustain(false)     |
-        |-- Attack / Dash --------> Ability 请求              |
+        |-- Draw -----------------> WeaponEquipment              |
         v                                                  v
 AbilitySystemComponent3D (55)                  CharacterMovementComponent3D (50)
         |                                      |-- 输入仲裁
@@ -61,7 +61,7 @@ NPC 使用自己的图配置决策，复用 Movement、Animation 和按需配置
 | --- | --- | --- |
 | `PlayerCharacterInputComponent3D` | 把 InputModule 适配为 `ICharacterInputProvider` | 不硬编码 Move、Jump、Attack、Dash |
 | `CharacterGraphComponent3D` | 持有玩家图并驱动多入口事件运行时 | 不做物理、Locomotion 或 AI 决策 |
-| `AbilitySystemComponent3D` | 授予、冷却、优先级、并发、打断、取消、持久化 | 不扫描 CharacterGraph，不读取玩家输入 |
+| `AbilitySystemComponent3D` | 授予、冷却、优先级、并发、打断、取消、持久化 | 不直接读取设备按键 |
 | `CharacterMovementComponent3D` | 收集意图、仲裁来源、计算速度并移动 Body | 不依赖 AbilitySystem，不播放动画 |
 | `CharacterAnimationComponent3D` | 运行 LocomotionGraph、仲裁动画请求、写 Sprite | 不计算角色移动 |
 | `CharacterPersistenceComponent3D` | 保存位置、朝向、标记和 Ability 冷却 | 不保存输入、图执行流、动画和速度 |
@@ -97,9 +97,9 @@ Pressed(player_jump)
 Released(player_jump)
     -> SetJumpSustain(false)
 
-Pressed(player_stance_high/mid/low) -> WeaponEquipment.RequestStance()
+Pressed(player_draw) -> WeaponEquipment.ToggleDraw()
 
-Register Ability -> 武器配置自动展开三套普攻（一个注册节点）；攻击输入和完整动画位于各自技能图
+Register Ability -> 注册大剑普攻，技能图管理续招和触点采样
 ```
 
 CharacterGraph 的 Action 菜单隐藏组件 Call/Get/Set 包装和 Use Ability。组件操作使用直接成员节点；技能激活使用专用节点，确保打断窗口与关系规则生效。其他 Flow 与行为树仍可使用这些通用动作。旧的 Character 移动节点、专用 Sequence/WaitEvent 类型和加载时兼容迁移代码已删除。
@@ -241,7 +241,7 @@ NPC 的行动能力调用与玩家图相同的 Movement 和 AbilitySystem API，
 | 10 | `WeaponEquipmentComponent3D` | 初始装备槽、默认武器 |
 | 最后 | `CharacterPersistenceComponent3D` | 存档 |
 
-输入组件是玩家与 InputModule 的设备边界，不暴露 `MoveAction`、`JumpAction` 或技能数组。移动、跳跃和架势输入在 CharacterGraph 编辑；武器普攻的逻辑 Action 与续招规则在 AbilityFlowGraph 编辑。Player 不挂载额外的攻击或换势特效组件。
+输入组件是玩家与 InputModule 的设备边界，不暴露 `MoveAction`、`JumpAction` 或技能数组。移动、跳跃和取剑输入在 CharacterGraph 编辑；武器普攻的逻辑 Action 与续招规则在 AbilityFlowGraph 编辑。Player 不挂载额外的攻击或换势特效组件。
 
 相机直接放在关卡的 CameraRig/Camera3D 中，Player 不包含相机。CameraRig 的 SceneCameraComponent3D 自动绑定 Player 并处理跟随，ICameraModule 只路由控制接口。参见 [场景相机](../rendering/camera.md)。
 
@@ -252,7 +252,7 @@ GameObject3D._Ready
   -> 克隆并按 Priority 排序组件
   -> Inventory.OnInit: 初始化物品与格子位置
   -> Input.OnInit: 获取 IInputModule
-  -> CharacterGraph.OnInit: 一个武器注册节点展开三套技能，创建 runtime
+  -> CharacterGraph.OnInit: 一个武器注册节点展开当前普攻，创建 runtime
   -> AbilitySystem.OnInit: 获取输入接口并创建独立表现运行时
   -> Movement.OnInit: 绑定 CharacterBody3D
   -> Animation.OnInit: 启动 Locomotion HFSM
@@ -260,7 +260,7 @@ GameObject3D._Ready
   -> 首次 Update/PhysicsUpdate: CharacterGraph 触发 BeginPlay
 ```
 
-CharacterGraph 不负责 Grant Ability。基础 AbilitySet 当前为空；武器装备组件一次授予 `greatsword_attack_high`、`greatsword_attack`（中段）及 `greatsword_attack_low`，按当前架势选招。玩家没有冲刺输入或冲刺能力；请求未授予的 AbilityId 时，AbilitySystem 返回 `NotGranted`。
+武器装备组件授予 `greatsword_attack`。角色图提供注册入口，基础 AbilitySet 当前为空。
 
 ### 移动输入
 
@@ -313,28 +313,15 @@ CharacterGraph 只提交“想跳”的意图。是否在地面、是否处于 C
 <a id="attack"></a>
 ### 攻击
 
-资源：
+大剑使用[取剑连段能力](../../assets/resources/weapons/greatsword_draw_attack.tres)和[技能时间轴](../../assets/resources/weapons/greatsword_draw_timeline.tres)。玩家图将 R 对应的 `player_draw` 送到 `WeaponEquipmentComponent3D.ToggleDraw`。背剑和取放剑期间会拒绝普攻。
 
-- [大剑普攻](../../assets/resources/weapons/greatsword_attack.tres)及其[时间轴](../../assets/resources/weapons/greatsword_attack_timeline.tres)
+左键 `player_attack` 起招，后续按下事件在 `primary_attack` 输入窗口排队。第二击起手后 765 毫秒触地时调用 `AbilitySampleHeldAction`，记录右键 `player_derive`。技能先读落地时的右键，再读左键缓存。派生分支返回 `Derived` 后，装备组件才切到下段。上挑或普通下砸后停手都回到扛肩中段，续按飞身下砸后才回到低手拖剑。被打断时不会获得派生。大剑的 `StopAndFaceInputOnStart` 在首次锁定移动时读取完整方向输入并清除水平惯性，未启用该选项的技能沿用原行为。
 
-```text
-Ability Input(player_attack)，条件为当前装备与架势，排除切中段输入
-  -> AbilitySystem.TryActivateAbility（当前单段普攻不接受运行中续招）
-  -> Grant / Cooldown / Priority 检查
-  -> 注册移动与跳跃锁
-  -> Attack Ability Timeline
-       |-- 完整攻击与收势 Animation
-       |-- Return
-       +-- Complete 或 Cancel 清理
-```
-
-普攻在技能图内处理输入、完整单段动画；角色图只注册对应武器技能。输入窗口与续招条件仍可用于以后配置连招。`TryPrimaryAttack` 保留为 AI、工具或其他调用者的通用入口。当前玩家只装备大剑，没有武器切换输入。
-
-攻击 v12 重做中段的肩胯配合与直接回架，减少逆向拧腰；中段 38 帧，上、下段保留 v11 全部像素，整套共 101 帧。时长仍为 1.060 / 0.997 / 0.911 秒，包含 377–426 毫秒蓄势与 406–484 毫秒连续收刀。角色与剑使用同一姿势帧和动画时钟，Timeline 在完整回架后释放动作锁；上段压身重劈，中段以腰肩带动横切，下段保持向前平刺。
+[操作和时序](combat-stances.md) · [实机输入检查](../../assets/scenes/tests/draw_combo.tscn)
 
 ### 扩展能力与仲裁
 
-Interrupt/Completion 关系仍以 `CharacterAbilityNode` 的 AbilityId 匹配源能力，供显式激活节点使用。当前玩家每个架势的一次完整攻击在 AbilityFlowGraph 内编排，通用连招窗口和分支逻辑继续保留；Register Ability 节点不参与执行连线。
+Interrupt/Completion 关系仍以 `CharacterAbilityNode` 的 AbilityId 匹配源能力，供显式激活节点使用。玩家连段由 AbilityFlowGraph 编排。Register Ability 节点不参与执行连线。
 
 Ability 节点的 `Activated` 输出在启动成功时执行。节点保持活动直到 Ability 完成或取消，再从 `Completed` 或 `Cancelled` 输出继续；冷却或裁决失败从 `Rejected` 输出继续。
 

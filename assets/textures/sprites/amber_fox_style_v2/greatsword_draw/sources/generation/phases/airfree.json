@@ -1,0 +1,26 @@
+{
+  "name": "airfree",
+  "crop": [
+    137,
+    130,
+    320,
+    384,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r0"
+    ],
+    [
+      38,
+      "r0"
+    ]
+  ],
+  "files": [
+    "yufb_airfree_0.png",
+    "yufb_airfree_38.png"
+  ],
+  "desc": "Keep both hands EMPTY, relaxed and held DOWN NEXT TO THE HIPS the whole time. Both elbows tucked close against the waist. Both long loose ivory sleeves hang pointing downwards. The two small fists stay below belt level, close to the side seams of the shorts even at the highest point, just a tiny sway by the hips. Shoulders low and relaxed. Do not reach out or forward. No hand ever rises or touches the face or sword. The sword is strapped securely across her BACK diagonally and moves with her back, its hilt high above the right ear. Facing screen right the entire time. A single low controlled vertical hop in place. First knees bend, then lift both boots, knees tuck slightly, land softly and stand still. Arms stay DOWN relaxed and motionless by her thighs both on the ground and in the air.  Same clear face and consistent silhouette. Large flat color areas of light pastel pixel art. No outlines. Green space on all four sides.",
+  "seed": 421701
+}

@@ -58,6 +58,14 @@ namespace GameLogic
         public bool HasBufferedInput(string input) => _bufferedInputs.Contains(input);
         public bool IsInputWindowOpen(string input) => _inputWindows.Contains(input);
 
+        // A held input belongs to one marker, independent of any click buffer window.
+        internal void SampleHeldInput(string action, string layer, string input)
+        {
+            if (!IsRunning || string.IsNullOrWhiteSpace(action) || string.IsNullOrWhiteSpace(input)) return;
+            if (System.IsHeld(action, layer)) _bufferedInputs.Add(input);
+            else _bufferedInputs.Remove(input);
+        }
+
         public void ClearInputWindows()
         {
             _inputWindows.Clear();

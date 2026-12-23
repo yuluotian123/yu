@@ -1,0 +1,26 @@
+{
+  "name": "lowstow",
+  "crop": [
+    181,
+    270,
+    224,
+    224,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "l0"
+    ],
+    [
+      21,
+      "r0"
+    ]
+  ],
+  "files": [
+    "yufb_lowstow_0.png",
+    "yufb_lowstow_21.png"
+  ],
+  "desc": "With the wide blade already diagonally behind her, she lifts the pommel a little higher and slides the greatsword back onto her back in one fluid movement, releases the handle and lowers her hands. Small step closing the wide stance. Keep the point behind her to the left throughout.",
+  "seed": 381111
+}

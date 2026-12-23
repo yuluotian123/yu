@@ -1,0 +1,60 @@
+{
+  "name": "rdive",
+  "crop": [
+    151,
+    14,
+    432,
+    496,
+    2
+  ],
+  "plan": [
+    [
+      0,
+      "r_rdive_0"
+    ],
+    [
+      12,
+      "r_rdive_12"
+    ],
+    [
+      21,
+      "r_rdive_21"
+    ]
+  ],
+  "files": [
+    "yufb_rdive_0.png",
+    "yufb_rdive_12.png",
+    "yufb_rdive_21.png"
+  ],
+  "desc": "The airborne woman folds her whole body forward into a dramatic downward arc, gravity quickly taking over. Blade leads the motion, legs tucked. With both hands attached to the grip, swing the LONG wide silver blade in ONE large continuous clockwise arc from high overhead to upper right, then horizontal ahead and finally pointing to ground far to the right below. Extend her arms forward and down. Her head follows her hands. Her feet trail BEHIND. Ponytail and cape fly UP. No landing yet. Keep blade perfectly rigid, longer than her height.",
+  "seed": 777211,
+  "controls": [
+    {
+      "file": "yufb_rdive_0.png",
+      "sha256": "4279a8e38a57a5f2bf92ae25197ce74bdb61609baab6f966566b781bc07c6442",
+      "origin": "reachpeak",
+      "source": "ImageGen",
+      "src": "hangtime",
+      "source_frame": 0,
+      "rgba_sha256": "34b6e284d0ff13fde348542721e0d0c26c4ee811ca39d14cb7aeafe164899624"
+    },
+    {
+      "file": "yufb_rdive_12.png",
+      "sha256": "3cd5c72380f6e9646e2f52e1a9904337848d2a40ad3784bc877719438d45b154",
+      "origin": "soarD",
+      "source": "ImageGen",
+      "src": "soaring",
+      "source_frame": 3,
+      "rgba_sha256": "0ef4cafe1aa7004307f206c577786f2235b3a3f0a98a3f0b580373e72687252b"
+    },
+    {
+      "file": "yufb_rdive_21.png",
+      "sha256": "231eca4da7c79238c8d8c7abc1997f5a2986b93ee6c89f3910f3cae0c699a63a",
+      "origin": "hangD",
+      "source": "ImageGen",
+      "src": "vault",
+      "source_frame": 3,
+      "rgba_sha256": "79098a10b36c323af355b1a20effd0d95174aa830d6ac098b45666b3eed33278"
+    }
+  ]
+}

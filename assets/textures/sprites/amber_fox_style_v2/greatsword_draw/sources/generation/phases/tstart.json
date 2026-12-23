@@ -1,0 +1,62 @@
+{
+  "name": "tstart",
+  "crop": [
+    207,
+    261,
+    352,
+    256,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r_tstart_0"
+    ],
+    [
+      10,
+      "r_tstart_10"
+    ],
+    [
+      21,
+      "r_tstart_21"
+    ]
+  ],
+  "files": [
+    "yufb_tstart_0.png",
+    "yufb_tstart_10.png",
+    "yufb_tstart_21.png"
+  ],
+  "desc": "Staying down on one knee in exactly the same deeply crouched stance, she draws back her shoulders and turns her chest, lifting the grip up to her chest as her sword begins a big counterclockwise swing. The tip starts at the floor at the far right and sweeps up ahead to upper right. Both boots are anchored exactly where they are. BOTH fists stay on the same rigid golden hilt. Her hips and knees remain DOWN. Keep a massive rigid blade the same size and length always pointing to the right of the picture. One slow, focused, smooth change with her cape and tied hair trailing a beat behind.",
+  "seed": 727933,
+  "controls": [
+    {
+      "file": "yufb_tstart_0.png",
+      "sha256": "141dd169feeb3966941e5d5e1610f8739e3b1583a4114fe43e3d1eb992f2ddd0",
+      "origin": "D22",
+      "source": "ImageGen",
+      "src": "down",
+      "source_frame": 3,
+      "rgba_sha256": "48a82b7a719bc5b180678c6d5bf475de3fb8fa3ca22f3379228872650a91471e"
+    },
+    {
+      "file": "yufb_tstart_10.png",
+      "sha256": "e9391528666ba040ac45eb7bf136b1fd759cfb9a576b48ea58a1819979c4cc7c",
+      "origin": "rcoil@7",
+      "source": "ComfyUI",
+      "clip": "rcoil",
+      "prompt_id": "8414129b-6a80-49b4-a9af-d846ed4ab791",
+      "source_frame": 7,
+      "rgba_sha256": "19e32b1ad6b25db3c9a95ee9d7aa3f1c85f5b665887b32ecc221b569907e9776"
+    },
+    {
+      "file": "yufb_tstart_21.png",
+      "sha256": "3e246ca35827bfa96ab6bda46b318cb88c5030cc72ceedb1575f6436a07de1da",
+      "origin": "tcoil@1",
+      "source": "ComfyUI",
+      "clip": "tcoil",
+      "prompt_id": "8d2e4931-480d-45ad-bc70-9311e343ab6a",
+      "source_frame": 1,
+      "rgba_sha256": "2cfea2c837771084598be9b06e60487cc85b4d5b0979ab460ebf77d04891024b"
+    }
+  ]
+}

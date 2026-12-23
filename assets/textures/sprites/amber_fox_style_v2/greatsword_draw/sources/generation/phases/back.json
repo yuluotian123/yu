@@ -1,0 +1,26 @@
+{
+  "name": "back",
+  "crop": [
+    230,
+    270,
+    160,
+    224,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "r0"
+    ],
+    [
+      38,
+      "r0"
+    ]
+  ],
+  "files": [
+    "yufb_back_0.png",
+    "yufb_back_38.png"
+  ],
+  "desc": "One gentle, quiet breath in and back out in a loop. Feet stay planted in precisely the same positions, shoulders lift a tiny amount then lower. The free ends of her hair, small cape and tail sway subtly together. Her eyes look to the right, peaceful smile. No other movement. Keep both hands exactly where they are. The blade remains slung across her back. Arms relaxed.",
+  "seed": 381144
+}

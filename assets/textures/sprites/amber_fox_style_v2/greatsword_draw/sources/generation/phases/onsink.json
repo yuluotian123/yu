@@ -1,0 +1,26 @@
+{
+  "name": "onsink",
+  "crop": [
+    204,
+    235,
+    256,
+    256,
+    3
+  ],
+  "plan": [
+    [
+      0,
+      "P14"
+    ],
+    [
+      38,
+      "P17"
+    ]
+  ],
+  "files": [
+    "yufb_onsink_0.png",
+    "yufb_onsink_38.png"
+  ],
+  "desc": "In one smooth fluid downbeat she sinks from the tall pose into a deep forward lunge, lowering both hands and shifting her weight slowly to the front foot. Her arms and head descend together, and her straight silver sword slides directly DOWN in a single vertical line to the final image. Hands together, eyes clear. The blade always points straight DOWN. Both boots stay on the floor, back foot goes back, cape and ponytail flow leftwards. Only one steady motion, no upswing, no bouncing, never lift or pull back, no recoil. Large pastel pixel color blocks, no outlines.",
+  "seed": 293564
+}
